@@ -70,17 +70,23 @@ Reunir por separado las 33 herramientas equivalentes a **Master Commander v1.0.0
 
 <div align="right"><a href="#indice-cypher-matrix"><code>[ ⬆️ VOLVER AL ÍNDICE CYPHER MATRIX ]</code></a></div>
 
+
+<div align="right"><a href="#indice-cypher-matrix"><code>[ ⬆️ VOLVER AL ÍNDICE CYPHER MATRIX ]</code></a></div>
+
 ---
 ## Descargas Oficiales (v1.0.0 — Windows 10 / 11 x64)
 
 | Paquete Oficial | Descripción | Descarga Directa |
 | :--- | :--- | :--- |
-| **Instalador Oficial (Setup.exe)** | Instalador nativo WPF con auto-elevación UAC, creacion de accesos directos y desinstalador integrado. | **[⬇ Descargar MasterCommander_Setup_v1.0.0_x64.exe](https://github.com/nicolasgustavoramos/MasterCommander/releases/latest/download/MasterCommander_Setup_v1.0.0_x64.exe)** |
-| **Version Portable (.zip)** | Paquete autocontenido x64 listo para descomprimir y ejecutar sin instalacion ni cambios en el sistema. | **[📦 Descargar MasterCommander_v1.0.0_Portable_x64.zip](https://github.com/nicolasgustavoramos/MasterCommander/releases/latest/download/MasterCommander_v1.0.0_Portable_x64.zip)** |
-| **Ejecutable Principal (.exe)** | Binario principal ofuscado x64 (requiere las librerias del paquete portable o instalacion previa). | **[⚡ Descargar MasterCommander.exe](https://github.com/nicolasgustavoramos/MasterCommander/releases/latest/download/MasterCommander.exe)** |
+| **Instalador Oficial (Setup.exe)** | Instalador nativo WPF con auto-elevación UAC, creación de accesos directos y desinstalador integrado. | **[⬇ Descargar MasterCommander_Setup_v1.0.0_x64.exe](https://github.com/nicolasgustavoramos/MasterCommander/releases/latest/download/MasterCommander_Setup_v1.0.0_x64.exe)** |
+| **Version Portable (.zip)** | Paquete autocontenido x64 listo para descomprimir y ejecutar sin instalación ni cambios en el sistema. | **[📦 Descargar MasterCommander_v1.0.0_Portable_x64.zip](https://github.com/nicolasgustavoramos/MasterCommander/releases/latest/download/MasterCommander_v1.0.0_Portable_x64.zip)** |
+| **Ejecutable Principal (.exe)** | Binario principal ofuscado x64 (requiere las librerias del paquete portable o instalación previa). | **[⚡ Descargar MasterCommander.exe](https://github.com/nicolasgustavoramos/MasterCommander/releases/latest/download/MasterCommander.exe)** |
 | **Verificación de Integridad** | Huellas criptográficas SHA-256 oficiales de todos los binarios publicados. | **[🛡️ Descargar SHA256SUMS.txt](https://github.com/nicolasgustavoramos/MasterCommander/releases/latest/download/SHA256SUMS.txt)** |
 
 > **Nota sobre GitHub Releases:** Puedes consultar todas las versiones, notas de lanzamiento y activos adjuntos en **[Releases Oficiales](https://github.com/nicolasgustavoramos/MasterCommander/releases)**.
+
+
+<div align="right"><a href="#indice-cypher-matrix"><code>[ ⬆️ VOLVER AL ÍNDICE CYPHER MATRIX ]</code></a></div>
 
 
 <div align="right"><a href="#indice-cypher-matrix"><code>[ ⬆️ VOLVER AL ÍNDICE CYPHER MATRIX ]</code></a></div>
@@ -113,6 +119,9 @@ Get-FileHash .\MasterCommander_Setup_v1.0.0_x64.exe -Algorithm SHA256
 
 <div align="right"><a href="#indice-cypher-matrix"><code>[ ⬆️ VOLVER AL ÍNDICE CYPHER MATRIX ]</code></a></div>
 
+
+<div align="right"><a href="#indice-cypher-matrix"><code>[ ⬆️ VOLVER AL ÍNDICE CYPHER MATRIX ]</code></a></div>
+
 ---
 ## Galería Visual de la Aplicación
 
@@ -127,6 +136,9 @@ Get-FileHash .\MasterCommander_Setup_v1.0.0_x64.exe -Algorithm SHA256
 | <img src="assets/img/cap_05_gestor_puertos.png" alt="Gestor de Puertos" width="420" /> | <img src="assets/img/cap_06_visor_hardware.png" alt="Visor Hardware" width="420" /> |
 | **Ecosistema de 3 Widgets HUD Flotantes** | **6 Skins Visuales y Selector de 10 Idiomas** |
 | <img src="assets/img/cap_07_widgets_hud.png" alt="Widgets HUD" width="420" /> | <img src="assets/img/cap_08_skins_idiomas.png" alt="Skins e Idiomas" width="420" /> |
+
+
+<div align="right"><a href="#indice-cypher-matrix"><code>[ ⬆️ VOLVER AL ÍNDICE CYPHER MATRIX ]</code></a></div>
 
 
 <div align="right"><a href="#indice-cypher-matrix"><code>[ ⬆️ VOLVER AL ÍNDICE CYPHER MATRIX ]</code></a></div>
@@ -148,6 +160,9 @@ Master Commander traduce dinámicamente toda su interfaz en tiempo real sin rein
 | <img src="assets/flags/flag_hi.png" width="24" /> | `HI` | **हिन्दी (Hindi)** | Completa | Descarga opcional desde Sherpa-ONNX oficial |
 | <img src="assets/flags/flag_ar.png" width="24" /> | `AR` | **العربية (Árabe RTL)** | Completa (RTL) | Descarga opcional desde Sherpa-ONNX oficial |
 | <img src="assets/flags/flag_ru.png" width="24" /> | `RU` | **Русский (Ruso)** | Completa | Descarga opcional desde Sherpa-ONNX oficial |
+
+
+<div align="right"><a href="#indice-cypher-matrix"><code>[ ⬆️ VOLVER AL ÍNDICE CYPHER MATRIX ]</code></a></div>
 
 
 <div align="right"><a href="#indice-cypher-matrix"><code>[ ⬆️ VOLVER AL ÍNDICE CYPHER MATRIX ]</code></a></div>
@@ -225,12 +240,18 @@ Master Commander traduce dinámicamente toda su interfaz en tiempo real sin rein
 
 <div align="right"><a href="#indice-cypher-matrix"><code>[ ⬆️ VOLVER AL ÍNDICE CYPHER MATRIX ]</code></a></div>
 
+
+<div align="right"><a href="#indice-cypher-matrix"><code>[ ⬆️ VOLVER AL ÍNDICE CYPHER MATRIX ]</code></a></div>
+
 ---
 ## Ecosistema Visual: 6 Skins HUD y 3 Widgets Flotantes
 
 - **6 Skins Visuales Cambiables en Caliente:** `Cypher` (Verde Matrix), `DeepBlue` (Cian Táctico), `Amber` (Fósforo Ámbar), `Fux` (Neón Magenta), `Light` (Alto Contraste Diurno) y `Ultra` (Negro Puro OLED).
 - **3 Widgets HUD Flotantes:** Monitor Clásico de Anillos Circulares, Barra HUD Compacta Superior y Osciloscopio Gráfico Electrocardiograma (ECG) en tiempo real.
 - **Modo Simulación (Seguro) Activado de Fábrica:** Permite probar todas las herramientas sin modificar archivos ni registros hasta desactivar explícitamente la casilla de seguridad.
+
+
+<div align="right"><a href="#indice-cypher-matrix"><code>[ ⬆️ VOLVER AL ÍNDICE CYPHER MATRIX ]</code></a></div>
 
 
 <div align="right"><a href="#indice-cypher-matrix"><code>[ ⬆️ VOLVER AL ÍNDICE CYPHER MATRIX ]</code></a></div>
@@ -266,6 +287,9 @@ Además de las 33 herramientas principales, la barra inferior integra **13 contr
 
 <div align="right"><a href="#indice-cypher-matrix"><code>[ ⬆️ VOLVER AL ÍNDICE CYPHER MATRIX ]</code></a></div>
 
+
+<div align="right"><a href="#indice-cypher-matrix"><code>[ ⬆️ VOLVER AL ÍNDICE CYPHER MATRIX ]</code></a></div>
+
 ---
 ## Estructura de la Solución (3 Proyectos Nativo x64 — 52 Archivos)
 
@@ -280,6 +304,9 @@ Además de las 33 herramientas principales, la barra inferior integra **13 contr
 - **Zero-Injection PowerShell (`-EncodedCommand Base64`):** Todos los comandos administrativos se serializan en UTF-16LE Base64, eliminando riesgos por comillas o caracteres especiales en rutas.
 - **Escudos Anti-Destrucción:** Listas de exclusión protegida para carpetas críticas del sistema operativo, protección de procesos/servicios del kernel contra cierres accidentales (anti-BSOD) y bloqueo de formateo sobre la unidad del sistema.
 - **Ofuscación de Produccion (`Obfuscar`):** Proteccion de simbolos en compilacion Release x64 junto con verificación criptográfica `SHA-256`.
+
+
+<div align="right"><a href="#indice-cypher-matrix"><code>[ ⬆️ VOLVER AL ÍNDICE CYPHER MATRIX ]</code></a></div>
 
 
 <div align="right"><a href="#indice-cypher-matrix"><code>[ ⬆️ VOLVER AL ÍNDICE CYPHER MATRIX ]</code></a></div>
@@ -318,6 +345,9 @@ flowchart TD
 
 <div align="right"><a href="#indice-cypher-matrix"><code>[ ⬆️ VOLVER AL ÍNDICE CYPHER MATRIX ]</code></a></div>
 
+
+<div align="right"><a href="#indice-cypher-matrix"><code>[ ⬆️ VOLVER AL ÍNDICE CYPHER MATRIX ]</code></a></div>
+
 ---
 ## Instalación, Automatización CLI y Requisitos
 
@@ -332,6 +362,9 @@ flowchart TD
 
 <div align="right"><a href="#indice-cypher-matrix"><code>[ ⬆️ VOLVER AL ÍNDICE CYPHER MATRIX ]</code></a></div>
 
+
+<div align="right"><a href="#indice-cypher-matrix"><code>[ ⬆️ VOLVER AL ÍNDICE CYPHER MATRIX ]</code></a></div>
+
 ---
 <div align="center">
 
@@ -341,6 +374,7 @@ flowchart TD
 *Ingeniería de Software Nativo para Windows • Master Commander v1.0.0*
 
 </div>
+
 
 
 
