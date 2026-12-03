@@ -791,3 +791,115 @@ window.renderEncyclopedia = function () {
     if (targetId === "tab-diagrams") drawSvgDiagrams();
   });
 })();
+(function upgradeEncyclopediaPanelsAndSixDiagrams() {
+  function renderDocSection(containerId, itemsList) {
+    var box = document.getElementById(containerId);
+    if (!box) return;
+    if (!Array.isArray(itemsList) || !itemsList.length) {
+      box.innerHTML = '<article class="doc-card"><h3>Cargando documentación...</h3><ul><li>Verifica que los archivos de datos estén disponibles.</li></ul></article>';
+      return;
+    }
+    box.innerHTML = itemsList.map(function (c) {
+      return '<article class="doc-card"><h3>' + c.title + '</h3><ul>' + c.items.map(function (i) { return '<li>' + i + '</li>'; }).join("") + '</ul></article>';
+    }).join("");
+  }
+
+  function hydrateAllDocTabs() {
+    renderDocSection("tesis-content-container", window.MC_DATA_UI && window.MC_DATA_UI.tesisCards);
+    renderDocSection("manual-content-container", window.MC_DATA_UI && window.MC_DATA_UI.manualCards);
+    renderDocSection("audit-content-container", window.MC_DATA_CODE && window.MC_DATA_CODE.auditCards);
+  }
+
+  function renderSixEngineeringDiagrams() {
+    var host = document.querySelector("#tab-diagrams .diagrams-grid");
+    if (!host) return;
+    var tabBtn = document.querySelector('[data-tab="tab-diagrams"]');
+    if (tabBtn) tabBtn.textContent = "🔀 6 Diagramas de Arquitectura";
+
+    function node(x, y, w, h, title, sub, border) {
+      var stroke = border || "#00FF41";
+      return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="6" fill="#06110A" stroke="' + stroke + '" stroke-width="1.6"/>' +
+             '<text x="' + (x + w / 2) + '" y="' + (y + (sub ? 21 : 27)) + '" fill="' + stroke + '" font-family="Consolas,monospace" font-size="11.5" font-weight="bold" text-anchor="middle">' + title + '</text>' +
+             (sub ? '<text x="' + (x + w / 2) + '" y="' + (y + 38) + '" fill="#8CB898" font-family="Consolas,monospace" font-size="10" text-anchor="middle">' + sub + '</text>' : '');
+    }
+    function ln(x1, y1, x2, y2, lbl) {
+      var mx = (x1 + x2) / 2, my = (y1 + y2) / 2 - 4;
+      return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="#00FF41" stroke-width="1.4" stroke-dasharray="none"/>' +
+             '<circle cx="' + x2 + '" cy="' + y2 + '" r="3" fill="#00FF41"/>' +
+             (lbl ? '<text x="' + mx + '" y="' + my + '" fill="#5CFF85" font-family="Consolas,monospace" font-size="9.5" text-anchor="middle">' + lbl + '</text>' : '');
+    }
+
+    var d1 = '<svg viewBox="0 0 780 245" width="100%">' +
+      node(245,8,290,46,"MasterCommander_Setup_v1.0.0_x64.exe","Instalador WPF Single-File + Elevación UAC") +
+      ln(320,54,195,88,"Despliega") + ln(460,54,585,88,"Instala") +
+      node(35,88,320,46,"MasterCommander.exe (.NET 9 WPF x64)","Consola Principal + 33 Módulos + Matrix 60 FPS") +
+      node(435,88,300,46,"Uninstall_MasterCommander.exe","Desinstalador Cypher HUD + Limpieza Registro") +
+      ln(105,134,105,175) + ln(195,134,390,175) + ln(290,134,650,175) +
+      node(15,175,215,50,"FileRecoveryWindow","Raw Disk Unsafe + MFT + Carving") +
+      node(255,175,265,50,"SpeechService (Vesna AI)","Sherpa-ONNX VITS-Piper 100% Offline") +
+      node(545,175,220,50,"3 Widgets HUD + 10 Idiomas","Anillos / Barra / ECG + Árabe RTL") + '</svg>';
+
+    var d2 = '<svg viewBox="0 0 780 220" width="100%">' +
+      node(15,82,155,52,"Operador / Teclado","Clic o F1 / F5 / Tab") +
+      ln(170,108,225,108,"Evento") +
+      node(225,82,195,52,"SemaphoreSlim(1,1)","Cola Exclusiva + CancelToken") +
+      ln(420,96,490,42,"Simulación ON") + ln(420,120,490,162,"Modo Real") +
+      node(490,14,270,48,"Vista Previa Segura (Por Defecto)","Cero cambios en disco o registro","#D4FF00") +
+      node(490,86,270,48,"PowerShell -EncodedCommand","UTF-16LE Base64 Anti-Inyección") +
+      ln(625,134,625,158) +
+      node(490,158,270,48,"Telemetría + Voz Vesna + QuestPDF","Informe ejecutivo en /Logs") + '</svg>';
+
+    var d3 = '<svg viewBox="0 0 780 205" width="100%">' +
+      node(15,75,185,54,"\\\\.\\PhysicalDriveX","Acceso Raw Sectorial (Unsafe)") +
+      ln(200,90,260,34) + ln(200,102,260,102) + ln(200,114,260,170) +
+      node(260,10,235,46,"Nivel 1: Papelera ($I / $R)","Metadatos, fecha y ruta original") +
+      node(260,79,235,46,"Nivel 2: MFT NTFS (FILE0)","Registros borrados y clusters") +
+      node(260,148,235,46,"Nivel 3: File Carving Raw","+25 firmas mágicas binarias") +
+      ln(495,34,555,92) + ln(495,102,555,102) + ln(495,170,555,112) +
+      node(555,75,210,54,"Preview RAM & Rescate","Bloqueo Anti-Sobrescritura","#5CFF85") + '</svg>';
+
+    var d4 = '<svg viewBox="0 0 780 195" width="100%">' +
+      node(15,70,190,54,"LanguageManager (i18n)","10 JSON (6,403 líneas c/u)") +
+      ln(205,85,275,40,"UI en Vivo") + ln(205,110,275,142,"Texto / Hover") +
+      node(275,14,230,48,"Árbol Visual WPF + RTL","Cambio sin reiniciar (AR RTL)") +
+      node(275,118,230,48,"SpeechService (_speechSeq)","Interrupción instantánea sin eco") +
+      ln(505,142,565,142,"Inferencia CPU") +
+      node(565,114,200,56,"Sherpa-ONNX + PortAudio","Voz Vesna 100% Offline","#5CFF85") + '</svg>';
+
+    var d5 = '<svg viewBox="0 0 780 195" width="100%">' +
+      node(15,70,195,54,"Sensores Win32 / WMI / CIM","GetSystemTimes + GlobalMemory") +
+      ln(210,97,275,97,"Tick 1000 ms") +
+      node(275,70,210,54,"Motor Telemétrico Central","CPU, RAM, NET, TEMP, BAT, FPS") +
+      ln(485,84,550,36) + ln(485,97,550,97) + ln(485,110,550,158) +
+      node(550,12,215,44,"Widget Anillos HUD","Arcos vectoriales Topmost") +
+      node(550,75,215,44,"Widget Barra Compacta","Acoplable en borde superior") +
+      node(550,138,215,44,"Widget Osciloscopio ECG","Historial Polyline en vivo") + '</svg>';
+
+    var d6 = '<svg viewBox="0 0 780 195" width="100%">' +
+      node(255,10,270,44,"6 Capas de Blindaje y Seguridad","Arquitectura Defensiva x64","#FF5555") +
+      ln(290,54,95,95) + ln(350,54,290,95) + ln(430,54,490,95) + ln(490,54,685,95) +
+      node(15,95,165,68,"1. UAC + Base64","Cero inyección\nPowerShell") +
+      node(195,95,185,68,"2. Anti-BSOD & SO","Protección kernel\ny unidad C:") +
+      node(395,95,185,68,"3. Exclusión Segura","21 apps críticas\ny rutas protegidas") +
+      node(595,95,170,68,"4. Obfuscar + OTA","Ofuscación x64\ny hash SHA-256") + '</svg>';
+
+    host.innerHTML =
+      '<div class="diagram-card"><h3>1. Arquitectura Global del Ecosistema (3 Proyectos x64 Autocontenidos)</h3>' + d1 + '</div>' +
+      '<div class="diagram-card"><h3>2. Flujo de Ejecución Segura, Concurrencia y Síntesis Vocal Vesna</h3>' + d2 + '</div>' +
+      '<div class="diagram-card"><h3>3. Pipeline Forense de 3 Niveles (Papelera $I + MFT NTFS + File Carving)</h3>' + d3 + '</div>' +
+      '<div class="diagram-card"><h3>4. Motor Multilingüe en Vivo (10 Idiomas + RTL) y Voz Neuronal Offline</h3>' + d4 + '</div>' +
+      '<div class="diagram-card"><h3>5. Telemetría Hardware en Tiempo Real (Win32/WMI) y 3 Widgets HUD</h3>' + d5 + '</div>' +
+      '<div class="diagram-card"><h3>6. Las 6 Capas de Blindaje Nativo, Anti-BSOD y Verificación SHA-256</h3>' + d6 + '</div>';
+  }
+
+  hydrateAllDocTabs();
+  renderSixEngineeringDiagrams();
+
+  document.addEventListener("click", function (e) {
+    var tab = e.target.closest(".enc-tab");
+    if (!tab) return;
+    var targetId = tab.getAttribute("data-tab");
+    if (targetId === "tab-tesis" || targetId === "tab-manual" || targetId === "tab-audit") hydrateAllDocTabs();
+    if (targetId === "tab-diagrams") renderSixEngineeringDiagrams();
+  });
+})();
