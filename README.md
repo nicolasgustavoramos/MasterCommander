@@ -1,9 +1,9 @@
 ﻿<div align="center">
 
-<img src="assets/img/logo_mc.png" alt="Master Commander v1.0.0" width="180" />
+<img src="assets/img/logo_mc.png" alt="Master Commander v1.0.0" width="190" />
 
 # MASTER COMMANDER v1.0.0
-### Suite Integral de Diagnostico, Seguridad, Forense y Telemetria HUD para Windows x64
+### Suite Integral Nativa (.NET 9 WPF / C# / Win32 / Unsafe I/O) de Diagnostico Profundo, Limpieza, Seguridad, Redes, Forense y Telemetria HUD
 
 <img src="assets/img/badge_platform.svg" alt="Windows 10/11 x64" />
 <img src="assets/img/badge_framework.svg" alt=".NET 9.0 WPF" />
@@ -11,27 +11,168 @@
 <img src="assets/img/badge_voice.svg" alt="Vesna AI Offline" />
 <img src="assets/img/badge_offline.svg" alt="100% Local" />
 
-- **[PORTAL WEB OFICIAL Y SIMULADOR INTERACTIVO](https://nicolasgustavoramos.github.io/MasterCommander/)**
-- **[DESCARGAR INSTALADOR OFICIAL (Setup.exe)](https://github.com/MasterCommander/releases/latest/download/MasterCommander_Setup_v1.0.0_x64.exe)**
-- **[DESCARGAR VERSION PORTABLE (.zip)](https://github.com/MasterCommander/releases/latest/download/MasterCommander_v1.0.0_Portable_x64.zip)**
-- **[VERIFICAR HASHES INTEGRIDAD (SHA256SUMS.txt)](https://github.com/MasterCommander/releases/latest/download/SHA256SUMS.txt)**
+**[🌐 PORTAL WEB OFICIAL Y SIMULADOR INTERACTIVO](https://nicolasgustavoramos.github.io/MasterCommander/)**
 
 </div>
 
 ---
 
-## Que es Master Commander
+## Descargas Oficiales (v1.0.0 — Windows 10 / 11 x64)
 
-**Master Commander v1.0.0** (desarrollado por **SNK Pro Developments**) es una consola unificada para Windows 10/11 x64 que integra herramientas de diagnóstico, seguridad, mantenimiento y forense en entorno 100% offline.
+| Paquete Oficial | Descripcion | Descarga Directa |
+| :--- | :--- | :--- |
+| **Instalador Oficial (Setup.exe)** | Instalador nativo WPF con auto-elevacion UAC, creacion de accesos directos y desinstalador integrado. | **[⬇ Descargar MasterCommander_Setup_v1.0.0_x64.exe](https://github.com/nicolasgustavoramos/MasterCommander/releases/latest/download/MasterCommander_Setup_v1.0.0_x64.exe)** |
+| **Version Portable (.zip)** | Paquete autocontenido x64 listo para descomprimir y ejecutar sin instalacion ni cambios en el sistema. | **[📦 Descargar MasterCommander_v1.0.0_Portable_x64.zip](https://github.com/nicolasgustavoramos/MasterCommander/releases/latest/download/MasterCommander_v1.0.0_Portable_x64.zip)** |
+| **Ejecutable Principal (.exe)** | Binario principal ofuscado x64 (requiere las librerias del paquete portable o instalacion previa). | **[⚡ Descargar MasterCommander.exe](https://github.com/nicolasgustavoramos/MasterCommander/releases/latest/download/MasterCommander.exe)** |
+| **Verificacion de Integridad** | Huellas criptograficas SHA-256 oficiales de todos los binarios publicados. | **[🛡️ Descargar SHA256SUMS.txt](https://github.com/nicolasgustavoramos/MasterCommander/releases/latest/download/SHA256SUMS.txt)** |
 
-## Arsenales y Modulos Incluidos (33 Herramientas Integradas)
+> **Nota sobre GitHub Releases:** Puedes consultar todas las versiones, notas de lanzamiento y activos adjuntos en **[Releases Oficiales](https://github.com/nicolasgustavoramos/MasterCommander/releases)**.
 
-El sistema agrupa 33 módulos organizados en 7 secciones principales (Diagnóstico, Respaldo y Forense, Limpieza, Control y Optimización, Red y Seguridad, Herramientas de Disco, y Automatización e IA Vocal). Para consultar el listado técnico detallado de cada módulo y su tabla de capacidades, puede consultar el archivo de repositorio principal.
+---
+## Galeria Visual de la Aplicacion
+
+> *(Espacios preparados para las capturas oficiales de Master Commander v1.0.0 en alta definicion).*
+
+| Consola Principal Cypher HUD (`Auto-Piloto`) | Pantalla de Bienvenida y Terminos Legales |
+| :---: | :---: |
+| <img src="assets/img/cap_01_consola_principal.png" alt="Consola Principal" width="420" /> | <img src="assets/img/cap_02_bienvenida.png" alt="Pantalla Bienvenida" width="420" /> |
+| **Recuperador Forense (`MFT + File Carving`)** | **Gestor de Particiones (`GPT/MBR + Cola Segura`)** |
+| <img src="assets/img/cap_03_recuperador_forense.png" alt="Recuperador Forense" width="420" /> | <img src="assets/img/cap_04_gestor_particiones.png" alt="Gestor Particiones" width="420" /> |
+| **Gestor de Puertos y Topologia de Red** | **Visor de Hardware Completo (`8 Categorias WMI`)** |
+| <img src="assets/img/cap_05_gestor_puertos.png" alt="Gestor de Puertos" width="420" /> | <img src="assets/img/cap_06_visor_hardware.png" alt="Visor Hardware" width="420" /> |
+| **Ecosistema de 3 Widgets HUD Flotantes** | **6 Skins Visuales y Selector de 10 Idiomas** |
+| <img src="assets/img/cap_07_widgets_hud.png" alt="Widgets HUD" width="420" /> | <img src="assets/img/cap_08_skins_idiomas.png" alt="Skins e Idiomas" width="420" /> |
+
+---
+
+## Internacionalizacion (10 Idiomas) y Voz Neuronal Vesna AI (`Sherpa-ONNX`)
+
+Master Commander traduce dinamicamente toda su interfaz en tiempo real sin reiniciar la aplicacion e integra sintesis vocal neuronal 100 % offline mediante **Sherpa-ONNX (VITS-Piper)**:
+
+| Bandera | Codigo | Idioma | Traduccion UI Completa | Sintesis Vocal Vesna Offline |
+| :---: | :---: | :--- | :---: | :--- |
+| <img src="assets/flags/flag_es.png" width="24" /> | `ES` | **Espanol** | Completa (Nativo) | Incluida de serie (`es_ES-davefx-medium` / Vesna) |
+| <img src="assets/flags/flag_ca.png" width="24" /> | `CA` | **Catala** | Completa | Compatible con paquete neuronal |
+| <img src="assets/flags/flag_en.png" width="24" /> | `EN` | **English** | Completa | Compatible con paquete neuronal |
+| <img src="assets/flags/flag_pt.png" width="24" /> | `PT` | **Portugues** | Completa | Compatible con paquete neuronal |
+| <img src="assets/flags/flag_it.png" width="24" /> | `IT` | **Italiano** | Completa | Compatible con paquete neuronal |
+| <img src="assets/flags/flag_fr.png" width="24" /> | `FR` | **Francais** | Completa | Compatible con paquete neuronal |
+| <img src="assets/flags/flag_zh.png" width="24" /> | `ZH` | **中文 (Chino)** | Completa | Descarga opcional desde Sherpa-ONNX oficial |
+| <img src="assets/flags/flag_hi.png" width="24" /> | `HI` | **हिन्दी (Hindi)** | Completa | Descarga opcional desde Sherpa-ONNX oficial |
+| <img src="assets/flags/flag_ar.png" width="24" /> | `AR` | **العربية (Arabe RTL)** | Completa (RTL) | Descarga opcional desde Sherpa-ONNX oficial |
+| <img src="assets/flags/flag_ru.png" width="24" /> | `RU` | **Русский (Ruso)** | Completa | Descarga opcional desde Sherpa-ONNX oficial |
+
+---
+## Arsenal Completo de 33 Herramientas (7 Secciones)
+
+### 1. Diagnostico y Evaluacion Inicial
+
+| Herramienta | Capacidad Tecnica y Funcion Principal |
+| :--- | :--- |
+| **⚡ Auto-Piloto** | Protocolo automatico en 5 fases (Papelera, Temporales, DNS, Navegadores y Logs) con calculo exacto de espacio liberado. |
+| **Diagnostico Global** | Audita salud SMART de discos, uso de RAM, tiempo activo, Windows Defender, Firewall y latencia de red. |
+| **Visor de Hardware Completo** | Inspecciona 8 categorias WMI/CIM (CPU, zocalos RAM, GPU, placa base, almacenamiento, red, TPM 2.0 y BIOS). |
+| **Estado de Conexion y Ping** | Mide latencia minima/media/maxima, Jitter, perdida de paquetes e IP publica en tiempo real. |
+| **Test de Velocidad** | Medicion real en memoria de velocidad de bajada y subida contra nodos edge de Cloudflare. |
+| **Reporte de Bateria** | Analiza capacidad de diseno frente a capacidad actual (`mWh`), ciclos de carga y desgaste real. |
+
+### 2. Respaldo Preventivo y Rescate Forense
+
+| Herramienta | Capacidad Tecnica y Funcion Principal |
+| :--- | :--- |
+| **Gestor de Restauraciones** | Crea, lista y administra puntos de restauracion VSS sin limite de 24 horas y ajusta la cuota en disco. |
+| **Back Up de Registros** | Exporta e importa copias de seguridad de las ramas `HKLM`, `HKCU`, `HKCR` y `HKU` en `/Backups`. |
+| **Recuperador Forense de Archivos** | Escanea Papelera (`$I`), registros eliminados de la MFT NTFS y sectores fisicos `raw` (`unsafe`) por firmas magicas. |
+
+### 3. Limpieza y Saneamiento Profundo
+
+| Herramienta | Capacidad Tecnica y Funcion Principal |
+| :--- | :--- |
+| **Limpieza Profunda** | Purga temporales de usuario/sistema, vacia Papelera y permite gestionar `hiberfil.sys`. |
+| **Limpiar Caches Ocultas** | Elimina bases de datos de miniaturas (`thumbcache_*.db`, `iconcache_*.db`) y cache de resolucion DNS. |
+| **Limpiar Navegadores** | Limpieza multi-perfil en Chrome, Edge, Brave, Opera, Vivaldi y Firefox preservando contrasenas y marcadores. |
+| **Buscador de Duplicados** | Agrupa archivos por tamano exacto y huella criptografica **MD5** preservando siempre el archivo original. |
+| **Desinstalador de Programas** | Inventaria software instalado e incluye modo **Destruccion Forzada** para desinstaladores corruptos. |
+| **Eliminador de Bloatware** | Purga aplicaciones preinstaladas UWP innecesarias protegiendo 21 componentes esenciales de Windows. |
+
+### 4. Control en Tiempo Real y Optimizacion
+
+| Herramienta | Capacidad Tecnica y Funcion Principal |
+| :--- | :--- |
+| **Gestor de Procesos** | Monitoriza consumo de RAM e hilos con terminacion de arbol y escudo anti-BSOD para procesos criticos. |
+| **Gestor de Servicios** | Inicia, detiene, reinicia y cambia el modo de inicio de servicios Win32 protegiendo el nucleo del SO. |
+| **Gestor y Analizador de Inicio** | Audita claves `Run`, `StartupApproved`, carpetas Startup y Tareas Programadas detectando entradas huerfanas. |
+| **Optimizar Disco (SSD/HDD)** | Ejecuta `TRIM` nativo en NVMe/SSD, desfragmentacion en HDD y motor propio para unidades FAT32/exFAT. |
+### 5. Red, Seguridad y Reparacion del Sistema
+
+| Herramienta | Capacidad Tecnica y Funcion Principal |
+| :--- | :--- |
+| **Modulo de Red y Reparar Red Total** | Reset completo de Winsock y pila TCP/IP, limpieza ARP, renovacion DHCP y perfiles DNS 1-clic. |
+| **Trazador de Rutas (`Tracert`)** | Analisis salto a salto hasta el destino midiendo latencia y perdida de paquetes por nodo. |
+| **Gestor de Puertos** | Inspecciona sockets TCP/UDP abiertos, verifica firmas digitales **Authenticode** y bloquea IPs en Firewall. |
+| **Escaneo de Seguridad y Auditor** | Audita Windows Defender, Firewall, UAC, SmartScreen y Windows Update calculando puntuacion `0-100`. |
+| **Reparar Sistema (`SFC / DISM`)** | Verifica y restaura la integridad de archivos protegidos del sistema operativo Windows. |
+| **Actualizador de Drivers** | Inventaria controladores Plug & Play, detecta errores y crea copias de seguridad con `pnputil`. |
+| **Cazador de Archivos** | Escaneo ultrarrapido de archivos pesados agrupados por categoria para liberar almacenamiento al instante. |
+
+### 6. Herramientas de Disco (Protegidas con Doble Confirmacion)
+
+| Herramienta | Capacidad Tecnica y Funcion Principal |
+| :--- | :--- |
+| **Formateo de Unidades** | Formatea unidades externas USB/discos en `NTFS`, `exFAT` o `FAT32` con bloqueo estricto sobre la unidad del SO. |
+| **Gestor de Particiones** | Visualiza discos GPT/MBR con grafico circular vectorial, mapa arrastrable y cola transaccional segura. |
+
+### 7. Automatizacion, Reportes Ejecutivos y Telemetria
+
+| Herramienta | Capacidad Tecnica y Funcion Principal |
+| :--- | :--- |
+| **Programador de Tareas** | Crea tareas programadas nativas en Windows para mantenimientos desatendidos (`--silent`). |
+| **Exportar Reporte (`TXT / PDF`)** | Genera informes ejecutivos profesionales en PDF (**QuestPDF**) y texto plano en `/Logs`. |
+| **Historial de Reportes y `/Logs`** | Explora informes anteriores con vista previa en vivo o abre directamente `/Logs` y `/Backups`. |
+| **Visor MasterLog** | Auditor forense de `MasterCommander_Log.txt` con filtrado por severidad (`INFO`, `WARN`, `ERROR`). |
+| **Preguntas Frecuentes (`410 FAQ`)** | Enciclopedia interactiva integrada con 410 preguntas y respuestas sobre Windows y toda la suite. |
+
+---
+
+## Ecosistema Visual: 6 Skins HUD y 3 Widgets Flotantes
+
+- **6 Skins Visuales Cambiables en Caliente:** `Cypher` (Verde Matrix), `DeepBlue` (Cian Táctico), `Amber` (Fósforo Ámbar), `Fux` (Neón Magenta), `Light` (Alto Contraste Diurno) y `Ultra` (Negro Puro OLED).
+- **3 Widgets HUD Flotantes:** Monitor Clásico de Anillos Circulares, Barra HUD Compacta Superior y Osciloscopio Gráfico Electrocardiograma (ECG) en tiempo real.
+- **Modo Simulación (Seguro) Activado de Fábrica:** Permite probar todas las herramientas sin modificar archivos ni registros hasta desactivar explícitamente la casilla de seguridad.
+
+---
+## Arquitectura del Ecosistema (`.NET 9.0 WPF x64`)
+
+```mermaid
+flowchart TD
+    Setup["MasterCommander_Setup_v1.0.0_x64.exe (WPF UAC)"] --> App["MasterCommander.exe (.NET 9 WPF x64 Obfuscar)"]
+    Setup --> Uninst["Uninstall_MasterCommander.exe (Cypher HUD)"]
+    App --> Welcome["WelcomeWindow (Video MP4 + Terminos Legales)"]
+    Welcome --> Guide["QuickGuideWindow (18 Modulos Paso a Paso)"]
+    Guide --> Main["MainWindow (Consola Central + 33 Herramientas)"]
+    Main --> Forense["FileRecoveryWindow (Unsafe Raw Disk + MFT + Carving)"]
+    Main --> Widgets["3 Widgets HUD Flotantes (Anillos / Barra / ECG)"]
+    Main --> Voice["SpeechService (Vesna Sherpa-ONNX Offline)"]
+    Main --> I18n["LanguageManager (10 Idiomas JSON en Vivo)"]
+```
+
+## Instalacion, Automatizacion CLI y Requisitos
+
+1. **Instalacion Guiada:** Ejecuta `MasterCommander_Setup_v1.0.0_x64.exe` (solicita elevacion UAC), elige idioma y carpeta de destino. Incluye desinstalador dedicado con limpieza opcional de logs y configuracion.
+2. **Modo Portable:** Descomprime `MasterCommander_v1.0.0_Portable_x64.zip` en cualquier carpeta y ejecuta `MasterCommander.exe` como Administrador.
+3. **Ejecucion Silenciosa Programada (`--silent`):**
+   ```powershell
+   MasterCommander.exe --silent --task=autopiloto
+   ```
+4. **Requisitos del Sistema:** Windows 10 (1809+) o Windows 11 de 64 bits (`x64`), privilegios de Administrador y ~350 MB libres en disco (runtime .NET 9 y motor vocal Sherpa-ONNX autocontenidos).
+
+---
 
 <div align="center">
 
-<img src="assets/img/logo.png" alt="SNK Pro Developments" width="130" />
+<img src="assets/img/logo.png" alt="SNK Pro Developments" width="140" />
 
 **Desarrollado por SNK Pro Developments © 2026**
+*Ingenieria de Software Nativo para Windows • Master Commander v1.0.0*
 
 </div>
