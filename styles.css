@@ -1302,3 +1302,57 @@ display: none;
   background: var(--accent);
   color: #050505;
 }
+
+/* ======================== AJUSTE DE ALINEACIÓN NAVBAR HUD ================= */
+.nav-inner {
+  flex-wrap: nowrap;
+  gap: 12px;
+}
+
+.brand-link {
+  flex-shrink: 0;
+}
+
+.nav-links {
+  gap: 14px;
+  flex-shrink: 1;
+}
+
+.nav-links a,
+.hud-ctrl-btn,
+.nav-telemetry {
+  white-space: nowrap;
+}
+
+.nav-controls-hud {
+  flex-shrink: 0;
+  gap: 6px;
+}
+
+.hud-ctrl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 3px;
+}
+
+.hud-gear-btn {
+  border-left: 1px solid var(--btn-border);
+  margin-left: 2px;
+  padding: 0 8px;
+}
+
+.nav-telemetry {
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 3px;
+}
+
+@media (max-width: 1180px) {
+  .brand-sub,
+  .nav-telemetry {
+    display: none;
+  }
+}
