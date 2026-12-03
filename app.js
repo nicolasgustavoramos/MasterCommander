@@ -1,115 +1,91 @@
-﻿/* ==========================================================================
-   MASTER COMMANDER v1.0.0 — MOTOR INTERACTIVO WEB (SNK PRO DEVELOPMENTS)
-   ========================================================================== */
-
-document.addEventListener("DOMContentLoaded", () => {
-  initMatrixBackground();
-  initLanguageAndVoiceEngine();
-  initWpfSimulator();
-  renderArsenalCards();
-  renderMultimediaGallery();
-  renderEncyclopedia();
-  initMermaidDiagrams();
-  fetchGitHubReleaseStats();
+﻿document.addEventListener("DOMContentLoaded", function () {
+  try { initMatrixBackground(); } catch (e) { console.error(e); }
+  try { initLanguageAndVoiceEngine(); } catch (e) { console.error(e); }
+  try { initWpfSimulator(); } catch (e) { console.error(e); }
+  try { renderArsenalCards(); } catch (e) { console.error(e); }
+  try { renderMultimediaGallery(); } catch (e) { console.error(e); }
+  try { renderEncyclopedia(); } catch (e) { console.error(e); }
+  try { initMermaidDiagrams(); } catch (e) { console.error(e); }
+  try { fetchGitHubReleaseStats(); } catch (e) { console.error(e); }
 });
 
-/* ======================== 1. LLUVIA MATRIX DE FONDO ======================= */
 function initMatrixBackground() {
-  const canvas = document.getElementById("matrix-bg");
+  var canvas = document.getElementById("matrix-bg");
   if (!canvas) return;
-  const ctx = canvas.getContext("2d");
-  const chars = "ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜﾝ0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ@#$%&*";
-  const fontSize = 16;
-  let columns = 0;
-  let drops = [];
+  var ctx = canvas.getContext("2d");
+  var chars = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ@#$%&*";
+  var fontSize = 16;
+  var columns = 0;
+  var drops = [];
 
   function resize() {
     canvas.width = window.innerWidth;
     canvas.height = window.innerHeight;
     columns = Math.floor(canvas.width / fontSize);
-    drops = Array.from({ length: columns }, () => Math.floor(Math.random() * -50));
+    drops = [];
+    for (var i = 0; i < columns; i++) drops.push(Math.floor(Math.random() * -50));
   }
-
   resize();
   window.addEventListener("resize", resize);
 
-  setInterval(() => {
+  setInterval(function () {
     ctx.fillStyle = "rgba(5, 5, 5, 0.08)";
     ctx.fillRect(0, 0, canvas.width, canvas.height);
-    ctx.font = `bold ${fontSize}px Consolas, monospace`;
-
-    for (let i = 0; i < drops.length; i++) {
-      const ch = chars[Math.floor(Math.random() * chars.length)];
+    ctx.font = "bold " + fontSize + "px Consolas, monospace";
+    for (var i = 0; i < drops.length; i++) {
+      var ch = chars[Math.floor(Math.random() * chars.length)];
       ctx.fillStyle = Math.random() > 0.94 ? "#FFFFFF" : "#00FF41";
       ctx.fillText(ch, i * fontSize, drops[i] * fontSize);
-
-      if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
-        drops[i] = 0;
-      }
+      if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
       drops[i]++;
     }
   }, 45);
 }
 
-/* ======================== 2. MOTOR 10 IDIOMAS + ASISTENTE DE VOZ WEB ====== */
-const WEB_STATE = {
-  lang: "ES",
-  voiceEnabled: false,
-  voiceRate: 1.0,
-  voiceVol: 1.0,
-  lastSpoken: "",
-  lastSpokenAt: 0
-};
+var WEB_STATE = { lang: "ES", voiceEnabled: false, voiceRate: 1.0, voiceVol: 1.0, lastSpoken: "", lastSpokenAt: 0 };
+var BCP47_MAP = { ES: "es-ES", CA: "ca-ES", EN: "en-US", PT: "pt-PT", IT: "it-IT", FR: "fr-FR", ZH: "zh-CN", HI: "hi-IN", AR: "ar-SA", RU: "ru-RU" };
 
-const BCP47_MAP = {
-  ES: "es-ES", CA: "ca-ES", EN: "en-US", PT: "pt-PT", IT: "it-IT",
-  FR: "fr-FR", ZH: "zh-CN", HI: "hi-IN", AR: "ar-SA", RU: "ru-RU"
-};
-
-function speakWeb(text, force = false) {
+function speakWeb(text, force) {
   if (!WEB_STATE.voiceEnabled || !("speechSynthesis" in window) || !text) return;
-  const clean = text.replace(/[#*`>_~|•▸►✔✅❌⚠🛑🔥💡📋🌐📁🔍⚡🔉🔊🎙️🤖🎛️🔧📖🧭🧹↺ⓘ⬇⚙️🖥️🎨]/g, " ").replace(/\s+/g, " ").trim();
+  var clean = String(text).replace(/[#*`>_~|•▸►✔✅❌⚠🛑🔥💡📋🌐📁🔍⚡🔉🔊🎙️🤖🎛️🔧📖🧭🧹↺ⓘ⬇⚙️🖥️🎨]/g, " ").replace(/\s+/g, " ").trim();
   if (!clean) return;
-
-  const now = Date.now();
+  var now = Date.now();
   if (!force && clean === WEB_STATE.lastSpoken && now - WEB_STATE.lastSpokenAt < 2500) return;
   WEB_STATE.lastSpoken = clean;
   WEB_STATE.lastSpokenAt = now;
-
   try {
     window.speechSynthesis.cancel();
-    const utter = new SpeechSynthesisUtterance(clean.slice(0, 320));
+    var utter = new SpeechSynthesisUtterance(clean.slice(0, 320));
     utter.lang = BCP47_MAP[WEB_STATE.lang] || "es-ES";
     utter.rate = WEB_STATE.voiceRate;
     utter.volume = WEB_STATE.voiceVol;
     window.speechSynthesis.speak(utter);
-  } catch (_) {}
+  } catch (e) {}
 }
 
 function initLanguageAndVoiceEngine() {
-  const langBtn = document.getElementById("web-lang-btn");
-  const langMenu = document.getElementById("web-lang-menu");
-  const voiceToggle = document.getElementById("web-voice-toggle");
-  const voiceGear = document.getElementById("web-voice-settings-btn");
-  const voicePanel = document.getElementById("web-voice-panel");
-  const rateSlider = document.getElementById("web-voice-rate");
-  const volSlider = document.getElementById("web-voice-vol");
-  const rateVal = document.getElementById("web-voice-rate-val");
-  const volVal = document.getElementById("web-voice-vol-val");
-  const testBtn = document.getElementById("web-voice-test");
+  var langBtn = document.getElementById("web-lang-btn");
+  var langMenu = document.getElementById("web-lang-menu");
+  var voiceToggle = document.getElementById("web-voice-toggle");
+  var voiceGear = document.getElementById("web-voice-settings-btn");
+  var voicePanel = document.getElementById("web-voice-panel");
+  var rateSlider = document.getElementById("web-voice-rate");
+  var volSlider = document.getElementById("web-voice-vol");
+  var rateVal = document.getElementById("web-voice-rate-val");
+  var volVal = document.getElementById("web-voice-vol-val");
+  var testBtn = document.getElementById("web-voice-test");
 
   if (langBtn && langMenu) {
-    langBtn.addEventListener("click", (e) => {
+    langBtn.addEventListener("click", function (e) {
       e.stopPropagation();
       if (voicePanel) voicePanel.hidden = true;
       langMenu.hidden = !langMenu.hidden;
     });
-
-    langMenu.querySelectorAll("button[data-lang]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const code = btn.getAttribute("data-lang");
+    langMenu.querySelectorAll("button[data-lang]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var code = btn.getAttribute("data-lang");
         applyWebLanguage(code);
-        langMenu.querySelectorAll("button[data-lang]").forEach(b => b.classList.remove("active"));
+        langMenu.querySelectorAll("button[data-lang]").forEach(function (b) { b.classList.remove("active"); });
         btn.classList.add("active");
         langMenu.hidden = true;
       });
@@ -117,21 +93,18 @@ function initLanguageAndVoiceEngine() {
   }
 
   if (voiceToggle) {
-    voiceToggle.addEventListener("click", () => {
+    voiceToggle.addEventListener("click", function () {
       WEB_STATE.voiceEnabled = !WEB_STATE.voiceEnabled;
-      const preset = window.MC_DATA_UI?.i18nPresets?.[WEB_STATE.lang] || window.MC_DATA_UI.i18nPresets.ES;
+      var preset = (window.MC_DATA_UI && window.MC_DATA_UI.i18nPresets && window.MC_DATA_UI.i18nPresets[WEB_STATE.lang]) || window.MC_DATA_UI.i18nPresets.ES;
       voiceToggle.textContent = WEB_STATE.voiceEnabled ? preset.voiceOn : preset.voiceOff;
       voiceToggle.classList.toggle("active", WEB_STATE.voiceEnabled);
-      if (WEB_STATE.voiceEnabled) {
-        speakWeb(preset.voiceTestPhrase, true);
-      } else if ("speechSynthesis" in window) {
-        window.speechSynthesis.cancel();
-      }
+      if (WEB_STATE.voiceEnabled) speakWeb(preset.voiceTestPhrase, true);
+      else if ("speechSynthesis" in window) window.speechSynthesis.cancel();
     });
   }
 
   if (voiceGear && voicePanel) {
-    voiceGear.addEventListener("click", (e) => {
+    voiceGear.addEventListener("click", function (e) {
       e.stopPropagation();
       if (langMenu) langMenu.hidden = true;
       voicePanel.hidden = !voicePanel.hidden;
@@ -139,407 +112,332 @@ function initLanguageAndVoiceEngine() {
   }
 
   if (rateSlider && rateVal) {
-    rateSlider.addEventListener("input", () => {
+    rateSlider.addEventListener("input", function () {
       WEB_STATE.voiceRate = parseFloat(rateSlider.value);
-      rateVal.textContent = `${WEB_STATE.voiceRate.toFixed(2)}x`;
+      rateVal.textContent = WEB_STATE.voiceRate.toFixed(2) + "x";
     });
   }
 
   if (volSlider && volVal) {
-    volSlider.addEventListener("input", () => {
+    volSlider.addEventListener("input", function () {
       WEB_STATE.voiceVol = parseInt(volSlider.value, 10) / 100;
-      volVal.textContent = `${volSlider.value}%`;
+      volVal.textContent = volSlider.value + "%";
     });
   }
 
   if (testBtn) {
-    testBtn.addEventListener("click", () => {
+    testBtn.addEventListener("click", function () {
       WEB_STATE.voiceEnabled = true;
-      const preset = window.MC_DATA_UI?.i18nPresets?.[WEB_STATE.lang] || window.MC_DATA_UI.i18nPresets.ES;
-      if (voiceToggle) {
-        voiceToggle.textContent = preset.voiceOn;
-        voiceToggle.classList.add("active");
-      }
+      var preset = (window.MC_DATA_UI && window.MC_DATA_UI.i18nPresets && window.MC_DATA_UI.i18nPresets[WEB_STATE.lang]) || window.MC_DATA_UI.i18nPresets.ES;
+      if (voiceToggle) { voiceToggle.textContent = preset.voiceOn; voiceToggle.classList.add("active"); }
       speakWeb(preset.voiceTestPhrase, true);
     });
   }
 
-  document.addEventListener("click", (e) => {
+  document.addEventListener("click", function (e) {
     if (langMenu && !langMenu.contains(e.target) && e.target !== langBtn) langMenu.hidden = true;
     if (voicePanel && !voicePanel.contains(e.target) && e.target !== voiceGear) voicePanel.hidden = true;
   });
 
-  document.addEventListener("mouseover", (e) => {
+  document.addEventListener("mouseover", function (e) {
     if (!WEB_STATE.voiceEnabled) return;
-    const target = e.target.closest(".hud-card, .btn-cyber, .shot-card, .doc-card, .sim-btn, .enc-tab");
+    var target = e.target.closest(".hud-card, .btn-cyber, .shot-card, .doc-card, .sim-btn, .enc-tab");
     if (!target) return;
-    const heading = target.querySelector("h3, h4, strong");
-    const msg = heading ? `${heading.textContent}. ${target.querySelector("p, small")?.textContent || ""}` : target.textContent;
+    var heading = target.querySelector("h3, h4, strong");
+    var sub = target.querySelector("p, small");
+    var msg = heading ? (heading.textContent + ". " + (sub ? sub.textContent : "")) : target.textContent;
     speakWeb(msg, false);
   });
 }
 
 function applyWebLanguage(code) {
-  const presets = window.MC_DATA_UI?.i18nPresets;
+  var presets = window.MC_DATA_UI && window.MC_DATA_UI.i18nPresets;
   if (!presets || !presets[code]) return;
   WEB_STATE.lang = code;
-  const p = presets[code];
-
+  var p = presets[code];
   document.documentElement.lang = code.toLowerCase();
   document.documentElement.dir = p.dir || "ltr";
-
-  const langBtn = document.getElementById("web-lang-btn");
+  var langBtn = document.getElementById("web-lang-btn");
   if (langBtn) langBtn.textContent = p.flag;
-
-  const heroSub = document.querySelector(".hero-subtitle");
+  var heroSub = document.querySelector(".hero-subtitle");
   if (heroSub) heroSub.textContent = p.heroSub;
-
-  const setupStrong = document.querySelector("#btn-download-setup strong");
+  var setupStrong = document.querySelector("#btn-download-setup strong");
   if (setupStrong) setupStrong.textContent = p.btnSetup;
-
-  const exeStrong = document.querySelector("#btn-download-exe strong");
+  var exeStrong = document.querySelector("#btn-download-exe strong");
   if (exeStrong) exeStrong.textContent = p.btnExe;
-
-  const navMap = {
-    "#simulador": p.navSim,
-    "#arsenal": p.navTools,
-    "#multimedia": p.navMedia,
-    "#enciclopedia": p.navEnc,
-    "#descargas": p.navDl
-  };
-  Object.entries(navMap).forEach(([href, label]) => {
-const a = document.querySelector(".nav-links a[href=\"" + href + "\"]");
-if (a) a.textContent = label;
-});
-const voiceToggle = document.getElementById("web-voice-toggle");
-if (voiceToggle) {
-voiceToggle.textContent = WEB_STATE.voiceEnabled ? p.voiceOn : p.voiceOff;
+  var navMap = { "#simulador": p.navSim, "#arsenal": p.navTools, "#multimedia": p.navMedia, "#enciclopedia": p.navEnc, "#descargas": p.navDl };
+  Object.keys(navMap).forEach(function (href) {
+    var a = document.querySelector('.nav-links a[href="' + href + '"]');
+    if (a) a.textContent = navMap[href];
+  });
+  var voiceToggle = document.getElementById("web-voice-toggle");
+  if (voiceToggle) voiceToggle.textContent = WEB_STATE.voiceEnabled ? p.voiceOn : p.voiceOff;
+  if (WEB_STATE.voiceEnabled) speakWeb(p.voiceTestPhrase, true);
 }
-if (WEB_STATE.voiceEnabled) {
-speakWeb(p.voiceTestPhrase, true);
-}
-}
-/* ======================== 3. SIMULADOR INTERACTIVO VENTANA WPF ============ */
 function initWpfSimulator() {
-const simWindow = document.getElementById("wpf-sim-window");
-const consoleOut = document.getElementById("sim-console-output");
-const statusText = document.getElementById("sim-status-text");
-const progressBar = document.getElementById("sim-progress-bar");
-const safeCheck = document.getElementById("sim-safe-mode");
-const clearBtn = document.getElementById("sim-clear-console");
-const vesnaBtn = document.getElementById("sim-vesna-btn");
-const maxBtn = document.getElementById("sim-max-btn");
-let simVesnaActive = true;
-setInterval(() => {
-const now = new Date();
-const clk = document.getElementById("sim-clock");
-if (clk) clk.textContent = now.toTimeString().slice(0, 8);
-const cpu = document.getElementById("sim-cpu");
-if (cpu) cpu.textContent = CPU: ${Math.floor(8 + Math.random() * 14)}%;
-const net = document.getElementById("sim-net");
-if (net) net.textContent = NET: ↓ ${(0.8 + Math.random() * 1.9).toFixed(1)} MB/s | ↑ ${(0.2 + Math.random() * 0.6).toFixed(1)} MB/s;
-}, 1000);
-// Colapsar / expandir secciones del panel lateral
-document.querySelectorAll(".sim-sec-title").forEach((hdr) => {
-hdr.style.cursor = "pointer";
-hdr.addEventListener("click", () => {
-const isExpanded = hdr.textContent.trim().startsWith("▾");
-hdr.textContent = hdr.textContent.replace(isExpanded ? "▾" : "▸", isExpanded ? "▸" : "▾");
-let next = hdr.nextElementSibling;
-while (next && !next.classList.contains("sim-sec-title") && !next.classList.contains("sim-safe-check")) {
-next.style.display = isExpanded ? "none" : "block";
-next = next.nextElementSibling;
+  var simWindow = document.getElementById("wpf-sim-window");
+  var consoleOut = document.getElementById("sim-console-output");
+  var statusText = document.getElementById("sim-status-text");
+  var progressBar = document.getElementById("sim-progress-bar");
+  var safeCheck = document.getElementById("sim-safe-mode");
+  var clearBtn = document.getElementById("sim-clear-btn");
+  var vesnaBtn = document.getElementById("sim-vesna-btn");
+  var maxBtn = document.getElementById("sim-max-btn");
+  var simVesnaActive = true;
+
+  setInterval(function () {
+    var now = new Date();
+    var clk = document.getElementById("sim-clock");
+    if (clk) clk.textContent = now.toTimeString().slice(0, 8);
+    var cpu = document.getElementById("sim-cpu");
+    if (cpu) cpu.textContent = "CPU: " + Math.floor(8 + Math.random() * 14) + "%";
+    var net = document.getElementById("sim-net");
+    if (net) net.textContent = "NET: ↓ " + (0.8 + Math.random() * 1.9).toFixed(1) + " MB/s | ↑ " + (0.2 + Math.random() * 0.6).toFixed(1) + " MB/s";
+  }, 1000);
+
+  document.querySelectorAll(".sim-sec-title").forEach(function (hdr) {
+    hdr.style.cursor = "pointer";
+    hdr.addEventListener("click", function () {
+      var isExpanded = hdr.textContent.trim().indexOf("▾") === 0;
+      hdr.textContent = hdr.textContent.replace(isExpanded ? "▾" : "▸", isExpanded ? "▸" : "▾");
+      var next = hdr.nextElementSibling;
+      while (next && !next.classList.contains("sim-sec-title") && !next.classList.contains("sim-safe-check")) {
+        next.style.display = isExpanded ? "none" : "block";
+        next = next.nextElementSibling;
+      }
+    });
+  });
+
+  if (maxBtn && simWindow) {
+    maxBtn.addEventListener("click", function () {
+      simWindow.classList.toggle("sim-expanded");
+      if (simWindow.classList.contains("sim-expanded")) {
+        simWindow.style.position = "fixed";
+        simWindow.style.inset = "16px";
+        simWindow.style.zIndex = "500";
+      } else {
+        simWindow.style.position = "";
+        simWindow.style.inset = "";
+        simWindow.style.zIndex = "";
+      }
+    });
+  }
+
+  document.querySelectorAll(".skin-chip").forEach(function (chip) {
+    chip.addEventListener("click", function () {
+      document.querySelectorAll(".skin-chip").forEach(function (c) { c.classList.remove("active"); });
+      chip.classList.add("active");
+      var skin = chip.getAttribute("data-skin");
+      if (simWindow) simWindow.setAttribute("data-wpf-skin", skin);
+      appendSimLine("[SKIN] Tema visual cambiado a: " + chip.textContent, "c-muted");
+    });
+  });
+
+  if (vesnaBtn) {
+    vesnaBtn.addEventListener("click", function () {
+      simVesnaActive = !simVesnaActive;
+      vesnaBtn.textContent = simVesnaActive ? "🤖 VESNA ON" : "🔇 VESNA OFF";
+      vesnaBtn.classList.toggle("active", simVesnaActive);
+      appendSimLine(simVesnaActive ? "[ROBOT] 🤖 Asistente de voz Vesna ACTIVADA." : "[ROBOT] 🔇 Asistente de voz Vesna DESACTIVADA.", "c-accent");
+    });
+  }
+
+  if (clearBtn && consoleOut) {
+    clearBtn.addEventListener("click", function () {
+      consoleOut.innerHTML = '<p class="c-muted">&gt; Consola limpiada por el usuario.</p>';
+    });
+  }
+
+  function appendSimLine(text, cls) {
+    if (!consoleOut) return;
+    var p = document.createElement("p");
+    p.className = cls || "c-accent";
+    p.textContent = text;
+    consoleOut.appendChild(p);
+    consoleOut.scrollTop = consoleOut.scrollHeight;
+  }
+
+  document.querySelectorAll(".sim-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var key = btn.getAttribute("data-action");
+      var data = window.MC_DATA_UI && window.MC_DATA_UI.simulatorResponses && window.MC_DATA_UI.simulatorResponses[key];
+      if (!data) return;
+
+      var isSafe = safeCheck ? safeCheck.checked : true;
+      if (statusText) statusText.textContent = "Estado: " + data.status;
+      if (progressBar) {
+        progressBar.style.width = "35%";
+        setTimeout(function () { progressBar.style.width = "100%"; }, 220);
+        setTimeout(function () {
+          progressBar.style.width = "0%";
+          if (statusText) statusText.textContent = "Estado: Listo (100%)";
+        }, 1100);
+      }
+
+      if (isSafe && (key === "limpieza" || key === "formateo" || key === "particiones" || key === "reparar_red")) {
+        appendSimLine("> " + btn.textContent + "...", "c-accent");
+        appendSimLine("[SIMULACIÓN] Modo Seguro activo: Vista previa lista sin modificar datos reales. Desmarca MODO SIMULACIÓN para simular ejecución.", "c-warn");
+      } else {
+        data.lines.forEach(function (l, idx) {
+          setTimeout(function () { appendSimLine(l.text, l.cls); }, idx * 90);
+        });
+      }
+
+      if (simVesnaActive && WEB_STATE.voiceEnabled) speakWeb(data.voice, true);
+    });
+  });
 }
-});
-});
-if (maxBtn && simWindow) {
-maxBtn.addEventListener("click", () => {
-simWindow.classList.toggle("sim-expanded");
-if (simWindow.classList.contains("sim-expanded")) {
-simWindow.style.position = "fixed";
-simWindow.style.inset = "16px";
-simWindow.style.zIndex = "500";
-} else {
-simWindow.style.position = "";
-simWindow.style.inset = "";
-simWindow.style.zIndex = "";
-}
-});
-}
-document.querySelectorAll(".skin-chip").forEach((chip) => {
-chip.addEventListener("click", () => {
-document.querySelectorAll(".skin-chip").forEach(c => c.classList.remove("active"));
-chip.classList.add("active");
-const skin = chip.getAttribute("data-skin");
-if (simWindow) simWindow.setAttribute("data-wpf-skin", skin);
-appendSimLine([SKIN] Tema visual cambiado a: ${chip.textContent}, "c-muted");
-});
-});
-if (vesnaBtn) {
-vesnaBtn.addEventListener("click", () => {
-simVesnaActive = !simVesnaActive;
-vesnaBtn.textContent = simVesnaActive ? "🤖 VESNA ON" : "🔇 VESNA OFF";
-vesnaBtn.classList.toggle("active", simVesnaActive);
-appendSimLine(simVesnaActive ? "[ROBOT] 🤖 Asistente de voz Vesna ACTIVADA." : "[ROBOT] 🔇 Asistente de voz Vesna DESACTIVADA.", "c-accent");
-});
-}
-if (clearBtn && consoleOut) {
-clearBtn.addEventListener("click", () => {
-consoleOut.innerHTML = <p class="c-muted">&gt; Consola limpiada por el usuario.</p>;
-});
-}
-function appendSimLine(text, cls = "c-accent") {
-if (!consoleOut) return;
-const p = document.createElement("p");
-p.className = cls;
-p.textContent = text;
-consoleOut.appendChild(p);
-consoleOut.scrollTop = consoleOut.scrollHeight;
-}
-document.querySelectorAll(".sim-btn").forEach((btn) => {
-btn.addEventListener("click", () => {
-const key = btn.getAttribute("data-action");
-const data = window.MC_DATA_UI?.simulatorResponses?.[key];
-if (!data) return;
-const isSafe = safeCheck ? safeCheck.checked : true;
-if (statusText) statusText.textContent = Estado: ${data.status};
-if (progressBar) {
-progressBar.style.width = "35%";
-setTimeout(() => { progressBar.style.width = "100%"; }, 220);
-setTimeout(() => {
-progressBar.style.width = "0%";
-if (statusText) statusText.textContent = "Estado: Listo (100%)";
-}, 1100);
-}
-if (isSafe && (key === "limpieza" || key === "formateo" || key === "particiones" || key === "reparar_red")) {
-appendSimLine(\n> ${btn.textContent}..., "c-accent");
-appendSimLine([SIMULACIÓN] Modo Seguro activo: Vista previa lista sin modificar datos reales. Desmarca 'MODO SIMULACIÓN (SEGURO)' para simular ejecución completa., "c-warn");
-} else {
-data.lines.forEach((l, idx) => {
-setTimeout(() => appendSimLine(l.text, l.cls), idx * 90);
-});
-}
-if (simVesnaActive && WEB_STATE.voiceEnabled) {
-speakWeb(data.voice, true);
-}
-});
-});
-}
-/* ======================== 4. RENDER ARSENAL DE 7 SECCIONES ================ */
+
 function renderArsenalCards() {
-const grid = document.getElementById("features-grid");
-const sections = window.MC_DATA_UI?.arsenalSections || [];
-if (!grid) return;
-grid.innerHTML = sections.map(sec => `
-
-${sec.tag}
-${sec.title}
-${sec.desc}
-{sec.tools.map(t => `<li>{t}`).join("")}
-`).join("");
+  var grid = document.getElementById("features-grid");
+  var sections = (window.MC_DATA_UI && window.MC_DATA_UI.arsenalSections) || [];
+  if (!grid) return;
+  grid.innerHTML = sections.map(function (sec) {
+    return '<article class="hud-card"><span class="hud-card-tag">' + sec.tag + '</span><h3>' + sec.title + '</h3><p>' + sec.desc + '</p><ul>' + sec.tools.map(function (t) { return '<li>' + t + '</li>'; }).join("") + '</ul></article>';
+  }).join("");
 }
-/* ======================== 5. MULTIMEDIA Y LIGHTBOX ======================== */
+
 function createCyberSvgPlaceholder(title, subtitle) {
-return `
-
-
-`;
+  return '<svg xmlns="http://w3.org" viewBox="0 0 960 540" width="100%" height="100%"><rect width="960" height="540" fill="#050806"/><rect x="14" y="14" width="932" height="512" rx="6" fill="none" stroke="#00FF41" stroke-width="2"/><text x="480" y="250" fill="#00FF41" font-family="Consolas, monospace" font-size="22" font-weight="bold" text-anchor="middle">' + title + '</text><text x="480" y="290" fill="#7FA88B" font-family="Consolas, monospace" font-size="14" text-anchor="middle">' + subtitle + '</text></svg>';
 }
+
 function renderMultimediaGallery() {
-const grid = document.getElementById("screenshots-grid");
-const shots = window.MC_DATA_UI?.screenshots || [];
-const modal = document.getElementById("lightbox-modal");
-const modalTitle = document.getElementById("lightbox-title");
-const modalSlot = document.getElementById("lightbox-media-slot");
-const modalDesc = document.getElementById("lightbox-desc");
-const modalClose = document.getElementById("lightbox-close");
-// Comprobar si existe el archivo de vídeo MP4; si no existe, mostrar banner Cypher limpio sin icono roto
-const videoEl = document.getElementById("demo-video");
-const videoFallback = document.getElementById("video-fallback-svg");
-if (videoEl && videoFallback) {
-fetch("assets/video/demo_master_commander.mp4", { method: "HEAD" })
-.then(res => {
-if (!res.ok) throw new Error("No video yet");
-})
-.catch(() => {
-videoEl.hidden = true;
-videoFallback.hidden = false;
-videoFallback.innerHTML = createCyberSvgPlaceholder(
-"DEMOSTRACIÓN EN VIDEO (1080p 60FPS)",
-"Sube tu grabación MP4 como assets/video/demo_master_commander.mp4 para reproducirla aquí"
-);
-});
+  var grid = document.getElementById("screenshots-grid");
+  var shots = (window.MC_DATA_UI && window.MC_DATA_UI.screenshots) || [];
+  var modal = document.getElementById("lightbox-modal");
+  var modalTitle = document.getElementById("lightbox-title");
+  var modalSlot = document.getElementById("lightbox-media-slot");
+  var modalDesc = document.getElementById("lightbox-desc");
+  var modalClose = document.getElementById("lightbox-close");
+
+  var videoEl = document.getElementById("demo-video");
+  var videoFallback = document.getElementById("video-fallback-svg");
+  if (videoEl && videoFallback) {
+    fetch("assets/video/demo_master_commander.mp4", { method: "HEAD" })
+      .then(function (res) { if (!res.ok) throw new Error("No video"); })
+      .catch(function () {
+        videoEl.hidden = true;
+        videoFallback.hidden = false;
+        videoFallback.innerHTML = createCyberSvgPlaceholder("DEMOSTRACIÓN EN VIDEO (1080p 60FPS)", "Sube tu grabación MP4 como assets/video/demo_master_commander.mp4 para reproducirla aquí");
+      });
+  }
+
+  if (!grid) return;
+  grid.innerHTML = shots.map(function (s, idx) {
+    return '<div class="shot-card" data-shot-idx="' + idx + '" tabindex="0" role="button"><div class="shot-media" id="shot-media-' + idx + '"><img src="' + s.src + '" alt="' + s.title + '" loading="lazy" /></div><div class="shot-info"><h4>' + s.title + '</h4><p>' + s.desc + '</p></div></div>';
+  }).join("");
+
+  grid.querySelectorAll(".shot-card").forEach(function (card) {
+    card.addEventListener("click", function () {
+      var idx = parseInt(card.getAttribute("data-shot-idx"), 10);
+      var item = shots[idx];
+      if (!item || !modal) return;
+      modalTitle.textContent = item.title;
+      modalDesc.textContent = item.desc;
+      var currentMedia = document.getElementById("shot-media-" + idx);
+      modalSlot.innerHTML = currentMedia ? currentMedia.innerHTML : createCyberSvgPlaceholder(item.title, item.desc);
+      modal.hidden = false;
+    });
+  });
+
+  if (modalClose && modal) {
+    modalClose.addEventListener("click", function () { modal.hidden = true; });
+    modal.addEventListener("click", function (e) { if (e.target === modal) modal.hidden = true; });
+  }
 }
-if (!grid) return;
-grid.innerHTML = shots.map((s, idx) => `
 
-
-
-
-
-${s.title}
-${s.desc}
-`).join("");
-shots.forEach((s, idx) => {
-const mediaBox = document.getElementById(shot-media-${idx});
-const img = mediaBox?.querySelector("img");
-if (img) {
-img.addEventListener("error", () => {
-mediaBox.innerHTML = createCyberSvgPlaceholder(s.title, s.src);
-});
-}
-});
-grid.querySelectorAll(".shot-card").forEach((card) => {
-card.addEventListener("click", () => {
-const idx = parseInt(card.getAttribute("data-shot-idx"), 10);
-const item = shots[idx];
-if (!item || !modal) return;
-modalTitle.textContent = item.title;
-modalDesc.textContent = item.desc;
-const currentMedia = document.getElementById(shot-media-${idx});
-modalSlot.innerHTML = currentMedia ? currentMedia.innerHTML : createCyberSvgPlaceholder(item.title, item.desc);
-modal.hidden = false;
-});
-});
-if (modalClose && modal) {
-modalClose.addEventListener("click", () => { modal.hidden = true; });
-modal.addEventListener("click", (e) => { if (e.target === modal) modal.hidden = true; });
-}
-}
-/* ======================== 6. ENCICLOPEDIA DE 52 ARCHIVOS Y BUSCADOR ======== */
 function renderEncyclopedia() {
-const files = window.MC_DATA_CODE?.files || [];
-const treeContainer = document.getElementById("project-file-tree");
-const detailViewer = document.getElementById("file-detail-viewer");
-const searchInput = document.getElementById("global-search-input");
-const searchCount = document.getElementById("search-results-count");
-document.querySelectorAll(".enc-tab").forEach((tab) => {
-tab.addEventListener("click", () => {
-document.querySelectorAll(".enc-tab").forEach(t => t.classList.remove("active"));
-document.querySelectorAll(".enc-panel").forEach(p => p.classList.remove("active"));
-tab.classList.add("active");
-const targetId = tab.getAttribute("data-tab");
-document.getElementById(targetId)?.classList.add("active");
-// Re-renderizar diagramas Mermaid cuando la pestaña sea visible
-if (targetId === "tab-diagrams" && window.mermaid) {
-try { window.mermaid.run(); } catch (_) {}
-}
-});
-});
-function showFileDetail(fileObj) {
-if (!detailViewer || !fileObj) return;
-detailViewer.innerHTML = `
+  var files = (window.MC_DATA_CODE && window.MC_DATA_CODE.files) || [];
+  var treeContainer = document.getElementById("project-file-tree");
+  var detailViewer = document.getElementById("file-detail-viewer");
+  var searchInput = document.getElementById("global-search-input");
+  var searchCount = document.getElementById("search-results-count");
 
-${fileObj.path}
+  document.querySelectorAll(".enc-tab").forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      document.querySelectorAll(".enc-tab").forEach(function (t) { t.classList.remove("active"); });
+      document.querySelectorAll(".enc-panel").forEach(function (p) { p.classList.remove("active"); });
+      tab.classList.add("active");
+      var targetId = tab.getAttribute("data-tab");
+      var panel = document.getElementById(targetId);
+      if (panel) panel.classList.add("active");
+      if (targetId === "tab-diagrams" && window.mermaid) {
+        try { window.mermaid.run(); } catch (e) {}
+      }
+    });
+  });
 
-Capa: ${fileObj.group}
-${fileObj.lines.toLocaleString()} líneas
-${fileObj.role}
+  function showFileDetail(fileObj) {
+    if (!detailViewer || !fileObj) return;
+    detailViewer.innerHTML = '<div class="detail-header"><h3>' + fileObj.path + '</h3><div class="detail-badges"><span class="detail-badge">Capa: ' + fileObj.group + '</span><span class="detail-badge">' + fileObj.lines.toLocaleString() + ' líneas</span><span class="detail-badge">' + fileObj.role + '</span></div></div><div class="detail-section"><h4>Sinopsis Técnica y Funcional</h4><p>' + fileObj.summary + '</p></div><div class="detail-section"><h4>Anatomía Forense y Puntos Clave</h4><ul>' + fileObj.details.map(function (d) { return '<li>' + d + '</li>'; }).join("") + '</ul></div>';
+  }
 
-
-
-Sinopsis Técnica y Funcional
-${fileObj.summary}
-Anatomía Forense y Puntos Clave
-{fileObj.details.map(d => `<li>{d}`).join("")}
-`;
-}
-function renderTree(filterQuery = "") {
+function renderTree(filterQuery) {
 if (!treeContainer) return;
-const q = filterQuery.trim().toLowerCase();
-const filtered = q
-? files.filter(f =>
-f.path.toLowerCase().includes(q) ||
-f.role.toLowerCase().includes(q) ||
-f.summary.toLowerCase().includes(q) ||
-f.details.some(d => d.toLowerCase().includes(q))
-)
-: files;
-if (searchCount) searchCount.textContent = ${filtered.length} de ${files.length} archivos;
-const groups = {};
-filtered.forEach((f, idx) => {
+var q = (filterQuery || "").trim().toLowerCase();
+var filtered = q ? files.filter(function (f) {
+return f.path.toLowerCase().indexOf(q) !== -1 || f.role.toLowerCase().indexOf(q) !== -1 || f.summary.toLowerCase().indexOf(q) !== -1 || f.details.some(function (d) { return d.toLowerCase().indexOf(q) !== -1; });
+}) : files;
+if (searchCount) searchCount.textContent = filtered.length + " de " + files.length + " archivos";
+var groups = {};
+filtered.forEach(function (f) {
 if (!groups[f.group]) groups[f.group] = [];
-groups[f.group].push({ ...f, _idx: idx });
+groups[f.group].push(f);
 });
-treeContainer.innerHTML = Object.entries(groups).map(([grp, items]) => <div class="tree-group-title">${grp} (${items.length})</div> ${items.map(it =>
-
-${it.path.split("\").pop()}
-${it.lines} lín.
-
-).join("")} ).join("");
-treeContainer.querySelectorAll(".tree-item").forEach((btn) => {
-btn.addEventListener("click", () => {
-treeContainer.querySelectorAll(".tree-item").forEach(b => b.classList.remove("active"));
+treeContainer.innerHTML = Object.keys(groups).map(function (grp) {
+var items = groups[grp];
+return '' + grp + ' (' + items.length + ')' + items.map(function (it) {
+var fileName = it.path.split("\").pop();
+return '' + fileName + '' + it.lines + ' lín.';
+}).join("");
+}).join("");
+treeContainer.querySelectorAll(".tree-item").forEach(function (btn) {
+btn.addEventListener("click", function () {
+treeContainer.querySelectorAll(".tree-item").forEach(function (b) { b.classList.remove("active"); });
 btn.classList.add("active");
-const p = btn.getAttribute("data-file-path");
-const found = files.find(x => x.path === p);
+var p = btn.getAttribute("data-file-path");
+var found = files.find(function (x) { return x.path === p; });
 if (found) showFileDetail(found);
 });
 });
 if (filtered.length > 0) {
-const firstBtn = treeContainer.querySelector(".tree-item");
+var firstBtn = treeContainer.querySelector(".tree-item");
 if (firstBtn) firstBtn.classList.add("active");
 showFileDetail(filtered[0]);
-} else if (detailViewer) {
-detailViewer.innerHTML = <p class="c-muted">No se encontraron archivos que coincidan con "${filterQuery}".</p>;
 }
 }
-renderTree();
-if (searchInput) {
-searchInput.addEventListener("input", () => renderTree(searchInput.value));
-}
-const renderDocCards = (containerId, cards) => {
-const el = document.getElementById(containerId);
+renderTree("");
+if (searchInput) searchInput.addEventListener("input", function () { renderTree(searchInput.value); });
+function renderDocCards(containerId, cards) {
+var el = document.getElementById(containerId);
 if (!el || !cards) return;
-el.innerHTML = cards.map(c => `
-
-${c.title}
-{c.items.map(i => `<li>{i}`).join("")}
-`).join("");
-};
-renderDocCards("tesis-content-container", window.MC_DATA_UI?.tesisCards);
-renderDocCards("manual-content-container", window.MC_DATA_UI?.manualCards);
-renderDocCards("audit-content-container", window.MC_DATA_CODE?.auditCards);
+el.innerHTML = cards.map(function (c) {
+return '' + c.title + '' + c.items.map(function (i) { return '' + i + ''; }).join("") + '';
+}).join("");
 }
-/* ======================== 7. MERMAID & API GITHUB RELEASES ================ */
+renderDocCards("tesis-content-container", window.MC_DATA_UI && window.MC_DATA_UI.tesisCards);
+renderDocCards("manual-content-container", window.MC_DATA_UI && window.MC_DATA_UI.manualCards);
+renderDocCards("audit-content-container", window.MC_DATA_CODE && window.MC_DATA_CODE.auditCards);
+}
 function initMermaidDiagrams() {
 if (window.mermaid) {
-window.mermaid.initialize({
-startOnLoad: false,
-theme: "dark",
-themeVariables: {
-primaryColor: "#0A1A0E",
-primaryTextColor: "#00FF41",
-primaryBorderColor: "#00FF41",
-lineColor: "#00FF41",
-secondaryColor: "#050505",
-tertiaryColor: "#08120A"
-}
-});
+window.mermaid.initialize({ startOnLoad: false, theme: "dark", themeVariables: { primaryColor: "#0A1A0E", primaryTextColor: "#00FF41", primaryBorderColor: "#00FF41", lineColor: "#00FF41", secondaryColor: "#050505", tertiaryColor: "#08120A" } });
 }
 }
-async function fetchGitHubReleaseStats() {
-const verEl = document.getElementById("gh-version");
-const dlEl = document.getElementById("gh-downloads");
-const badgeEl = document.getElementById("nav-release-badge");
-try {
-const resp = await fetch("github.com");
-if (!resp.ok) throw new Error("Sin releases");
-const releases = await resp.json();
-if (!Array.isArray(releases) || releases.length === 0) {
-if (dlEl) dlEl.textContent = "Lanzamiento v1.0.0";
-return;
-}
-const latest = releases[0];
-let totalDownloads = 0;
-releases.forEach(r => {
-(r.assets || []).forEach(a => { totalDownloads += (a.download_count || 0); });
-});
+function fetchGitHubReleaseStats() {
+var verEl = document.getElementById("gh-version");
+var dlEl = document.getElementById("gh-downloads");
+var badgeEl = document.getElementById("nav-release-badge");
+fetch("github.com")
+.then(function (resp) { if (!resp.ok) throw new Error("No releases"); return resp.json(); })
+.then(function (releases) {
+if (!Array.isArray(releases) || releases.length === 0) return;
+var latest = releases[0];
+var totalDownloads = 0;
+releases.forEach(function (r) { (r.assets || []).forEach(function (a) { totalDownloads += (a.download_count || 0); }); });
 if (verEl && latest.tag_name) verEl.textContent = latest.tag_name;
-if (badgeEl && latest.tag_name) badgeEl.textContent = ${latest.tag_name} LIVE;
+if (badgeEl && latest.tag_name) badgeEl.textContent = latest.tag_name + " LIVE";
 if (dlEl) dlEl.textContent = totalDownloads.toLocaleString();
-} catch (_) {
-if (dlEl) dlEl.textContent = "Disponible en Releases";
+})
+.catch(function () { if (dlEl) dlEl.textContent = "v1.0.0 Disponible"; });
 }
-}
-
