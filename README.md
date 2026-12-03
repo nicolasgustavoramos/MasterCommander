@@ -1,6 +1,6 @@
 ﻿<div align="center">
 
-<img src="assets/img/logo_mc.png" alt="Master Commander v1.0.0" width="190" />
+<img src="assets/img/logo_mc.png" alt="Emblema oficial de Master Commander v1.0.0" title="Master Commander v1.0.0 — Suite integral nativa para Windows 10 y 11 x64" width="190" />
 
 # MASTER COMMANDER v1.0.0
 ### Suite Integral Nativa (.NET 9 WPF / C# / Win32 / Unsafe I/O) de Diagnóstico Profundo, Limpieza, Seguridad, Redes, Forense y Telemetría HUD
@@ -9,13 +9,13 @@
 
 <img src="assets/flags/flag_es.png" width="26" title="Español (Voz Vesna incluida)" /> <img src="assets/flags/flag_ca.png" width="26" title="Català" /> <img src="assets/flags/flag_en.png" width="26" title="English" /> <img src="assets/flags/flag_pt.png" width="26" title="Português" /> <img src="assets/flags/flag_it.png" width="26" title="Italiano" /> <img src="assets/flags/flag_fr.png" width="26" title="Français" /> <img src="assets/flags/flag_zh.png" width="26" title="中文 (Chino)" /> <img src="assets/flags/flag_hi.png" width="26" title="हिन्दी (Hindi)" /> <img src="assets/flags/flag_ar.png" width="26" title="العربية (Árabe RTL)" /> <img src="assets/flags/flag_ru.png" width="26" title="Русский (Ruso)" />
 
-<a href="https://nicolasgustavoramos.github.io/MasterCommander/"><img src="assets/img/btn_voice_read.png" alt="Activar Lectura por Voz Vesna" title="Abrir el portal interactivo con lectura vocal guiada por Vesna (velocidad, volumen y 10 idiomas)" /></a>
+> **Accesibilidad Inmediata para Lectores de Pantalla (`NVDA / Narrador Win + Ctrl + Enter`):** Este documento está estructurado con etiquetas semánticas y texto alternativo completo. Para escuchar la narración neuronal **Vesna** sin instalar lector de pantalla, abre el **Portal Web Interactivo** inferior.
 
-<img src="assets/img/badge_platform.png" alt="Windows 10/11 x64" />
-<img src="assets/img/badge_framework.png" alt=".NET 9.0 WPF" />
-<img src="assets/img/badge_release.png" alt="Release v1.0.0" />
-<img src="assets/img/badge_voice.png" alt="Vesna AI Offline" />
-<img src="assets/img/badge_offline.png" alt="100% Local" />
+<img src="assets/img/badge_platform.png" alt="Compatible con Windows 10 y Windows 11 de 64 bits" title="Plataforma soportada: Windows 10 (1809+) y Windows 11 x64" />
+<img src="assets/img/badge_framework.png" alt="Motor nativo .NET 9.0 WPF" title="Arquitectura nativa .NET 9.0 WPF en C# con acceso Win32, WMI y Unsafe I/O" />
+<img src="assets/img/badge_release.png" alt="Lanzamiento oficial versión 1.0.0" title="Versión oficial estable v1.0.0 verificada con SHA-256" />
+<img src="assets/img/badge_voice.png" alt="Asistente vocal neuronal Vesna Sherpa-ONNX 100% offline" title="Voz neuronal offline Vesna (Sherpa-ONNX) para accesibilidad total sin internet" />
+<img src="assets/img/badge_offline.png" alt="Privacidad absoluta 100% local sin nube ni telemetría" title="Garantía Zero-Telemetry: ejecución 100 % local en tu equipo" />
 
 <a href="https://nicolasgustavoramos.github.io/MasterCommander/"><img src="assets/img/btn_portal.png" alt="Portal Web Oficial" title="Abrir el Portal Web Oficial con Simulador Interactivo de 33 Herramientas, Voz Vesna y 10 Idiomas" /></a>
 
@@ -117,13 +117,13 @@ Get-FileHash .\MasterCommander_Setup_v1.0.0_x64.exe -Algorithm SHA256
 
 | Consola Principal Cypher HUD (`Auto-Piloto`) | Pantalla de Bienvenida y Términos Legales |
 | :---: | :---: |
-| <img src="assets/img/cap_01_consola_principal.png" alt="Consola Principal" width="420" /> | <img src="assets/img/cap_02_bienvenida.png" alt="Pantalla Bienvenida" width="420" /> |
+| <img src="assets/img/cap_01_consola_principal.png" alt="Consola Principal Cypher HUD ejecutando Auto-Piloto en 5 fases" title="Vista principal con telemetría en vivo, 33 herramientas y Modo Simulación seguro" width="420" /> | <img src="assets/img/cap_02_bienvenida.png" alt="Pantalla de Bienvenida Multimedia y Términos Legales con narración vocal Vesna" title="Asistente inicial con vídeo en bucle, lluvia Matrix y lectura legal por voz" width="420" /> |
 | **Recuperador Forense (`MFT + File Carving`)** | **Gestor de Particiones (`GPT/MBR + Cola Segura`)** |
-| <img src="assets/img/cap_03_recuperador_forense.png" alt="Recuperador Forense" width="420" /> | <img src="assets/img/cap_04_gestor_particiones.png" alt="Gestor Particiones" width="420" /> |
+| <img src="assets/img/cap_03_recuperador_forense.png" alt="Recuperador Forense de Archivos mediante MFT NTFS y File Carving raw" title="Escaneo profundo de Papelera, registros MFT y más de 25 firmas mágicas" width="420" /> | <img src="assets/img/cap_04_gestor_particiones.png" alt="Gestor de Particiones GPT y MBR con gráfico circular y cola transaccional segura" title="Administración visual de discos con doble confirmación y protección de unidad de sistema" width="420" /> |
 | **Gestor de Puertos y Topología de Red** | **Visor de Hardware Completo (`8 Categorías WMI`)** |
-| <img src="assets/img/cap_05_gestor_puertos.png" alt="Gestor de Puertos" width="420" /> | <img src="assets/img/cap_06_visor_hardware.png" alt="Visor Hardware" width="420" /> |
+| <img src="assets/img/cap_05_gestor_puertos.png" alt="Gestor de Puertos TCP/UDP, firmas Authenticode y Topología de Red" title="Inspección de sockets activos, verificación de firmas digitales y bloqueo en Firewall" width="420" /> | <img src="assets/img/cap_06_visor_hardware.png" alt="Visor de Hardware Completo en 8 categorías WMI y CIM" title="Diagnóstico detallado de CPU, zócalos RAM, GPU, placa base, SMART, TPM 2.0 y BIOS" width="420" /> |
 | **Ecosistema de 3 Widgets HUD Flotantes** | **6 Skins Visuales y Selector de 10 Idiomas** |
-| <img src="assets/img/cap_07_widgets_hud.png" alt="Widgets HUD" width="420" /> | <img src="assets/img/cap_08_skins_idiomas.png" alt="Skins e Idiomas" width="420" /> |
+| <img src="assets/img/cap_07_widgets_hud.png" alt="Ecosistema de 3 Widgets HUD flotantes en escritorio" title="Monitores flotantes siempre visibles: Anillos circulares, Barra HUD y Osciloscopio ECG" width="420" /> | <img src="assets/img/cap_08_skins_idiomas.png" alt="Selector de 6 Skins visuales HUD y 10 idiomas en tiempo real" title="Cambio instantáneo entre 6 temas visuales y 10 idiomas incluido Árabe RTL" width="420" /> |
 
 <div align="right"><a href="#indice-cypher-matrix"><img src="assets/img/btn_top.png" alt="Volver al Indice" title="Regresar inmediatamente al Índice Interactivo Cypher Matrix" /></a></div>
 
@@ -324,12 +324,15 @@ flowchart TD
 ---
 <div align="center">
 
-<img src="assets/img/logo.png" alt="SNK Pro Developments" width="140" />
+<img src="assets/img/logo.png" alt="Logotipo oficial de SNK Pro Developments" title="Desarrollado por SNK Pro Developments © 2026 — Ingeniería de Software Nativo para Windows" width="140" />
 
 **Desarrollado por SNK Pro Developments © 2026**
 *Ingeniería de Software Nativo para Windows • Master Commander v1.0.0*
 
 </div>
+
+
+
 
 
 
