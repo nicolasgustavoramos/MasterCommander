@@ -1,4 +1,5 @@
 ﻿document.addEventListener("DOMContentLoaded", function () {
+  try { if (window.MC_BUILD_UI) window.MC_BUILD_UI(); } catch (e) { console.error(e); }
   try { initMatrixBackground(); } catch (e) { console.error(e); }
   try { initLanguageAndVoiceEngine(); } catch (e) { console.error(e); }
   try { initWpfSimulator(); } catch (e) { console.error(e); }
@@ -9,44 +10,39 @@
   try { fetchGitHubReleaseStats(); } catch (e) { console.error(e); }
 });
 
-function initMatrixBackground() {
-  var canvas = document.getElementById("matrix-bg");
-  if (!canvas) return;
-  var ctx = canvas.getContext("2d");
-  var chars = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ@#$%&*";
-  var fontSize = 16;
-  var columns = 0;
-  var drops = [];
-
-  function resize() {
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-    columns = Math.floor(canvas.width / fontSize);
-    drops = [];
-    for (var i = 0; i < columns; i++) drops.push(Math.floor(Math.random() * -50));
-  }
-  resize();
-  window.addEventListener("resize", resize);
-
-  setInterval(function () {
-    ctx.fillStyle = "rgba(5, 5, 5, 0.08)";
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-    ctx.font = "bold " + fontSize + "px Consolas, monospace";
-    for (var i = 0; i < drops.length; i++) {
-      var ch = chars[Math.floor(Math.random() * chars.length)];
-      ctx.fillStyle = Math.random() > 0.94 ? "#FFFFFF" : "#00FF41";
-      ctx.fillText(ch, i * fontSize, drops[i] * fontSize);
-      if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
-      drops[i]++;
-    }
-  }, 45);
-}
-
 var WEB_STATE = { lang: "ES", voiceEnabled: false, voiceRate: 1.0, voiceVol: 1.0, lastSpoken: "", lastSpokenAt: 0 };
+var NO_VOICE_LANGS = { ZH: true, HI: true, AR: true, RU: true };
 var BCP47_MAP = { ES: "es-ES", CA: "ca-ES", EN: "en-US", PT: "pt-PT", IT: "it-IT", FR: "fr-FR", ZH: "zh-CN", HI: "hi-IN", AR: "ar-SA", RU: "ru-RU" };
 
+function getVesnaFemaleVoice() {
+  if (!("speechSynthesis" in window)) return null;
+  var voices = window.speechSynthesis.getVoices() || [];
+  var esVoices = voices.filter(function (v) { return (v.lang || "").toLowerCase().indexOf("es") === 0; });
+  var fem = esVoices.find(function (v) { return /helena|laura|sabina|monica|paulina|lucia|female|mujer|google español/i.test(v.name); });
+  return fem || esVoices[0] || voices[0] || null;
+}
+
+if ("speechSynthesis" in window) {
+  window.speechSynthesis.onvoiceschanged = function () { getVesnaFemaleVoice(); };
+}
+
+function showNoVoiceOverlay(langCode) {
+  var box = document.getElementById("voice-notice-overlay");
+  if (!box) return;
+  var s = String.fromCharCode(47);
+  var url = "https:" + s + s + "github.com" + s + "k2-fsa" + s + "sherpa-onnx" + s + "releases";
+  box.innerHTML =
+    '<div class="vno-header"><span>🤖 VESNA AI — IDIOMA SIN VOZ NATIVA (' + langCode + ')</span><button type="button" class="vno-close" id="vno-close-btn">✕</button></div>' +
+    '<p>En <strong>Master Commander</strong>, los idiomas <strong>Chino (ZH), Hindi (HI), Arabe (AR) y Ruso (RU)</strong> traducen el 100 % de la interfaz visualmente, pero la voz viene desactivada por defecto.</p>' +
+    '<p style="margin-top:6px;">Para activar la sintesis vocal neuronal offline en <strong>' + langCode + '</strong>, descarga el paquete de voz oficial desde el repositorio de modelos Sherpa-ONNX:</p>' +
+    '<a class="vno-link" href="' + url + '" target="_blank" rel="noopener">⬇ Descargar Modelos Neuronales Sherpa-ONNX ↗</a>';
+  box.hidden = false;
+  var closeBtn = document.getElementById("vno-close-btn");
+  if (closeBtn) closeBtn.onclick = function () { box.hidden = true; };
+}
+
 function speakWeb(text, force) {
-  if (!WEB_STATE.voiceEnabled || !("speechSynthesis" in window) || !text) return;
+  if (!WEB_STATE.voiceEnabled || NO_VOICE_LANGS[WEB_STATE.lang] || !("speechSynthesis" in window) || !text) return;
   var clean = String(text).replace(/[#*`>_~|•▸►✔✅❌⚠🛑🔥💡📋🌐📁🔍⚡🔉🔊🎙️🤖🎛️🔧📖🧭🧹↺ⓘ⬇⚙️🖥️🎨]/g, " ").replace(/\s+/g, " ").trim();
   if (!clean) return;
   var now = Date.now();
@@ -56,11 +52,152 @@ function speakWeb(text, force) {
   try {
     window.speechSynthesis.cancel();
     var utter = new SpeechSynthesisUtterance(clean.slice(0, 320));
-    utter.lang = BCP47_MAP[WEB_STATE.lang] || "es-ES";
+    var v = getVesnaFemaleVoice();
+    if (v) utter.voice = v;
+    utter.lang = "es-ES";
     utter.rate = WEB_STATE.voiceRate;
     utter.volume = WEB_STATE.voiceVol;
     window.speechSynthesis.speak(utter);
   } catch (e) {}
+}
+var FULL_DICT = {
+  CA: {
+    "Simulador": "Simulador", "Herramientas": "Eines", "Galería": "Galeria", "Enciclopedia": "Enciclopèdia", "⬇ Descargar": "⬇ Descarregar",
+    "Simulador Interactivo de Ventana Principal": "Simulador Interactiu de Finestra Principal",
+    "Arsenal Completo de Herramientas Nativas": "Arsenal Complet d'Eines Natives",
+    "Galeria Visual y Demostracion Operativa": "Galeria Visual i Demostració Operativa",
+    "Enciclopedia Tecnica, Codigo Fuente y Arquitectura": "Enciclopèdia Tècnica, Codi Font i Arquitectura",
+    "Estado: Listo": "Estat: Llest", "MODO SIMULACIÓN (SEGURO)": "MODE SIMULACIÓ (SEGUR)",
+    "1. Diagnóstico y Evaluación Inicial": "1. Diagnòstic i Avaluació Inicial",
+    "2. Respaldo Preventivo y Forense": "2. Còpia Preventiva i Forense",
+    "3. Limpieza y Saneamiento": "3. Neteja i Sanejament",
+    "4. Control y Optimización": "4. Control i Optimització",
+    "5. Red, Seguridad y Reparación": "5. Xarxa, Seguretat i Reparació",
+    "6. Herramientas de Disco (Protegidas)": "6. Eines de Disc (Protegides)",
+    "7. Automatización, Reportes y Vesna AI": "7. Automatització, Informes i Vesna AI"
+  },
+  EN: {
+    "Simulador": "Simulator", "Herramientas": "Tools", "Galería": "Gallery", "Enciclopedia": "Encyclopedia", "⬇ Descargar": "⬇ Download",
+    "Simulador Interactivo de Ventana Principal": "Interactive Main Window Simulator",
+    "Arsenal Completo de Herramientas Nativas": "Complete Native Tools Arsenal",
+    "Galeria Visual y Demostracion Operativa": "Visual Gallery & Live Walkthrough",
+    "Enciclopedia Tecnica, Codigo Fuente y Arquitectura": "Technical Encyclopedia, Source Code & Architecture",
+    "Estado: Listo": "Status: Ready", "MODO SIMULACIÓN (SEGURO)": "SIMULATION MODE (SAFE)",
+    "1. Diagnóstico y Evaluación Inicial": "1. Diagnostics & Initial Assessment",
+    "2. Respaldo Preventivo y Forense": "2. Preventive Backup & Forensics",
+    "3. Limpieza y Saneamiento": "3. Deep Cleaning & Sanitization",
+    "4. Control y Optimización": "4. Real-Time Control & Optimization",
+    "5. Red, Seguridad y Reparación": "5. Network, Security & Repair",
+    "6. Herramientas de Disco (Protegidas)": "6. Disk Tools (Protected)",
+    "7. Automatización, Reportes y Vesna AI": "7. Automation, Reports & Vesna AI"
+  },
+  PT: {
+    "Simulador": "Simulador", "Herramientas": "Ferramentas", "Galería": "Galeria", "Enciclopedia": "Enciclopédia", "⬇ Descargar": "⬇ Baixar",
+    "Simulador Interactivo de Ventana Principal": "Simulador Interativo da Janela Principal",
+    "Arsenal Completo de Herramientas Nativas": "Arsenal Completo de Ferramentas Nativas",
+    "Galeria Visual y Demostracion Operativa": "Galeria Visual e Demonstração Operacional",
+    "Enciclopedia Tecnica, Codigo Fuente y Arquitectura": "Enciclopédia Técnica, Código-Fonte e Arquitetura",
+    "Estado: Listo": "Estado: Pronto", "MODO SIMULACIÓN (SEGURO)": "MODO SIMULAÇÃO (SEGURO)"
+  },
+  IT: {
+    "Simulador": "Simulatore", "Herramientas": "Strumenti", "Galería": "Galleria", "Enciclopedia": "Enciclopedia", "⬇ Descargar": "⬇ Scarica",
+    "Simulador Interactivo de Ventana Principal": "Simulatore Interattivo Finestra Principale",
+    "Arsenal Completo de Herramientas Nativas": "Arsenale Completo di Strumenti Nativi",
+    "Galeria Visual y Demostracion Operativa": "Galleria Visiva e Dimostrazione Operativa",
+    "Enciclopedia Tecnica, Codigo Fuente y Arquitectura": "Enciclopedia Tecnica, Codice Sorgente e Architettura",
+    "Estado: Listo": "Stato: Pronto", "MODO SIMULACIÓN (SEGURO)": "MODALITÀ SIMULAZIONE (SICURA)"
+  },
+  FR: {
+    "Simulador": "Simulateur", "Herramientas": "Outils", "Galería": "Galerie", "Enciclopedia": "Encyclopédie", "⬇ Descargar": "⬇ Télécharger",
+    "Simulador Interactivo de Ventana Principal": "Simulateur Interactif de Fenêtre Principale",
+    "Arsenal Completo de Herramientas Nativas": "Arsenal Complet d'Outils Natifs",
+    "Galeria Visual y Demostracion Operativa": "Galerie Visuelle et Démonstration Opérationnelle",
+    "Enciclopedia Tecnica, Codigo Fuente y Arquitectura": "Encyclopédie Technique, Code Source et Architecture",
+    "Estado: Listo": "État : Prêt", "MODO SIMULACIÓN (SEGURO)": "MODE SIMULATION (SÉCURISÉ)"
+  },
+  ZH: {
+    "Simulador": "模拟器", "Herramientas": "工具", "Galería": "画廊", "Enciclopedia": "百科全书", "⬇ Descargar": "⬇ 下载",
+    "Simulador Interactivo de Ventana Principal": "主窗口交互式模拟器",
+    "Arsenal Completo de Herramientas Nativas": "完整的原生工具库",
+    "Galeria Visual y Demostracion Operativa": "视觉画廊与操作演示",
+    "Enciclopedia Tecnica, Codigo Fuente y Arquitectura": "技术百科全书、源代码与架构",
+    "Estado: Listo": "状态：就绪", "MODO SIMULACIÓN (SEGURO)": "模拟模式（安全）"
+  },
+  HI: {
+    "Simulador": "सिम्युलेटर", "Herramientas": "उपकरण", "Galería": "गैलरी", "Enciclopedia": "विश्वकोश", "⬇ Descargar": "⬇ डाउनलोड",
+    "Simulador Interactivo de Ventana Principal": "मुख्य विंडो इंटरैक्टिव सिम्युलेटर",
+    "Arsenal Completo de Herramientas Nativas": "संपूर्ण नेटिव टूल्स शस्त्रागार",
+    "Galeria Visual y Demostracion Operativa": "विज़ुअल गैलरी और लाइव डेमो",
+    "Enciclopedia Tecnica, Codigo Fuente y Arquitectura": "तकनीकी विश्वकोश, स्रोत कोड और आर्किटेक्चर",
+    "Estado: Listo": "स्थिति: तैयार", "MODO SIMULACIÓN (SEGURO)": "सिमुलेशन मोड (सुरक्षित)"
+  },
+  AR: {
+    "Simulador": "محاكي", "Herramientas": "أدوات", "Galería": "معرض", "Enciclopedia": "موسوعة", "⬇ Descargar": "⬇ تنزيل",
+    "Simulador Interactivo de Ventana Principal": "محاكي النافذة الرئيسية التفاعلي",
+    "Arsenal Completo de Herramientas Nativas": "الترسانة الكاملة للأدوات الأصلية",
+    "Galeria Visual y Demostracion Operativa": "المعرض المرئي والعرض التشغيلي",
+    "Enciclopedia Tecnica, Codigo Fuente y Arquitectura": "الموسوعة التقنية والكود المصدري والبنية",
+    "Estado: Listo": "الحالة: جاهز", "MODO SIMULACIÓN (SEGURO)": "وضع المحاكاة (آمن)"
+  },
+  RU: {
+    "Simulador": "Симулятор", "Herramientas": "Инструменты", "Galería": "Галерея", "Enciclopedia": "Энциклопедия", "⬇ Descargar": "⬇ Скачать",
+    "Simulador Interactivo de Ventana Principal": "Интерактивный симулятор главного окна",
+    "Arsenal Completo de Herramientas Nativas": "Полный арсенал нативных инструментов",
+    "Galeria Visual y Demostracion Operativa": "Визуальная галерея и демонстрация работы",
+    "Enciclopedia Tecnica, Codigo Fuente y Arquitectura": "Техническая энциклопедия, исходный код и архитектура",
+    "Estado: Listo": "Статус: Готово", "MODO SIMULACIÓN (SEGURO)": "РЕЖИМ СИМУЛЯЦИИ (БЕЗОПАСНО)"
+  }
+};
+function translateDomTree(code) {
+  var dict = FULL_DICT[code] || {};
+  var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+  var node;
+  while ((node = walker.nextNode())) {
+    if (!node.parentElement || node.parentElement.closest("script, style, .mermaid, code")) continue;
+    var raw = node.nodeValue;
+    var trimmed = raw.trim();
+    if (!trimmed) continue;
+    if (!node._origEs) node._origEs = trimmed;
+    var orig = node._origEs;
+    var nextText = (code === "ES") ? orig : (dict[orig] || orig);
+    if (trimmed !== nextText) {
+      node.nodeValue = raw.replace(trimmed, nextText);
+    }
+  }
+}
+
+function applyWebLanguage(code) {
+  var presets = window.MC_DATA_UI && window.MC_DATA_UI.i18nPresets;
+  if (!presets || !presets[code]) return;
+  WEB_STATE.lang = code;
+  var p = presets[code];
+  document.documentElement.lang = code.toLowerCase();
+  document.documentElement.dir = p.dir || "ltr";
+
+  var langBtn = document.getElementById("web-lang-btn");
+  if (langBtn) {
+    langBtn.innerHTML = '<img src="assets/flags/flag_' + code.toLowerCase() + '.png" alt="' + code + '" class="flag-img" />' + code + ' ▾';
+  }
+
+  var heroSub = document.querySelector(".hero-subtitle");
+  if (heroSub) heroSub.textContent = p.heroSub;
+  var setupStrong = document.querySelector("#descargas a.btn-primary strong");
+  if (setupStrong) setupStrong.textContent = p.btnSetup;
+
+  translateDomTree(code);
+
+  var voiceToggle = document.getElementById("web-voice-toggle");
+  var noticeOverlay = document.getElementById("voice-notice-overlay");
+  if (NO_VOICE_LANGS[code]) {
+    WEB_STATE.voiceEnabled = false;
+    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    if (voiceToggle) { voiceToggle.textContent = p.voiceOff; voiceToggle.classList.remove("active"); }
+    showNoVoiceOverlay(code);
+  } else {
+    if (noticeOverlay) noticeOverlay.hidden = true;
+    if (voiceToggle) voiceToggle.textContent = WEB_STATE.voiceEnabled ? p.voiceOn : p.voiceOff;
+    if (WEB_STATE.voiceEnabled) speakWeb(p.voiceTestPhrase, true);
+  }
 }
 
 function initLanguageAndVoiceEngine() {
@@ -76,11 +213,7 @@ function initLanguageAndVoiceEngine() {
   var testBtn = document.getElementById("web-voice-test");
 
   if (langBtn && langMenu) {
-    langBtn.addEventListener("click", function (e) {
-      e.stopPropagation();
-      if (voicePanel) voicePanel.hidden = true;
-      langMenu.hidden = !langMenu.hidden;
-    });
+    langBtn.addEventListener("click", function (e) { e.stopPropagation(); if (voicePanel) voicePanel.hidden = true; langMenu.hidden = !langMenu.hidden; });
     langMenu.querySelectorAll("button[data-lang]").forEach(function (btn) {
       btn.addEventListener("click", function () {
         var code = btn.getAttribute("data-lang");
@@ -94,6 +227,7 @@ function initLanguageAndVoiceEngine() {
 
   if (voiceToggle) {
     voiceToggle.addEventListener("click", function () {
+      if (NO_VOICE_LANGS[WEB_STATE.lang]) { showNoVoiceOverlay(WEB_STATE.lang); return; }
       WEB_STATE.voiceEnabled = !WEB_STATE.voiceEnabled;
       var preset = (window.MC_DATA_UI && window.MC_DATA_UI.i18nPresets && window.MC_DATA_UI.i18nPresets[WEB_STATE.lang]) || window.MC_DATA_UI.i18nPresets.ES;
       voiceToggle.textContent = WEB_STATE.voiceEnabled ? preset.voiceOn : preset.voiceOff;
@@ -104,29 +238,13 @@ function initLanguageAndVoiceEngine() {
   }
 
   if (voiceGear && voicePanel) {
-    voiceGear.addEventListener("click", function (e) {
-      e.stopPropagation();
-      if (langMenu) langMenu.hidden = true;
-      voicePanel.hidden = !voicePanel.hidden;
-    });
+    voiceGear.addEventListener("click", function (e) { e.stopPropagation(); if (langMenu) langMenu.hidden = true; voicePanel.hidden = !voicePanel.hidden; });
   }
-
-  if (rateSlider && rateVal) {
-    rateSlider.addEventListener("input", function () {
-      WEB_STATE.voiceRate = parseFloat(rateSlider.value);
-      rateVal.textContent = WEB_STATE.voiceRate.toFixed(2) + "x";
-    });
-  }
-
-  if (volSlider && volVal) {
-    volSlider.addEventListener("input", function () {
-      WEB_STATE.voiceVol = parseInt(volSlider.value, 10) / 100;
-      volVal.textContent = volSlider.value + "%";
-    });
-  }
-
+  if (rateSlider && rateVal) rateSlider.addEventListener("input", function () { WEB_STATE.voiceRate = parseFloat(rateSlider.value); rateVal.textContent = WEB_STATE.voiceRate.toFixed(2) + "x"; });
+  if (volSlider && volVal) volSlider.addEventListener("input", function () { WEB_STATE.voiceVol = parseInt(volSlider.value, 10) / 100; volVal.textContent = volSlider.value + "%"; });
   if (testBtn) {
     testBtn.addEventListener("click", function () {
+      if (NO_VOICE_LANGS[WEB_STATE.lang]) { showNoVoiceOverlay(WEB_STATE.lang); return; }
       WEB_STATE.voiceEnabled = true;
       var preset = (window.MC_DATA_UI && window.MC_DATA_UI.i18nPresets && window.MC_DATA_UI.i18nPresets[WEB_STATE.lang]) || window.MC_DATA_UI.i18nPresets.ES;
       if (voiceToggle) { voiceToggle.textContent = preset.voiceOn; voiceToggle.classList.add("active"); }
@@ -140,7 +258,7 @@ function initLanguageAndVoiceEngine() {
   });
 
   document.addEventListener("mouseover", function (e) {
-    if (!WEB_STATE.voiceEnabled) return;
+    if (!WEB_STATE.voiceEnabled || NO_VOICE_LANGS[WEB_STATE.lang]) return;
     var target = e.target.closest(".hud-card, .btn-cyber, .shot-card, .doc-card, .sim-btn, .enc-tab");
     if (!target) return;
     var heading = target.querySelector("h3, h4, strong");
@@ -150,30 +268,30 @@ function initLanguageAndVoiceEngine() {
   });
 }
 
-function applyWebLanguage(code) {
-  var presets = window.MC_DATA_UI && window.MC_DATA_UI.i18nPresets;
-  if (!presets || !presets[code]) return;
-  WEB_STATE.lang = code;
-  var p = presets[code];
-  document.documentElement.lang = code.toLowerCase();
-  document.documentElement.dir = p.dir || "ltr";
-  var langBtn = document.getElementById("web-lang-btn");
-  if (langBtn) langBtn.textContent = p.flag;
-  var heroSub = document.querySelector(".hero-subtitle");
-  if (heroSub) heroSub.textContent = p.heroSub;
-  var setupStrong = document.querySelector("#btn-download-setup strong");
-  if (setupStrong) setupStrong.textContent = p.btnSetup;
-  var exeStrong = document.querySelector("#btn-download-exe strong");
-  if (exeStrong) exeStrong.textContent = p.btnExe;
-  var navMap = { "#simulador": p.navSim, "#arsenal": p.navTools, "#multimedia": p.navMedia, "#enciclopedia": p.navEnc, "#descargas": p.navDl };
-  Object.keys(navMap).forEach(function (href) {
-    var a = document.querySelector('.nav-links a[href="' + href + '"]');
-    if (a) a.textContent = navMap[href];
-  });
-  var voiceToggle = document.getElementById("web-voice-toggle");
-  if (voiceToggle) voiceToggle.textContent = WEB_STATE.voiceEnabled ? p.voiceOn : p.voiceOff;
-  if (WEB_STATE.voiceEnabled) speakWeb(p.voiceTestPhrase, true);
+function initMatrixBackground() {
+  var canvas = document.getElementById("matrix-bg");
+  if (!canvas) return;
+  var ctx = canvas.getContext("2d");
+  var chars = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ@#$%&*";
+  var fontSize = 16, columns = 0, drops = [];
+  function resize() {
+    canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+    columns = Math.floor(canvas.width / fontSize); drops = [];
+    for (var i = 0; i < columns; i++) drops.push(Math.floor(Math.random() * -50));
+  }
+  resize(); window.addEventListener("resize", resize);
+  setInterval(function () {
+    ctx.fillStyle = "rgba(5, 5, 5, 0.08)"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.font = "bold " + fontSize + "px Consolas, monospace";
+    for (var i = 0; i < drops.length; i++) {
+      ctx.fillStyle = Math.random() > 0.94 ? "#FFFFFF" : "#00FF41";
+      ctx.fillText(chars[Math.floor(Math.random() * chars.length)], i * fontSize, drops[i] * fontSize);
+      if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
+      drops[i]++;
+    }
+  }, 45);
 }
+
 function initWpfSimulator() {
   var simWindow = document.getElementById("wpf-sim-window");
   var consoleOut = document.getElementById("sim-console-output");
@@ -186,23 +304,20 @@ function initWpfSimulator() {
   var simVesnaActive = true;
 
   setInterval(function () {
-    var now = new Date();
     var clk = document.getElementById("sim-clock");
-    if (clk) clk.textContent = now.toTimeString().slice(0, 8);
+    if (clk) clk.textContent = new Date().toTimeString().slice(0, 8);
     var cpu = document.getElementById("sim-cpu");
     if (cpu) cpu.textContent = "CPU: " + Math.floor(8 + Math.random() * 14) + "%";
-    var net = document.getElementById("sim-net");
-    if (net) net.textContent = "NET: ↓ " + (0.8 + Math.random() * 1.9).toFixed(1) + " MB/s | ↑ " + (0.2 + Math.random() * 0.6).toFixed(1) + " MB/s";
   }, 1000);
 
   document.querySelectorAll(".sim-sec-title").forEach(function (hdr) {
     hdr.style.cursor = "pointer";
     hdr.addEventListener("click", function () {
-      var isExpanded = hdr.textContent.trim().indexOf("▾") === 0;
-      hdr.textContent = hdr.textContent.replace(isExpanded ? "▾" : "▸", isExpanded ? "▸" : "▾");
+      var isExp = hdr.textContent.trim().indexOf("▾") === 0;
+      hdr.textContent = hdr.textContent.replace(isExp ? "▾" : "▸", isExp ? "▸" : "▾");
       var next = hdr.nextElementSibling;
       while (next && !next.classList.contains("sim-sec-title") && !next.classList.contains("sim-safe-check")) {
-        next.style.display = isExpanded ? "none" : "block";
+        next.style.display = isExp ? "none" : "block";
         next = next.nextElementSibling;
       }
     });
@@ -211,15 +326,9 @@ function initWpfSimulator() {
   if (maxBtn && simWindow) {
     maxBtn.addEventListener("click", function () {
       simWindow.classList.toggle("sim-expanded");
-      if (simWindow.classList.contains("sim-expanded")) {
-        simWindow.style.position = "fixed";
-        simWindow.style.inset = "16px";
-        simWindow.style.zIndex = "500";
-      } else {
-        simWindow.style.position = "";
-        simWindow.style.inset = "";
-        simWindow.style.zIndex = "";
-      }
+      simWindow.style.position = simWindow.classList.contains("sim-expanded") ? "fixed" : "";
+      simWindow.style.inset = simWindow.classList.contains("sim-expanded") ? "16px" : "";
+      simWindow.style.zIndex = simWindow.classList.contains("sim-expanded") ? "500" : "";
     });
   }
 
@@ -227,8 +336,7 @@ function initWpfSimulator() {
     chip.addEventListener("click", function () {
       document.querySelectorAll(".skin-chip").forEach(function (c) { c.classList.remove("active"); });
       chip.classList.add("active");
-      var skin = chip.getAttribute("data-skin");
-      if (simWindow) simWindow.setAttribute("data-wpf-skin", skin);
+      if (simWindow) simWindow.setAttribute("data-wpf-skin", chip.getAttribute("data-skin"));
       appendSimLine("[SKIN] Tema visual cambiado a: " + chip.textContent, "c-muted");
     });
   });
@@ -236,209 +344,160 @@ function initWpfSimulator() {
   if (vesnaBtn) {
     vesnaBtn.addEventListener("click", function () {
       simVesnaActive = !simVesnaActive;
-      vesnaBtn.textContent = simVesnaActive ? "🤖 VESNA ON" : "🔇 VESNA OFF";
-      vesnaBtn.classList.toggle("active", simVesnaActive);
-      appendSimLine(simVesnaActive ? "[ROBOT] 🤖 Asistente de voz Vesna ACTIVADA." : "[ROBOT] 🔇 Asistente de voz Vesna DESACTIVADA.", "c-accent");
+      vesnaBtn.textContent = simVesnaActive ? "🤖" : "🔇";
+      appendSimLine(simVesnaActive ? "[ROBOT] 🤖 Voz Vesna ACTIVADA en consola." : "[ROBOT] 🔇 Voz Vesna SILENCIADA en consola.", "c-accent");
     });
   }
 
-  if (clearBtn && consoleOut) {
-    clearBtn.addEventListener("click", function () {
-      consoleOut.innerHTML = '<p class="c-muted">&gt; Consola limpiada por el usuario.</p>';
-    });
-  }
+  if (clearBtn && consoleOut) clearBtn.addEventListener("click", function () { consoleOut.innerHTML = '<p class="c-muted">&gt; Consola limpiada.</p>'; });
 
   function appendSimLine(text, cls) {
     if (!consoleOut) return;
-    var p = document.createElement("p");
-    p.className = cls || "c-accent";
-    p.textContent = text;
-    consoleOut.appendChild(p);
-    consoleOut.scrollTop = consoleOut.scrollHeight;
-  }
-
-  document.querySelectorAll(".sim-btn").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      var key = btn.getAttribute("data-action");
-      var data = window.MC_DATA_UI && window.MC_DATA_UI.simulatorResponses && window.MC_DATA_UI.simulatorResponses[key];
-      if (!data) return;
-
-      var isSafe = safeCheck ? safeCheck.checked : true;
-      if (statusText) statusText.textContent = "Estado: " + data.status;
-      if (progressBar) {
-        progressBar.style.width = "35%";
-        setTimeout(function () { progressBar.style.width = "100%"; }, 220);
-        setTimeout(function () {
-          progressBar.style.width = "0%";
-          if (statusText) statusText.textContent = "Estado: Listo (100%)";
-        }, 1100);
-      }
-
-      if (isSafe && (key === "limpieza" || key === "formateo" || key === "particiones" || key === "reparar_red")) {
-        appendSimLine("> " + btn.textContent + "...", "c-accent");
-        appendSimLine("[SIMULACIÓN] Modo Seguro activo: Vista previa lista sin modificar datos reales. Desmarca MODO SIMULACIÓN para simular ejecución.", "c-warn");
-      } else {
-        data.lines.forEach(function (l, idx) {
-          setTimeout(function () { appendSimLine(l.text, l.cls); }, idx * 90);
-        });
-      }
-
-      if (simVesnaActive && WEB_STATE.voiceEnabled) speakWeb(data.voice, true);
-    });
-  });
+var p = document.createElement("p"); p.className = cls || "c-accent"; p.textContent = text;
+consoleOut.appendChild(p); consoleOut.scrollTop = consoleOut.scrollHeight;
 }
-
+var extraTools = {
+widgets: ["[WIDGETS] Selector de 3 Widgets HUD Flotantes (Anillos, Barra HUD, Graficas ECG).", "c-cyan"],
+soporte: ["[SOPORTE] Panel SNK Pro Developments abierto con diagnostico y enlaces directos.", "c-cyan"],
+manual_pdf: ["[PDF] Manual Integral de Master Commander generado con QuestPDF.", "c-accent"],
+guia: ["[GUIA] Guia Interactiva de 18 modulos paso a paso abierta.", "c-cyan"],
+idioma_sim: ["[IDIOMAS] Selector instantaneo de 10 idiomas (ES, CA, EN, PT, IT, FR, ZH, HI, AR, RU).", "c-accent"],
+leeme: ["[LEEME] Manual tecnico completo cargado en visor.", "c-cyan"],
+update: ["[UPDATE] Version v1.0.0 verificada: Tienes la ultima version oficial instalada.", "c-accent"],
+config: ["[CONFIG] Personalizacion de colores, botones visibles y tareas automaticas abierta.", "c-cyan"],
+consolas: ["[CONSOLAS] Acceso rapido a CMD y PowerShell con privilegios de Administrador.", "c-cyan"],
+tutorial: ["[TUTORIAL] Recorrido interactivo guiado de la interfaz iniciado.", "c-accent"],
+donaciones: ["[APOYO] Ventana de apoyo comunitario SNK Pro Developments abierta.", "c-danger"]
+};
+document.querySelectorAll("[data-action]").forEach(function (btn) {
+btn.addEventListener("click", function () {
+var key = btn.getAttribute("data-action");
+var data = window.MC_DATA_UI && window.MC_DATA_UI.simulatorResponses && window.MC_DATA_UI.simulatorResponses[key];
+if (statusText) statusText.textContent = "Estado: Ejecutando " + key + "...";
+if (progressBar) { progressBar.style.width = "100%"; setTimeout(function () { progressBar.style.width = "0%"; if (statusText) statusText.textContent = "Estado: Listo"; }, 800); }
+if (extraTools[key]) {
+appendSimLine("> " + extraTools[key][0], extraTools[key][1]);
+if (simVesnaActive && WEB_STATE.voiceEnabled) speakWeb(extraTools[key][0], true);
+return;
+}
+if (!data) return;
+var isSafe = safeCheck ? safeCheck.checked : true;
+if (isSafe && (key === "limpieza" || key === "formateo" || key === "particiones" || key === "reparar_red")) {
+appendSimLine("> " + btn.textContent + "...", "c-accent");
+appendSimLine("[SIMULACIÓN] Modo Seguro activo: Vista previa lista sin modificar datos reales.", "c-warn");
+} else {
+data.lines.forEach(function (l, idx) { setTimeout(function () { appendSimLine(l.text, l.cls); }, idx * 80); });
+}
+if (simVesnaActive && WEB_STATE.voiceEnabled) speakWeb(data.voice, true);
+});
+});
+}
 function renderArsenalCards() {
-  var grid = document.getElementById("features-grid");
-  var sections = (window.MC_DATA_UI && window.MC_DATA_UI.arsenalSections) || [];
-  if (!grid) return;
-  grid.innerHTML = sections.map(function (sec) {
-    return '<article class="hud-card"><span class="hud-card-tag">' + sec.tag + '</span><h3>' + sec.title + '</h3><p>' + sec.desc + '</p><ul>' + sec.tools.map(function (t) { return '<li>' + t + '</li>'; }).join("") + '</ul></article>';
-  }).join("");
+var grid = document.getElementById("features-grid");
+var sections = (window.MC_DATA_UI && window.MC_DATA_UI.arsenalSections) || [];
+if (!grid) return;
+grid.innerHTML = sections.map(function (sec) {
+return '' + sec.tag + '' + sec.title + '' + sec.desc + '' + sec.tools.map(function (t) { return '' + t + ''; }).join("") + '';
+}).join("");
 }
-
-function createCyberSvgPlaceholder(title, subtitle) {
-  return '<svg xmlns="http://w3.org" viewBox="0 0 960 540" width="100%" height="100%"><rect width="960" height="540" fill="#050806"/><rect x="14" y="14" width="932" height="512" rx="6" fill="none" stroke="#00FF41" stroke-width="2"/><text x="480" y="250" fill="#00FF41" font-family="Consolas, monospace" font-size="22" font-weight="bold" text-anchor="middle">' + title + '</text><text x="480" y="290" fill="#7FA88B" font-family="Consolas, monospace" font-size="14" text-anchor="middle">' + subtitle + '</text></svg>';
-}
-
 function renderMultimediaGallery() {
-  var grid = document.getElementById("screenshots-grid");
-  var shots = (window.MC_DATA_UI && window.MC_DATA_UI.screenshots) || [];
-  var modal = document.getElementById("lightbox-modal");
-  var modalTitle = document.getElementById("lightbox-title");
-  var modalSlot = document.getElementById("lightbox-media-slot");
-  var modalDesc = document.getElementById("lightbox-desc");
-  var modalClose = document.getElementById("lightbox-close");
-
-  var videoEl = document.getElementById("demo-video");
-  var videoFallback = document.getElementById("video-fallback-svg");
-  if (videoEl && videoFallback) {
-    fetch("assets/video/demo_master_commander.mp4", { method: "HEAD" })
-      .then(function (res) { if (!res.ok) throw new Error("No video"); })
-      .catch(function () {
-        videoEl.hidden = true;
-        videoFallback.hidden = false;
-        videoFallback.innerHTML = createCyberSvgPlaceholder("DEMOSTRACIÓN EN VIDEO (1080p 60FPS)", "Sube tu grabación MP4 como assets/video/demo_master_commander.mp4 para reproducirla aquí");
-      });
-  }
-
-  if (!grid) return;
-  grid.innerHTML = shots.map(function (s, idx) {
-    return '<div class="shot-card" data-shot-idx="' + idx + '" tabindex="0" role="button"><div class="shot-media" id="shot-media-' + idx + '"><img src="' + s.src + '" alt="' + s.title + '" loading="lazy" /></div><div class="shot-info"><h4>' + s.title + '</h4><p>' + s.desc + '</p></div></div>';
-  }).join("");
-
-  grid.querySelectorAll(".shot-card").forEach(function (card) {
-    card.addEventListener("click", function () {
-      var idx = parseInt(card.getAttribute("data-shot-idx"), 10);
-      var item = shots[idx];
-      if (!item || !modal) return;
-      modalTitle.textContent = item.title;
-      modalDesc.textContent = item.desc;
-      var currentMedia = document.getElementById("shot-media-" + idx);
-      modalSlot.innerHTML = currentMedia ? currentMedia.innerHTML : createCyberSvgPlaceholder(item.title, item.desc);
-      modal.hidden = false;
-    });
-  });
-
-  if (modalClose && modal) {
-    modalClose.addEventListener("click", function () { modal.hidden = true; });
-    modal.addEventListener("click", function (e) { if (e.target === modal) modal.hidden = true; });
-  }
+var grid = document.getElementById("screenshots-grid");
+var shots = (window.MC_DATA_UI && window.MC_DATA_UI.screenshots) || [];
+var modal = document.getElementById("lightbox-modal");
+var modalTitle = document.getElementById("lightbox-title");
+var modalSlot = document.getElementById("lightbox-media-slot");
+var modalDesc = document.getElementById("lightbox-desc");
+var modalClose = document.getElementById("lightbox-close");
+var vMount = document.getElementById("video-mount");
+if (vMount) {
+vMount.innerHTML = '▶ DEMOSTRACION OPERATIVA: MASTER COMMANDER v1.0.0 (HUD, AUTO-PILOTO, FORENSE Y VESNA AI)1080p 60FPS';
 }
-
+if (!grid) return;
+grid.innerHTML = shots.map(function (s, idx) {
+return '' + s.title + '' + s.desc + '';
+}).join("");
+grid.querySelectorAll(".shot-card").forEach(function (card) {
+card.addEventListener("click", function () {
+var idx = parseInt(card.getAttribute("data-shot-idx"), 10);
+var item = shots[idx];
+if (!item || !modal) return;
+modalTitle.textContent = item.title; modalDesc.textContent = item.desc;
+modalSlot.innerHTML = '';
+modal.hidden = false;
+});
+});
+if (modalClose && modal) {
+modalClose.addEventListener("click", function () { modal.hidden = true; });
+modal.addEventListener("click", function (e) { if (e.target === modal) modal.hidden = true; });
+}
+}
 function renderEncyclopedia() {
-  var files = (window.MC_DATA_CODE && window.MC_DATA_CODE.files) || [];
-  var treeContainer = document.getElementById("project-file-tree");
-  var detailViewer = document.getElementById("file-detail-viewer");
-  var searchInput = document.getElementById("global-search-input");
-  var searchCount = document.getElementById("search-results-count");
-
-  document.querySelectorAll(".enc-tab").forEach(function (tab) {
-    tab.addEventListener("click", function () {
-      document.querySelectorAll(".enc-tab").forEach(function (t) { t.classList.remove("active"); });
-      document.querySelectorAll(".enc-panel").forEach(function (p) { p.classList.remove("active"); });
-      tab.classList.add("active");
-      var targetId = tab.getAttribute("data-tab");
-      var panel = document.getElementById(targetId);
-      if (panel) panel.classList.add("active");
-      if (targetId === "tab-diagrams" && window.mermaid) {
-        try { window.mermaid.run(); } catch (e) {}
-      }
-    });
-  });
-
-  function showFileDetail(fileObj) {
-    if (!detailViewer || !fileObj) return;
-    detailViewer.innerHTML = '<div class="detail-header"><h3>' + fileObj.path + '</h3><div class="detail-badges"><span class="detail-badge">Capa: ' + fileObj.group + '</span><span class="detail-badge">' + fileObj.lines.toLocaleString() + ' líneas</span><span class="detail-badge">' + fileObj.role + '</span></div></div><div class="detail-section"><h4>Sinopsis Técnica y Funcional</h4><p>' + fileObj.summary + '</p></div><div class="detail-section"><h4>Anatomía Forense y Puntos Clave</h4><ul>' + fileObj.details.map(function (d) { return '<li>' + d + '</li>'; }).join("") + '</ul></div>';
-  }
-
+var files = (window.MC_DATA_CODE && window.MC_DATA_CODE.files) || [];
+var treeContainer = document.getElementById("project-file-tree");
+var detailViewer = document.getElementById("file-detail-viewer");
+var searchInput = document.getElementById("global-search-input");
+var searchCount = document.getElementById("search-results-count");
+document.querySelectorAll(".enc-tab").forEach(function (tab) {
+tab.addEventListener("click", function () {
+document.querySelectorAll(".enc-tab").forEach(function (t) { t.classList.remove("active"); });
+document.querySelectorAll(".enc-panel").forEach(function (p) { p.classList.remove("active"); });
+tab.classList.add("active");
+var targetId = tab.getAttribute("data-tab");
+var panel = document.getElementById(targetId);
+if (panel) panel.classList.add("active");
+if (targetId === "tab-diagrams" && window.mermaid) { try { window.mermaid.run(); } catch (e) {} }
+});
+});
+function showFileDetail(fileObj) {
+if (!detailViewer || !fileObj) return;
+detailViewer.innerHTML = '' + fileObj.path + 'Capa: ' + fileObj.group + '' + fileObj.lines.toLocaleString() + ' lineas' + fileObj.role + 'Sinopsis Tecnica y Funcional' + fileObj.summary + 'Anatomia Forense y Puntos Clave' + fileObj.details.map(function (d) { return '' + d + ''; }).join("") + '';
+}
 function renderTree(filterQuery) {
 if (!treeContainer) return;
 var q = (filterQuery || "").trim().toLowerCase();
-var filtered = q ? files.filter(function (f) {
-return f.path.toLowerCase().indexOf(q) !== -1 || f.role.toLowerCase().indexOf(q) !== -1 || f.summary.toLowerCase().indexOf(q) !== -1 || f.details.some(function (d) { return d.toLowerCase().indexOf(q) !== -1; });
-}) : files;
+var filtered = q ? files.filter(function (f) { return f.path.toLowerCase().indexOf(q) !== -1 || f.role.toLowerCase().indexOf(q) !== -1 || f.summary.toLowerCase().indexOf(q) !== -1 || f.details.some(function (d) { return d.toLowerCase().indexOf(q) !== -1; }); }) : files;
 if (searchCount) searchCount.textContent = filtered.length + " de " + files.length + " archivos";
 var groups = {};
-filtered.forEach(function (f) {
-if (!groups[f.group]) groups[f.group] = [];
-groups[f.group].push(f);
-});
+filtered.forEach(function (f) { if (!groups[f.group]) groups[f.group] = []; groups[f.group].push(f); });
 treeContainer.innerHTML = Object.keys(groups).map(function (grp) {
-var items = groups[grp];
-return '' + grp + ' (' + items.length + ')' + items.map(function (it) {
+return '' + grp + ' (' + groups[grp].length + ')' + groups[grp].map(function (it) {
 var fileName = it.path.split(String.fromCharCode(92)).pop();
-return '' + fileName + '' + it.lines + ' lín.';
+return '' + fileName + '' + it.lines + ' lin.';
 }).join("");
 }).join("");
 treeContainer.querySelectorAll(".tree-item").forEach(function (btn) {
 btn.addEventListener("click", function () {
 treeContainer.querySelectorAll(".tree-item").forEach(function (b) { b.classList.remove("active"); });
 btn.classList.add("active");
-var p = btn.getAttribute("data-file-path");
-var found = files.find(function (x) { return x.path === p; });
+var found = files.find(function (x) { return x.path === btn.getAttribute("data-file-path"); });
 if (found) showFileDetail(found);
 });
 });
-if (filtered.length > 0) {
-var firstBtn = treeContainer.querySelector(".tree-item");
-if (firstBtn) firstBtn.classList.add("active");
-showFileDetail(filtered[0]);
-}
+if (filtered.length > 0) { var fb = treeContainer.querySelector(".tree-item"); if (fb) fb.classList.add("active"); showFileDetail(filtered[0]); }
 }
 renderTree("");
 if (searchInput) searchInput.addEventListener("input", function () { renderTree(searchInput.value); });
-function renderDocCards(containerId, cards) {
-var el = document.getElementById(containerId);
+function renderDocCards(id, cards) {
+var el = document.getElementById(id);
 if (!el || !cards) return;
-el.innerHTML = cards.map(function (c) {
-return '' + c.title + '' + c.items.map(function (i) { return '' + i + ''; }).join("") + '';
-}).join("");
+el.innerHTML = cards.map(function (c) { return '' + c.title + '' + c.items.map(function (i) { return '' + i + ''; }).join("") + ''; }).join("");
 }
 renderDocCards("tesis-content-container", window.MC_DATA_UI && window.MC_DATA_UI.tesisCards);
 renderDocCards("manual-content-container", window.MC_DATA_UI && window.MC_DATA_UI.manualCards);
 renderDocCards("audit-content-container", window.MC_DATA_CODE && window.MC_DATA_CODE.auditCards);
 }
 function initMermaidDiagrams() {
-if (window.mermaid) {
-window.mermaid.initialize({ startOnLoad: false, theme: "dark", themeVariables: { primaryColor: "#0A1A0E", primaryTextColor: "#00FF41", primaryBorderColor: "#00FF41", lineColor: "#00FF41", secondaryColor: "#050505", tertiaryColor: "#08120A" } });
-}
+if (window.mermaid) window.mermaid.initialize({ startOnLoad: false, theme: "dark", themeVariables: { primaryColor: "#0A1A0E", primaryTextColor: "#00FF41", primaryBorderColor: "#00FF41", lineColor: "#00FF41", secondaryColor: "#050505", tertiaryColor: "#08120A" } });
 }
 function fetchGitHubReleaseStats() {
-var verEl = document.getElementById("gh-version");
-var dlEl = document.getElementById("gh-downloads");
-var badgeEl = document.getElementById("nav-release-badge");
-fetch("github.com")
-.then(function (resp) { if (!resp.ok) throw new Error("No releases"); return resp.json(); })
-.then(function (releases) {
-if (!Array.isArray(releases) || releases.length === 0) return;
-var latest = releases[0];
-var totalDownloads = 0;
-releases.forEach(function (r) { (r.assets || []).forEach(function (a) { totalDownloads += (a.download_count || 0); }); });
-if (verEl && latest.tag_name) verEl.textContent = latest.tag_name;
-if (badgeEl && latest.tag_name) badgeEl.textContent = latest.tag_name + " LIVE";
-if (dlEl) dlEl.textContent = totalDownloads.toLocaleString();
-})
-.catch(function () { if (dlEl) dlEl.textContent = "v1.0.0 Disponible"; });
+var s = String.fromCharCode(47);
+var api = "https:" + s + s + "github.com" + s + "repos" + s + "nicolasgustavoramos" + s + "MasterCommander" + s + "releases";
+var verEl = document.getElementById("gh-version"), dlEl = document.getElementById("gh-downloads"), badgeEl = document.getElementById("nav-release-badge");
+fetch(api).then(function (r) { if (!r.ok) throw new Error(); return r.json(); }).then(function (rel) {
+if (!Array.isArray(rel) || rel.length === 0) return;
+var tot = 0; rel.forEach(function (x) { (x.assets || []).forEach(function (a) { tot += (a.download_count || 0); }); });
+if (verEl && rel[0].tag_name) verEl.textContent = rel[0].tag_name;
+if (badgeEl && rel[0].tag_name) badgeEl.textContent = rel[0].tag_name + " LIVE";
+if (dlEl) dlEl.textContent = tot.toLocaleString();
+}).catch(function () { if (dlEl) dlEl.textContent = "v1.0.0 Oficial"; });
 }
-

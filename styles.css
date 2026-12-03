@@ -1356,3 +1356,144 @@ display: none;
     display: none;
   }
 }
+
+/* ======================== ESTILO CYPHER HUD PARA BOTONES SUPERIORES ======== */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nav-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  padding: 0 13px;
+  background: var(--btn-bg);
+  border: 1px solid var(--btn-border);
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  text-decoration: none;
+  clip-path: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px);
+  transition: background 0.18s, border-color 0.18s, color 0.18s, box-shadow 0.18s, transform 0.15s;
+}
+
+.nav-links a:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #050505;
+  box-shadow: var(--glow-sm);
+  transform: translateY(-1px);
+}
+
+.nav-links a.nav-cta {
+  background: rgba(0, 255, 65, 0.20);
+  border: 1.5px solid var(--accent);
+  box-shadow: var(--glow-sm);
+}
+
+/* ======================== BANDERAS REALES EN SELECTOR DE IDIOMAS ========== */
+.flag-img {
+  width: 20px;
+  height: 14px;
+  object-fit: cover;
+  border: 1px solid rgba(0, 255, 65, 0.45);
+  border-radius: 2px;
+  vertical-align: middle;
+  margin-right: 7px;
+  flex-shrink: 0;
+}
+
+.hud-dropdown-panel button[data-lang] {
+  display: flex;
+  align-items: center;
+}
+
+/* ======================== 3 BOTONES OFICIALES DE DESCARGA ================= */
+.download-actions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+@media (max-width: 1120px) {
+  .download-actions {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ======================== OVERLAY HUD DE IDIOMA SIN VOZ NATIVA ============ */
+.voice-notice-overlay {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  max-width: 430px;
+  background: rgba(5, 10, 7, 0.96);
+  border: 1.5px solid var(--accent);
+  border-radius: 6px;
+  padding: 16px 18px;
+  box-shadow: var(--glow-md);
+  z-index: 600;
+  color: var(--text-primary);
+  font-size: 0.80rem;
+}
+
+.voice-notice-overlay[hidden] {
+  display: none;
+}
+
+.vno-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--accent);
+  font-weight: 800;
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--btn-border);
+  padding-bottom: 6px;
+}
+
+.vno-close {
+  background: transparent;
+  border: 1px solid var(--btn-border);
+  color: var(--accent);
+  padding: 2px 8px;
+  cursor: pointer;
+  font-family: var(--font-mono);
+}
+
+.vno-link {
+  display: inline-block;
+  margin-top: 8px;
+  color: var(--accent);
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+/* ======================== BOTONES INFERIORES DEL SIMULADOR WPF ============ */
+.sim-tool-btn {
+  padding: 4px 8px;
+  background: var(--sim-btn-bg);
+  border: 1px solid var(--sim-btn-border);
+  color: var(--sim-accent);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  border-radius: 3px;
+}
+
+.sim-tool-btn:hover {
+  background: var(--sim-btn-hover);
+  border-color: var(--sim-accent);
+}
+
+.sim-tool-btn.danger {
+  color: #FF5555;
+  border-color: #FF5555;
+}

@@ -1,13 +1,1 @@
-﻿<svg xmlns="http://w3.org" viewBox="0 0 960 540" width="960" height="540">
-  <rect width="960" height="540" fill="#050806"/>
-  <rect x="14" y="14" width="932" height="512" rx="6" fill="none" stroke="#00FF41" stroke-width="2"/>
-  <rect x="14" y="14" width="932" height="42" fill="#0B160E"/>
-  <line x1="14" y1="56" x2="946" y2="56" stroke="#00FF41" stroke-opacity="0.45" stroke-width="1"/>
-  <circle cx="36" cy="35" r="6" fill="#00FF41"/>
-  <text x="54" y="40" fill="#00FF41" font-family="Consolas, monospace" font-size="15" font-weight="bold">MASTER COMMANDER v1.0.0 // SNK PRO DEVELOPMENTS</text>
-  <rect x="34" y="76" width="240" height="426" rx="4" fill="#08110B" stroke="#00FF41" stroke-opacity="0.4"/>
-  <rect x="292" y="76" width="634" height="426" rx="4" fill="#08110B" stroke="#00FF41" stroke-opacity="0.4"/>
-  <text x="609" y="265" fill="#00FF41" font-family="Consolas, monospace" font-size="21" font-weight="bold" text-anchor="middle">CONSOLA PRINCIPAL CYPHER MATRIX HUD v1.0.0</text>
-  <text x="609" y="302" fill="#88B896" font-family="Consolas, monospace" font-size="14" text-anchor="middle">Telemetría en vivo (CPU / RAM / NET / TEMP / BAT / FPS) + 33 Herramientas</text>
-  <text x="609" y="355" fill="#00FF41" fill-opacity="0.65" font-family="Consolas, monospace" font-size="13" text-anchor="middle">[ VISTA PREVIA HUD — REEMPLAZABLE POR CAPTURA .PNG REAL ]</text>
-</svg>
+﻿<svg xmlns='http://w3.org' viewBox='0 0 960 540' width='960' height='540'><rect width='960' height='540' fill='#050806'/><rect x='14' y='14' width='932' height='512' rx='6' fill='none' stroke='#00FF41' stroke-width='2'/><rect x='14' y='14' width='932' height='42' fill='#0B160E'/><circle cx='36' cy='35' r='6' fill='#00FF41'/><text x='54' y='40' fill='#00FF41' font-family='Consolas,monospace' font-size='15' font-weight='bold'>MASTER COMMANDER v1.0.0 // SNK PRO DEVELOPMENTS</text><rect x='34' y='76' width='240' height='426' rx='4' fill='#08110B' stroke='#00FF41' stroke-opacity='0.4'/><rect x='292' y='76' width='634' height='426' rx='4' fill='#08110B' stroke='#00FF41' stroke-opacity='0.4'/><text x='609' y='265' fill='#00FF41' font-family='Consolas,monospace' font-size='20' font-weight='bold' text-anchor='middle'>CONSOLA PRINCIPAL CYPHER MATRIX HUD v1.0.0</text><text x='609' y='302' fill='#88B896' font-family='Consolas,monospace' font-size='14' text-anchor='middle'>Telemetria en vivo (CPU / RAM / NET / TEMP / BAT / FPS) + 33 Herramientas</text><text x='609' y='355' fill='#00FF41' fill-opacity='0.65' font-family='Consolas,monospace' font-size='13' text-anchor='middle'>[ VISTA PREVIA HUD - REEMPLAZABLE POR CAPTURA .PNG REAL ]</text></svg>
