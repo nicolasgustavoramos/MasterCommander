@@ -14,10 +14,6 @@
 **[🌐 PORTAL WEB OFICIAL Y SIMULADOR INTERACTIVO](https://nicolasgustavoramos.github.io/MasterCommander/)**
 
 </div>
-
-
-<div align="right"><a href="#indice-cypher-matrix"><code>[ ⬆️ VOLVER AL ÍNDICE CYPHER MATRIX ]</code></a></div>
-
 ---
 <a id="indice-cypher-matrix"></a>
 ## 🧭 Índice Interactivo Cypher Matrix
@@ -30,10 +26,6 @@
 - **[06. Ecosistema Visual: 6 Skins HUD, 3 Widgets y 13 Controles Inferiores](#ecosistema-visual-6-skins-hud-y-3-widgets-flotantes)**
 - **[07. Estructura de la Solución (52 Archivos), Seguridad y Arquitectura Mermaid](#estructura-de-la-solución-3-proyectos-nativo-x64--52-archivos)**
 - **[08. Casos de Uso por Perfil, Glosario Técnico e Instalación CLI (--silent)](#casos-de-uso-reales-por-perfil-de-usuario)**
-
-
-<div align="right"><a href="#indice-cypher-matrix"><code>[ ⬆️ VOLVER AL ÍNDICE CYPHER MATRIX ]</code></a></div>
-
 ---
 ## Pionera en Accesibilidad Universal, Inclusión Social y Alfabetización Digital
 
@@ -67,14 +59,7 @@ Reunir por separado las 33 herramientas equivalentes a **Master Commander v1.0.0
 | **14** | **3 Widgets HUD (`ECG`) + 6 Skins + `410 FAQ`** | Monitores escritorio (**22 € – 38 €/año**) | **Anillos HUD, Barra y Osciloscopio `ECG`** en vivo + **6 temas** + **Guía 18 Módulos y 410 FAQ** |
 | **TOTAL** | **Suite Integral Completa (33 Herramientas)** | **💸 `573 € – 1.328 €/año` (en 11+ licencias)** | **🟢 `0 €` (100 % Gratuito, Sin Suscripciones, Sin Anuncios y Sin Telemetría)** |
 
-
-<div align="right"><a href="#indice-cypher-matrix"><code>[ ⬆️ VOLVER AL ÍNDICE CYPHER MATRIX ]</code></a></div>
-
-
-<div align="right"><a href="#indice-cypher-matrix"><code>[ ⬆️ VOLVER AL ÍNDICE CYPHER MATRIX ]</code></a></div>
-
-
-<div align="right"><a href="#indice-cypher-matrix">⬆️ Volver al Índice</a></div>
+<div align="right"><a href="#indice-cypher-matrix">⬆️ VOLVER AL ÍNDICE</a></div>
 
 ---
 ## Descargas Oficiales (v1.0.0 — Windows 10 / 11 x64)
@@ -88,14 +73,7 @@ Reunir por separado las 33 herramientas equivalentes a **Master Commander v1.0.0
 
 > **Nota sobre GitHub Releases:** Puedes consultar todas las versiones, notas de lanzamiento y activos adjuntos en **[Releases Oficiales](https://github.com/nicolasgustavoramos/MasterCommander/releases)**.
 
-
-<div align="right"><a href="#indice-cypher-matrix"><code>[ ⬆️ VOLVER AL ÍNDICE CYPHER MATRIX ]</code></a></div>
-
-
-<div align="right"><a href="#indice-cypher-matrix"><code>[ ⬆️ VOLVER AL ÍNDICE CYPHER MATRIX ]</code></a></div>
-
-
-<div align="right"><a href="#indice-cypher-matrix">⬆️ Volver al Índice</a></div>
+<div align="right"><a href="#indice-cypher-matrix">⬆️ VOLVER AL ÍNDICE</a></div>
 
 ---
 ### Verificación Criptográfica `SHA-256` en 1 Comando
@@ -122,14 +100,7 @@ Get-FileHash .\MasterCommander_Setup_v1.0.0_x64.exe -Algorithm SHA256
 | **`Ctrl + L`** | Limpia la salida de texto de la consola central. |
 | **`Esc`** | Cierra ventanas modales, paneles desplegables o vistas previas activas. |
 
-
-<div align="right"><a href="#indice-cypher-matrix"><code>[ ⬆️ VOLVER AL ÍNDICE CYPHER MATRIX ]</code></a></div>
-
-
-<div align="right"><a href="#indice-cypher-matrix"><code>[ ⬆️ VOLVER AL ÍNDICE CYPHER MATRIX ]</code></a></div>
-
-
-<div align="right"><a href="#indice-cypher-matrix">⬆️ Volver al Índice</a></div>
+<div align="right"><a href="#indice-cypher-matrix">⬆️ VOLVER AL ÍNDICE</a></div>
 
 ---
 ## Galería Visual de la Aplicación
@@ -146,14 +117,7 @@ Get-FileHash .\MasterCommander_Setup_v1.0.0_x64.exe -Algorithm SHA256
 | **Ecosistema de 3 Widgets HUD Flotantes** | **6 Skins Visuales y Selector de 10 Idiomas** |
 | <img src="assets/img/cap_07_widgets_hud.png" alt="Widgets HUD" width="420" /> | <img src="assets/img/cap_08_skins_idiomas.png" alt="Skins e Idiomas" width="420" /> |
 
-
-<div align="right"><a href="#indice-cypher-matrix"><code>[ ⬆️ VOLVER AL ÍNDICE CYPHER MATRIX ]</code></a></div>
-
-
-<div align="right"><a href="#indice-cypher-matrix"><code>[ ⬆️ VOLVER AL ÍNDICE CYPHER MATRIX ]</code></a></div>
-
-
-<div align="right"><a href="#indice-cypher-matrix">⬆️ Volver al Índice</a></div>
+<div align="right"><a href="#indice-cypher-matrix">⬆️ VOLVER AL ÍNDICE</a></div>
 
 ---
 ## Internacionalización (10 Idiomas) y Voz Neuronal Vesna AI (`Sherpa-ONNX`)
@@ -173,14 +137,7 @@ Master Commander traduce dinámicamente toda su interfaz en tiempo real sin rein
 | <img src="assets/flags/flag_ar.png" width="24" /> | `AR` | **العربية (Árabe RTL)** | Completa (RTL) | Descarga opcional desde Sherpa-ONNX oficial |
 | <img src="assets/flags/flag_ru.png" width="24" /> | `RU` | **Русский (Ruso)** | Completa | Descarga opcional desde Sherpa-ONNX oficial |
 
-
-<div align="right"><a href="#indice-cypher-matrix"><code>[ ⬆️ VOLVER AL ÍNDICE CYPHER MATRIX ]</code></a></div>
-
-
-<div align="right"><a href="#indice-cypher-matrix"><code>[ ⬆️ VOLVER AL ÍNDICE CYPHER MATRIX ]</code></a></div>
-
-
-<div align="right"><a href="#indice-cypher-matrix">⬆️ Volver al Índice</a></div>
+<div align="right"><a href="#indice-cypher-matrix">⬆️ VOLVER AL ÍNDICE</a></div>
 
 ---
 ## Arsenal Completo de 33 Herramientas (7 Secciones)
@@ -252,14 +209,7 @@ Master Commander traduce dinámicamente toda su interfaz en tiempo real sin rein
 | **Visor MasterLog** | Auditor forense de `MasterCommander_Log.txt` con filtrado por severidad (`INFO`, `WARN`, `ERROR`). |
 | **Preguntas Frecuentes (`410 FAQ`)** | Enciclopedia interactiva integrada con 410 preguntas y respuestas sobre Windows y toda la suite. |
 
-
-<div align="right"><a href="#indice-cypher-matrix"><code>[ ⬆️ VOLVER AL ÍNDICE CYPHER MATRIX ]</code></a></div>
-
-
-<div align="right"><a href="#indice-cypher-matrix"><code>[ ⬆️ VOLVER AL ÍNDICE CYPHER MATRIX ]</code></a></div>
-
-
-<div align="right"><a href="#indice-cypher-matrix">⬆️ Volver al Índice</a></div>
+<div align="right"><a href="#indice-cypher-matrix">⬆️ VOLVER AL ÍNDICE</a></div>
 
 ---
 ## Ecosistema Visual: 6 Skins HUD y 3 Widgets Flotantes
@@ -268,14 +218,7 @@ Master Commander traduce dinámicamente toda su interfaz en tiempo real sin rein
 - **3 Widgets HUD Flotantes:** Monitor Clásico de Anillos Circulares, Barra HUD Compacta Superior y Osciloscopio Gráfico Electrocardiograma (ECG) en tiempo real.
 - **Modo Simulación (Seguro) Activado de Fábrica:** Permite probar todas las herramientas sin modificar archivos ni registros hasta desactivar explícitamente la casilla de seguridad.
 
-
-<div align="right"><a href="#indice-cypher-matrix"><code>[ ⬆️ VOLVER AL ÍNDICE CYPHER MATRIX ]</code></a></div>
-
-
-<div align="right"><a href="#indice-cypher-matrix"><code>[ ⬆️ VOLVER AL ÍNDICE CYPHER MATRIX ]</code></a></div>
-
-
-<div align="right"><a href="#indice-cypher-matrix">⬆️ Volver al Índice</a></div>
+<div align="right"><a href="#indice-cypher-matrix">⬆️ VOLVER AL ÍNDICE</a></div>
 
 ---
 ## Barra de Control Rápido Inferior (13 Controles Exactos)
@@ -305,14 +248,7 @@ Además de las 33 herramientas principales, la barra inferior integra **13 contr
 - **Automatización y Mantenimiento Desatendido:** Administra tareas programadas silenciosas (`--silent`), limpieza automática de `/Logs` y gestión de `/Backups`.
 - **Seguridad y Accesibilidad Vocal:** Define el comportamiento del `Modo Simulación (Seguro)` y los parámetros del motor neuronal offline **Vesna (`Sherpa-ONNX`)**.
 
-
-<div align="right"><a href="#indice-cypher-matrix"><code>[ ⬆️ VOLVER AL ÍNDICE CYPHER MATRIX ]</code></a></div>
-
-
-<div align="right"><a href="#indice-cypher-matrix"><code>[ ⬆️ VOLVER AL ÍNDICE CYPHER MATRIX ]</code></a></div>
-
-
-<div align="right"><a href="#indice-cypher-matrix">⬆️ Volver al Índice</a></div>
+<div align="right"><a href="#indice-cypher-matrix">⬆️ VOLVER AL ÍNDICE</a></div>
 
 ---
 ## Estructura de la Solución (3 Proyectos Nativo x64 — 52 Archivos)
@@ -329,14 +265,7 @@ Además de las 33 herramientas principales, la barra inferior integra **13 contr
 - **Escudos Anti-Destrucción:** Listas de exclusión protegida para carpetas críticas del sistema operativo, protección de procesos/servicios del kernel contra cierres accidentales (anti-BSOD) y bloqueo de formateo sobre la unidad del sistema.
 - **Ofuscación de Produccion (`Obfuscar`):** Proteccion de simbolos en compilacion Release x64 junto con verificación criptográfica `SHA-256`.
 
-
-<div align="right"><a href="#indice-cypher-matrix"><code>[ ⬆️ VOLVER AL ÍNDICE CYPHER MATRIX ]</code></a></div>
-
-
-<div align="right"><a href="#indice-cypher-matrix"><code>[ ⬆️ VOLVER AL ÍNDICE CYPHER MATRIX ]</code></a></div>
-
-
-<div align="right"><a href="#indice-cypher-matrix">⬆️ Volver al Índice</a></div>
+<div align="right"><a href="#indice-cypher-matrix">⬆️ VOLVER AL ÍNDICE</a></div>
 
 ---
 ## Arquitectura del Ecosistema (`.NET 9.0 WPF x64`)
@@ -369,14 +298,7 @@ flowchart TD
 - **Firmas `Authenticode`:** Validación criptográfica de certificados digitales de editores de software en procesos y puertos de red activos.
 - **`TRIM` y `SFC / DISM`:** Optimización nativa de bloques libres en unidades `NVMe/SSD` y reparación de integridad de archivos protegidos del sistema operativo.
 
-
-<div align="right"><a href="#indice-cypher-matrix"><code>[ ⬆️ VOLVER AL ÍNDICE CYPHER MATRIX ]</code></a></div>
-
-
-<div align="right"><a href="#indice-cypher-matrix"><code>[ ⬆️ VOLVER AL ÍNDICE CYPHER MATRIX ]</code></a></div>
-
-
-<div align="right"><a href="#indice-cypher-matrix">⬆️ Volver al Índice</a></div>
+<div align="right"><a href="#indice-cypher-matrix">⬆️ VOLVER AL ÍNDICE</a></div>
 
 ---
 ## Instalación, Automatización CLI y Requisitos
@@ -389,14 +311,7 @@ flowchart TD
    ```
 4. **Requisitos del Sistema:** Windows 10 (1809+) o Windows 11 de 64 bits (`x64`), privilegios de Administrador y ~350 MB libres en disco (runtime .NET 9 y motor vocal Sherpa-ONNX autocontenidos).
 
-
-<div align="right"><a href="#indice-cypher-matrix"><code>[ ⬆️ VOLVER AL ÍNDICE CYPHER MATRIX ]</code></a></div>
-
-
-<div align="right"><a href="#indice-cypher-matrix"><code>[ ⬆️ VOLVER AL ÍNDICE CYPHER MATRIX ]</code></a></div>
-
-
-<div align="right"><a href="#indice-cypher-matrix">⬆️ Volver al Índice</a></div>
+<div align="right"><a href="#indice-cypher-matrix">⬆️ VOLVER AL ÍNDICE</a></div>
 
 ---
 <div align="center">
@@ -407,6 +322,7 @@ flowchart TD
 *Ingeniería de Software Nativo para Windows • Master Commander v1.0.0*
 
 </div>
+
 
 
 
