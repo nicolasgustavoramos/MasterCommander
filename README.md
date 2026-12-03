@@ -51,20 +51,20 @@ Reunir por separado las 33 herramientas equivalentes a **Master Commander v1.0.0
 
 | # | Capacidad Técnica / Funcional | Alternativas Comerciales (Coste Anual) | Master Commander v1.0.0 (`0 €`) |
 | :-: | :--- | :--- | :--- |
-| **1** | **Voz Neuronal Offline (Discapacidad Visual)** | Lectores de pantalla comerciales (**95 € – 400 €/año**, ej. *JAWS*) | **Motor `Vesna (Sherpa-ONNX)` 100 % offline integrado** que narra cada botón, alerta y diagnóstico |
+| **1** | **Voz Neuronal Offline (Discapacidad Visual)** | Lectores de pantalla comerciales (**95 € – 400 €/año**) | **Motor `Vesna (Sherpa-ONNX)` 100 % offline integrado** que narra cada botón, alerta y diagnóstico |
 | **2** | **10 Idiomas en Vivo sin Reiniciar (+ RTL)** | Parcial (`0 €` — exige reiniciar o paquetes externos) | **Traducción instantánea en caliente** a 10 idiomas (`ES, CA, EN, PT, IT, FR, ZH, HI, AR RTL, RU`) |
 | **3** | **Modo Simulación Seguro (Aprendizaje)** | Inexistente (aplica cambios destructivos al instante) | **Vista previa protegida activada de fábrica** para aprender y auditar sin alterar archivos ni registro |
-| **4** | **Recuperación Forense (`MFT + Carving`)** | Software forense aparte (**89 € – 249 €/año**, ej. *EaseUS / R-Studio*) | **Escaneo raw en memoria** de Papelera (`$I`), registros eliminados `MFT NTFS` y +25 firmas mágicas |
-| **5** | **Gestor Particiones `GPT/MBR` + Cola Segura** | Gestor de discos aparte (**49 € – 119 €/año**, ej. *MiniTool / AOMEI*) | **Gráfico circular vectorial**, mapa arrastrable y **cola transaccional** con doble confirmación |
-| **6** | **Visor Hardware Completo (`8 Categorías WMI`)** | Diagnóstico hardware (**49 € – 79 €/año**, ej. *AIDA64 Extreme*) | **Auditoría nativa WMI/CIM** de CPU, zócalos RAM, GPU, placa, SMART, red, TPM 2.0 y BIOS |
-| **7** | **Limpieza Profunda + Cachés + Navegadores** | Suite limpiadora Pro (**39 € – 69 €/año**, ej. *CCleaner / BleachBit Pro*) | **Purga multi-perfil en 6 navegadores**, `thumbcache`, DNS e hibernación sin anuncios ni rastreo |
-| **8** | **Duplicados `MD5` + Destrucción Forzada** | Desinstalador Pro (**29 € – 49 €/año**, ej. *Revo / IObit Pro*) | **Huella criptográfica `MD5`** preservando originales + **eliminación forzada** + escudo 21 apps UWP |
-| **9** | **Actualizador de Drivers + Backup `pnputil`** | Gestor de drivers (**35 € – 59 €/año**, ej. *Driver Booster Pro*) | **Auditoría Plug & Play** con detección de errores y respaldo completo mediante `pnputil` nativo |
-| **10** | **Gestor Puertos + `Authenticode` + Firewall** | Monitor de red Pro (**59 € – 99 €/año**, ej. *GlassWire Pro*) | **Topología visual de 4 nodos**, firmas digitales `Authenticode`, bloqueo IP y **Test Velocidad** |
-| **11** | **Optimización `TRIM` NVMe/SSD + HDD + `FAT32`** | Desfragmentador Pro (**29 € – 49 €/año**, ej. *O&O Defrag Pro*) | **`TRIM` nativo en SSD**, desfragmentación HDD y **motor propio** para unidades `FAT32 / exFAT` |
-| **12** | **Reparación `SFC / DISM` + `VSS` + Registro** | Utilidad de rescate (**39 € – 59 €/año**, ej. *Macrium / Acronis*) | **Puntos `VSS` sin límite de 24h**, respaldo de ramas `HKLM/HKCU/HKCR/HKU` y reparación `SFC/DISM` |
-| **13** | **Auto-Piloto 5 Fases + `--silent` + `QuestPDF`** | Suite Enterprise (**39 € – 59 €/año**, ej. *Advanced SystemCare*) | **Mantenimiento automático en 5 fases**, tareas silenciosas `--silent` e **informes ejecutivos PDF** |
-| **14** | **3 Widgets HUD (`ECG`) + 6 Skins + `410 FAQ`** | Monitores escritorio (**22 € – 38 €/año**, ej. *Rainmeter / AIDA HUD*) | **Anillos HUD, Barra y Osciloscopio `ECG`** en vivo + **6 temas** + **Guía 18 Módulos y 410 FAQ** |
+| **4** | **Recuperación Forense (`MFT + Carving`)** | Software forense aparte (**89 € – 249 €/año**) | **Escaneo raw en memoria** de Papelera (`$I`), registros eliminados `MFT NTFS` y +25 firmas mágicas |
+| **5** | **Gestor Particiones `GPT/MBR` + Cola Segura** | Gestor de discos aparte (**49 € – 119 €/año**) | **Gráfico circular vectorial**, mapa arrastrable y **cola transaccional** con doble confirmación |
+| **6** | **Visor Hardware Completo (`8 Categorías WMI`)** | Diagnóstico hardware (**49 € – 79 €/año**) | **Auditoría nativa WMI/CIM** de CPU, zócalos RAM, GPU, placa, SMART, red, TPM 2.0 y BIOS |
+| **7** | **Limpieza Profunda + Cachés + Navegadores** | Suite limpiadora Pro (**39 € – 69 €/año**) | **Purga multi-perfil en 6 navegadores**, `thumbcache`, DNS e hibernación sin anuncios ni rastreo |
+| **8** | **Duplicados `MD5` + Destrucción Forzada** | Desinstalador Pro (**29 € – 49 €/año**) | **Huella criptográfica `MD5`** preservando originales + **eliminación forzada** + escudo 21 apps UWP |
+| **9** | **Actualizador de Drivers + Backup `pnputil`** | Gestor de drivers (**35 € – 59 €/año**) | **Auditoría Plug & Play** con detección de errores y respaldo completo mediante `pnputil` nativo |
+| **10** | **Gestor Puertos + `Authenticode` + Firewall** | Monitor de red Pro (**59 € – 99 €/año**) | **Topología visual de 4 nodos**, firmas digitales `Authenticode`, bloqueo IP y **Test Velocidad** |
+| **11** | **Optimización `TRIM` NVMe/SSD + HDD + `FAT32`** | Desfragmentador Pro (**29 € – 49 €/año**) | **`TRIM` nativo en SSD**, desfragmentación HDD y **motor propio** para unidades `FAT32 / exFAT` |
+| **12** | **Reparación `SFC / DISM` + `VSS` + Registro** | Utilidad de rescate (**39 € – 59 €/año**) | **Puntos `VSS` sin límite de 24h**, respaldo de ramas `HKLM/HKCU/HKCR/HKU` y reparación `SFC/DISM` |
+| **13** | **Auto-Piloto 5 Fases + `--silent` + `QuestPDF`** | Suite Enterprise (**39 € – 59 €/año**) | **Mantenimiento automático en 5 fases**, tareas silenciosas `--silent` e **informes ejecutivos PDF** |
+| **14** | **3 Widgets HUD (`ECG`) + 6 Skins + `410 FAQ`** | Monitores escritorio (**22 € – 38 €/año**) | **Anillos HUD, Barra y Osciloscopio `ECG`** en vivo + **6 temas** + **Guía 18 Módulos y 410 FAQ** |
 | **TOTAL** | **Suite Integral Completa (33 Herramientas)** | **💸 `573 € – 1.328 €/año` (en 11+ licencias)** | **🟢 `0 €` (100 % Gratuito, Sin Suscripciones, Sin Anuncios y Sin Telemetría)** |
 
 
@@ -72,6 +72,9 @@ Reunir por separado las 33 herramientas equivalentes a **Master Commander v1.0.0
 
 
 <div align="right"><a href="#indice-cypher-matrix"><code>[ ⬆️ VOLVER AL ÍNDICE CYPHER MATRIX ]</code></a></div>
+
+
+<div align="right"><a href="#indice-cypher-matrix">⬆️ Volver al Índice</a></div>
 
 ---
 ## Descargas Oficiales (v1.0.0 — Windows 10 / 11 x64)
@@ -90,6 +93,9 @@ Reunir por separado las 33 herramientas equivalentes a **Master Commander v1.0.0
 
 
 <div align="right"><a href="#indice-cypher-matrix"><code>[ ⬆️ VOLVER AL ÍNDICE CYPHER MATRIX ]</code></a></div>
+
+
+<div align="right"><a href="#indice-cypher-matrix">⬆️ Volver al Índice</a></div>
 
 ---
 ### Verificación Criptográfica `SHA-256` en 1 Comando
@@ -122,6 +128,9 @@ Get-FileHash .\MasterCommander_Setup_v1.0.0_x64.exe -Algorithm SHA256
 
 <div align="right"><a href="#indice-cypher-matrix"><code>[ ⬆️ VOLVER AL ÍNDICE CYPHER MATRIX ]</code></a></div>
 
+
+<div align="right"><a href="#indice-cypher-matrix">⬆️ Volver al Índice</a></div>
+
 ---
 ## Galería Visual de la Aplicación
 
@@ -142,6 +151,9 @@ Get-FileHash .\MasterCommander_Setup_v1.0.0_x64.exe -Algorithm SHA256
 
 
 <div align="right"><a href="#indice-cypher-matrix"><code>[ ⬆️ VOLVER AL ÍNDICE CYPHER MATRIX ]</code></a></div>
+
+
+<div align="right"><a href="#indice-cypher-matrix">⬆️ Volver al Índice</a></div>
 
 ---
 ## Internacionalización (10 Idiomas) y Voz Neuronal Vesna AI (`Sherpa-ONNX`)
@@ -166,6 +178,9 @@ Master Commander traduce dinámicamente toda su interfaz en tiempo real sin rein
 
 
 <div align="right"><a href="#indice-cypher-matrix"><code>[ ⬆️ VOLVER AL ÍNDICE CYPHER MATRIX ]</code></a></div>
+
+
+<div align="right"><a href="#indice-cypher-matrix">⬆️ Volver al Índice</a></div>
 
 ---
 ## Arsenal Completo de 33 Herramientas (7 Secciones)
@@ -243,6 +258,9 @@ Master Commander traduce dinámicamente toda su interfaz en tiempo real sin rein
 
 <div align="right"><a href="#indice-cypher-matrix"><code>[ ⬆️ VOLVER AL ÍNDICE CYPHER MATRIX ]</code></a></div>
 
+
+<div align="right"><a href="#indice-cypher-matrix">⬆️ Volver al Índice</a></div>
+
 ---
 ## Ecosistema Visual: 6 Skins HUD y 3 Widgets Flotantes
 
@@ -255,6 +273,9 @@ Master Commander traduce dinámicamente toda su interfaz en tiempo real sin rein
 
 
 <div align="right"><a href="#indice-cypher-matrix"><code>[ ⬆️ VOLVER AL ÍNDICE CYPHER MATRIX ]</code></a></div>
+
+
+<div align="right"><a href="#indice-cypher-matrix">⬆️ Volver al Índice</a></div>
 
 ---
 ## Barra de Control Rápido Inferior (13 Controles Exactos)
@@ -290,6 +311,9 @@ Además de las 33 herramientas principales, la barra inferior integra **13 contr
 
 <div align="right"><a href="#indice-cypher-matrix"><code>[ ⬆️ VOLVER AL ÍNDICE CYPHER MATRIX ]</code></a></div>
 
+
+<div align="right"><a href="#indice-cypher-matrix">⬆️ Volver al Índice</a></div>
+
 ---
 ## Estructura de la Solución (3 Proyectos Nativo x64 — 52 Archivos)
 
@@ -310,6 +334,9 @@ Además de las 33 herramientas principales, la barra inferior integra **13 contr
 
 
 <div align="right"><a href="#indice-cypher-matrix"><code>[ ⬆️ VOLVER AL ÍNDICE CYPHER MATRIX ]</code></a></div>
+
+
+<div align="right"><a href="#indice-cypher-matrix">⬆️ Volver al Índice</a></div>
 
 ---
 ## Arquitectura del Ecosistema (`.NET 9.0 WPF x64`)
@@ -348,6 +375,9 @@ flowchart TD
 
 <div align="right"><a href="#indice-cypher-matrix"><code>[ ⬆️ VOLVER AL ÍNDICE CYPHER MATRIX ]</code></a></div>
 
+
+<div align="right"><a href="#indice-cypher-matrix">⬆️ Volver al Índice</a></div>
+
 ---
 ## Instalación, Automatización CLI y Requisitos
 
@@ -365,6 +395,9 @@ flowchart TD
 
 <div align="right"><a href="#indice-cypher-matrix"><code>[ ⬆️ VOLVER AL ÍNDICE CYPHER MATRIX ]</code></a></div>
 
+
+<div align="right"><a href="#indice-cypher-matrix">⬆️ Volver al Índice</a></div>
+
 ---
 <div align="center">
 
@@ -374,6 +407,7 @@ flowchart TD
 *Ingeniería de Software Nativo para Windows • Master Commander v1.0.0*
 
 </div>
+
 
 
 
