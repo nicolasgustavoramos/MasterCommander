@@ -5,7 +5,9 @@
 # MASTER COMMANDER v1.0.0
 ### Suite Integral Nativa (.NET 9 WPF / C# / Win32 / Unsafe I/O) de Diagnóstico Profundo, Limpieza, Seguridad, Redes, Forense y Telemetría HUD
 
-> **Pionera en Inclusión Social, Accesibilidad Universal y Alfabetización Digital:** Primera suite nativa para Windows diseñada para que **personas con discapacidad visual** y usuarios de cualquier nivel operen con total autonomía **33 herramientas técnicas** en **10 idiomas en vivo**, 
+> **Pionera en Inclusión Social, Accesibilidad Universal y Alfabetización Digital:** Primera suite nativa para Windows diseñada para que **personas con discapacidad visual** y usuarios de cualquier nivel operen con total autonomía **33 herramientas técnicas** en **10 idiomas en vivo**, guiados por síntesis vocal neuronal 100 % offline (**Vesna / Sherpa-ONNX**).
+
+<img src="assets/flags/flag_es.png" width="26" /> <img src="assets/flags/flag_ca.png" width="26" /> <img src="assets/flags/flag_en.png" width="26" /> <img src="assets/flags/flag_pt.png" width="26" /> <img src="assets/flags/flag_it.png" width="26" /> <img src="assets/flags/flag_fr.png" width="26" /> <img src="assets/flags/flag_zh.png" width="26" /> <img src="assets/flags/flag_hi.png" width="26" /> <img src="assets/flags/flag_ar.png" width="26" /> <img src="assets/flags/flag_ru.png" width="26" />
 
 > **Accesibilidad Inmediata para Lectores de Pantalla (`NVDA / Narrador Win + Ctrl + Enter`):** Este documento está estructurado con etiquetas semánticas y texto alternativo completo. Para escuchar la narración neuronal **Vesna** sin instalar lector de pantalla, abre el **Portal Web Interactivo** inferior.
 
@@ -130,19 +132,19 @@ Get-FileHash .\MasterCommander_Setup_v1.0.0_x64.exe -Algorithm SHA256
 
 Master Commander traduce dinámicamente toda su interfaz en tiempo real sin reiniciar la aplicación e integra síntesis vocal neuronal 100 % offline mediante **Sherpa-ONNX (VITS-Piper)**:
 
+
 | Bandera | Código | Idioma | Traducción UI Completa | Síntesis Vocal Vesna Offline |
 | :---: | :---: | :--- | :---: | :--- |
-| **Español** | Completa (Nativo) | Incluida de serie (`es_ES-davefx-medium` / Vesna) |
-| **Català** | Completa | Compatible con paquete neuronal |
-| **English** | Completa | Compatible con paquete neuronal |
-| **Português** | Completa | Compatible con paquete neuronal |
-| **Italiano** | Completa | Compatible con paquete neuronal |
-| **Français** | Completa | Compatible con paquete neuronal |
-| **中文 (Chino)** | Completa | Descarga opcional desde Sherpa-ONNX oficial |
-| **हिन्दी (Hindi)** | Completa | Descarga opcional desde Sherpa-ONNX oficial |
-| **العربية (Árabe RTL)** | Completa (RTL) | Descarga opcional desde Sherpa-ONNX oficial |
-| **Русский (Ruso)** | Completa | Descarga opcional desde Sherpa-ONNX oficial |
-
+| <img src="assets/flags/flag_es.png" width="24" /> | `ES` | **Español** | Completa (Nativo) | Incluida de serie (`es_ES-davefx-medium` / Vesna) |
+| <img src="assets/flags/flag_ca.png" width="24" /> | `CA` | **Català** | Completa | Compatible con paquete neuronal |
+| <img src="assets/flags/flag_en.png" width="24" /> | `EN` | **English** | Completa | Compatible con paquete neuronal |
+| <img src="assets/flags/flag_pt.png" width="24" /> | `PT` | **Português** | Completa | Compatible con paquete neuronal |
+| <img src="assets/flags/flag_it.png" width="24" /> | `IT` | **Italiano** | Completa | Compatible con paquete neuronal |
+| <img src="assets/flags/flag_fr.png" width="24" /> | `FR` | **Français** | Completa | Compatible con paquete neuronal |
+| <img src="assets/flags/flag_zh.png" width="24" /> | `ZH` | **中文 (Chino)** | Completa | Descarga opcional desde Sherpa-ONNX oficial |
+| <img src="assets/flags/flag_hi.png" width="24" /> | `HI` | **हिन्दी (Hindi)** | Completa | Descarga opcional desde Sherpa-ONNX oficial |
+| <img src="assets/flags/flag_ar.png" width="24" /> | `AR` | **العربية (Árabe RTL)** | Completa (RTL) | Descarga opcional desde Sherpa-ONNX oficial |
+| <img src="assets/flags/flag_ru.png" width="24" /> | `RU` | **Русский (Ruso)** | Completa | Descarga opcional desde Sherpa-ONNX oficial |
 <div align="right"><a href="#indice-cypher-matrix"><img src="assets/img/btn_top.png" alt="Volver al Indice" title="Regresar inmediatamente al Índice Interactivo Cypher Matrix" /></a></div>
 
 ---
@@ -328,6 +330,7 @@ flowchart TD
 *Ingeniería de Software Nativo para Windows • Master Commander v1.0.0*
 
 </div>
+
 
 
 
