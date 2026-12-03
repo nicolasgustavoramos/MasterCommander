@@ -17,6 +17,19 @@
 
 ---
 
+<a id="indice-cypher-matrix"></a>
+## 🧭 Índice Interactivo Cypher Matrix
+
+- **[01. Accesibilidad Universal, Inclusión Social y Comparativa (573 € – 1.328 €/año vs 0 €)](#pionera-en-accesibilidad-universal-inclusión-social-y-alfabetización-digital)**
+- **[02. Descargas Oficiales v1.0.0, Verificación SHA-256, Zero-Telemetry y Atajos](#descargas-oficiales-v100--windows-10--11-x64)**
+- **[03. Galería Visual de la Aplicación (8 Capturas Oficiales)](#galeria-visual-de-la-aplicación)**
+- **[04. Internacionalización (10 Idiomas) y Voz Neuronal Vesna AI (Sherpa-ONNX)](#internacionalización-10-idiomas-y-voz-neuronal-vesna-ai-sherpa-onnx)**
+- **[05. Arsenal Completo de 33 Herramientas (7 Secciones)](#arsenal-completo-de-33-herramientas-7-secciones)**
+- **[06. Ecosistema Visual: 6 Skins HUD, 3 Widgets y 13 Controles Inferiores](#ecosistema-visual-6-skins-hud-y-3-widgets-flotantes)**
+- **[07. Estructura de la Solución (52 Archivos), Seguridad y Arquitectura Mermaid](#estructura-de-la-solución-3-proyectos-nativo-x64--52-archivos)**
+- **[08. Casos de Uso por Perfil, Glosario Técnico e Instalación CLI (--silent)](#casos-de-uso-reales-por-perfil-de-usuario)**
+
+---
 ## Pionera en Accesibilidad Universal, Inclusión Social y Alfabetización Digital
 
 **Master Commander v1.0.0** redefine el estándar de las utilidades de sistema al unir ingeniería de bajo nivel con un propósito humano y pedagogico claro:
@@ -27,26 +40,27 @@
   - *Para técnicos avanzados, administradores IT y peritos forenses:* Acceso nativo `Win32 / WMI / CIM`, escaneo fisico `raw` (`unsafe`) de sectores con análisis MFT y *File Carving*, verificación de firmas *Authenticode*, particionado transaccional GPT/MBR, reportes ejecutivos PDF y automatización CLI desatendida (`--silent`).
 - **Alcance Global en 10 Idiomas en Vivo (incluido RTL):** Traducción instantanea sin reiniciar en **Español, Català, English, Português, Italiano, Français, 中文, हिन्दी, العربية (RTL) y Русский**.
 
-### Comparativa Técnica y Económica frente a Suites Tradicionales
+### Comparativa Técnica y Económica frente a Suites Tradicionales (Estudio de Mercado)
 
-Reunir por separado las capacidades de diagnóstico, limpieza, actualización de drivers, gestión de particiones y recuperación forense en suites comerciales tradicionales supone entre **150 € y 300 € al año** en múltiples licencias. **Master Commander v1.0.0** lo integra todo en una sola consola nativa **100 % gratuita, sin anuncios y sin telemetría**:
+Reunir por separado las 33 herramientas equivalentes a **Master Commander v1.0.0** supone un gasto anual auditado de **573 € a 1.328 €/año** en múltiples suscripciones. **Master Commander** lo unifica todo en una consola nativa **100 % gratuita**:
 
-| Capacidad Técnica / Funcional | Suites Tradicionales (Coste Anual) | Master Commander v1.0.0 |
-| :--- | :--- | :---: |
-| **1. Voz Neuronal Offline (Discapacidad Visual)** | No integrada (`0 €` — lectores externos sin contexto) | **Sí (`Vesna Sherpa-ONNX` 100 % local — `0 €`)** |
-| **2. 10 Idiomas en Vivo sin Reiniciar (+ RTL)** | Parcial / Requiere reiniciar la app | **Sí (10 idiomas instantáneos — `0 €`)** |
-| **3. Modo Simulación Seguro (Aprendizaje)** | Inexistente (modifica archivos de inmediato) | **Sí (Vista previa segura por defecto — `0 €`)** |
-| **4. Recuperación Forense (`MFT + File Carving`)** | Software aparte de pago (**70 € – 100 €/año**) | **Sí (Escaneo raw en memoria integrado — `0 €`)** |
-| **5. Gestor de Particiones GPT/MBR + Cola Segura** | Software aparte de pago (**50 € – 80 €/año**) | **Sí (Gráfico vectorial + cola segura — `0 €`)** |
-| **6. Limpieza Profunda + Cachés + Multi-Navegador** | Versión Pro de pago (**30 € – 50 €/año**) | **Sí (Sin anuncios ni rastreadores — `0 €`)** |
-| **7. Duplicados MD5 + Destrucción Forzada + Bloatware** | Desinstalador Pro aparte (**30 € – 50 €/año**) | **Sí (Escudo de 21 apps críticas — `0 €`)** |
-| **8. Actualizador de Drivers con Backup `pnputil`** | Software de drivers aparte (**30 € – 45 €/año**) | **Sí (Inventario PnP y respaldo — `0 €`)** |
-| **9. Reparación `SFC / DISM` + VSS sin límite 24h** | Herramientas de rescate (**30 € – 50 €/año**) | **Sí (Incluye Backup de Registro — `0 €`)** |
-| **10. Gestor Puertos + `Authenticode` + Firewall** | Monitor de red Pro (**40 € – 60 €/año**) | **Sí (Topología + Test Velocidad — `0 €`)** |
-| **11. Optimización SSD (`TRIM`), HDD y `FAT32/exFAT`** | Desfragmentador Pro (**25 € – 40 €/año**) | **Sí (Motor propio multi-sistema — `0 €`)** |
-| **12. Auto-Piloto 5 Fases + CLI `--silent` + `QuestPDF`** | Suites Enterprise (**30 € – 50 €/año**) | **Sí (Informes ejecutivos PDF — `0 €`)** |
-| **13. 3 Widgets HUD Flotantes (ECG) + 6 Skins en Vivo** | Monitores escritorio (**15 € – 30 €/año**) | **Sí (Anillos, Barra HUD y ECG — `0 €`)** |
-| **14. Guía 18 Módulos + 410 FAQ + `Zero-Telemetry`** | Recopilan telemetría y muestran anuncios | **Sí (100 % Offline y pedagógico — `0 €`)** |
+| # | Capacidad Técnica / Funcional | Alternativas Comerciales (Coste Anual) | Master Commander v1.0.0 (`0 €`) |
+| :-: | :--- | :--- | :--- |
+| **1** | **Voz Neuronal Offline (Discapacidad Visual)** | Lectores de pantalla comerciales (**95 € – 400 €/año**, ej. *JAWS*) | **Motor `Vesna (Sherpa-ONNX)` 100 % offline integrado** que narra cada botón, alerta y diagnóstico |
+| **2** | **10 Idiomas en Vivo sin Reiniciar (+ RTL)** | Parcial (`0 €` — exige reiniciar o paquetes externos) | **Traducción instantánea en caliente** a 10 idiomas (`ES, CA, EN, PT, IT, FR, ZH, HI, AR RTL, RU`) |
+| **3** | **Modo Simulación Seguro (Aprendizaje)** | Inexistente (aplica cambios destructivos al instante) | **Vista previa protegida activada de fábrica** para aprender y auditar sin alterar archivos ni registro |
+| **4** | **Recuperación Forense (`MFT + Carving`)** | Software forense aparte (**89 € – 249 €/año**, ej. *EaseUS / R-Studio*) | **Escaneo raw en memoria** de Papelera (`$I`), registros eliminados `MFT NTFS` y +25 firmas mágicas |
+| **5** | **Gestor Particiones `GPT/MBR` + Cola Segura** | Gestor de discos aparte (**49 € – 119 €/año**, ej. *MiniTool / AOMEI*) | **Gráfico circular vectorial**, mapa arrastrable y **cola transaccional** con doble confirmación |
+| **6** | **Visor Hardware Completo (`8 Categorías WMI`)** | Diagnóstico hardware (**49 € – 79 €/año**, ej. *AIDA64 Extreme*) | **Auditoría nativa WMI/CIM** de CPU, zócalos RAM, GPU, placa, SMART, red, TPM 2.0 y BIOS |
+| **7** | **Limpieza Profunda + Cachés + Navegadores** | Suite limpiadora Pro (**39 € – 69 €/año**, ej. *CCleaner / BleachBit Pro*) | **Purga multi-perfil en 6 navegadores**, `thumbcache`, DNS e hibernación sin anuncios ni rastreo |
+| **8** | **Duplicados `MD5` + Destrucción Forzada** | Desinstalador Pro (**29 € – 49 €/año**, ej. *Revo / IObit Pro*) | **Huella criptográfica `MD5`** preservando originales + **eliminación forzada** + escudo 21 apps UWP |
+| **9** | **Actualizador de Drivers + Backup `pnputil`** | Gestor de drivers (**35 € – 59 €/año**, ej. *Driver Booster Pro*) | **Auditoría Plug & Play** con detección de errores y respaldo completo mediante `pnputil` nativo |
+| **10** | **Gestor Puertos + `Authenticode` + Firewall** | Monitor de red Pro (**59 € – 99 €/año**, ej. *GlassWire Pro*) | **Topología visual de 4 nodos**, firmas digitales `Authenticode`, bloqueo IP y **Test Velocidad** |
+| **11** | **Optimización `TRIM` NVMe/SSD + HDD + `FAT32`** | Desfragmentador Pro (**29 € – 49 €/año**, ej. *O&O Defrag Pro*) | **`TRIM` nativo en SSD**, desfragmentación HDD y **motor propio** para unidades `FAT32 / exFAT` |
+| **12** | **Reparación `SFC / DISM` + `VSS` + Registro** | Utilidad de rescate (**39 € – 59 €/año**, ej. *Macrium / Acronis*) | **Puntos `VSS` sin límite de 24h**, respaldo de ramas `HKLM/HKCU/HKCR/HKU` y reparación `SFC/DISM` |
+| **13** | **Auto-Piloto 5 Fases + `--silent` + `QuestPDF`** | Suite Enterprise (**39 € – 59 €/año**, ej. *Advanced SystemCare*) | **Mantenimiento automático en 5 fases**, tareas silenciosas `--silent` e **informes ejecutivos PDF** |
+| **14** | **3 Widgets HUD (`ECG`) + 6 Skins + `410 FAQ`** | Monitores escritorio (**22 € – 38 €/año**, ej. *Rainmeter / AIDA HUD*) | **Anillos HUD, Barra y Osciloscopio `ECG`** en vivo + **6 temas** + **Guía 18 Módulos y 410 FAQ** |
+| **TOTAL** | **Suite Integral Completa (33 Herramientas)** | **💸 `573 € – 1.328 €/año` (en 11+ licencias)** | **🟢 `0 €` (100 % Gratuito, Sin Suscripciones, Sin Anuncios y Sin Telemetría)** |
 
 ---
 
@@ -293,6 +307,12 @@ flowchart TD
 *Ingeniería de Software Nativo para Windows • Master Commander v1.0.0*
 
 </div>
+
+
+
+
+
+
 
 
 
