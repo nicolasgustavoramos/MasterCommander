@@ -1841,3 +1841,88 @@ display: none;
   display: block;
   margin: 0 auto;
 }
+
+/* ======================== RESPONSIVE MOVIL Y TABLET ======================== */
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+@media (max-width: 960px) {
+  .hud-navbar .nav-inner {
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 10px 14px;
+  }
+  .nav-links {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .wpf-body {
+    grid-template-columns: 1fr !important;
+  }
+  .wpf-sidebar {
+    max-height: 230px;
+    border-right: none;
+    border-bottom: 1px solid var(--btn-border);
+  }
+  .wpf-console-wrap {
+    min-height: 240px;
+  }
+  .wpf-hud-metrics {
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 0.70rem;
+  }
+  .wpf-bottombar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+  .code-explorer-layout {
+    grid-template-columns: 1fr !important;
+  }
+  .file-tree-pane {
+    max-height: 240px;
+  }
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+  .hero-section h1 {
+    font-size: 1.75rem !important;
+  }
+  .hero-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+  .hero-actions .btn-cyber {
+    width: 100%;
+    justify-content: center;
+  }
+  .cards-grid,
+  .screenshots-grid,
+  .doc-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .enc-tabs {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .enc-tab {
+    flex: 1 1 45%;
+    font-size: 0.76rem;
+    padding: 8px 6px;
+  }
+  .footer-grid {
+    flex-direction: column;
+    text-align: center;
+    gap: 14px;
+  }
+}
