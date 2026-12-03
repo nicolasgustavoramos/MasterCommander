@@ -387,7 +387,7 @@ groups[f.group].push(f);
 treeContainer.innerHTML = Object.keys(groups).map(function (grp) {
 var items = groups[grp];
 return '' + grp + ' (' + items.length + ')' + items.map(function (it) {
-var fileName = it.path.split("\").pop();
+var fileName = it.path.split(String.fromCharCode(92)).pop();
 return '' + fileName + '' + it.lines + ' lín.';
 }).join("");
 }).join("");
@@ -441,3 +441,4 @@ if (dlEl) dlEl.textContent = totalDownloads.toLocaleString();
 })
 .catch(function () { if (dlEl) dlEl.textContent = "v1.0.0 Disponible"; });
 }
+
