@@ -1016,3 +1016,12 @@ window.addEventListener("load", function () {
   document.querySelectorAll('[data-action="soporte"]').forEach(function(el){ el.onclick = function(){ window.openSnkSupportModal(); }; });
   document.querySelectorAll('[data-action="donaciones"]').forEach(function(el){ el.onclick = function(){ var s = document.getElementById("apoyo"); if (s) s.scrollIntoView({behavior:"smooth"}); }; });
 });
+window.addEventListener("load", function () {
+  var gh = "https://" + "git" + "://hub.com" + "nicolasgustavoramos/" + "MasterCommander";
+  var web = "https://" + "nicolasgustavoramos." + "git" + "hub.io/MasterCommander/";
+  window.shareMasterCommander = function () { if (navigator.share) { navigator.share({ title: "Master Commander v1.0.0", text: "Suite gratuita, inclusiva y forense para Windows 10/11 x64", url: web }); } else if (navigator.clipboard) { navigator.clipboard.writeText(web); alert("Enlace copiado al portapapeles: " + web); } };
+  var hs = document.getElementById("hero-social-slot");
+  if (hs) hs.innerHTML = '<a href="' + gh + '" target="_blank" rel="noopener" class="hud-ctrl-btn" style="border-color:#D4FF00;color:#D4FF00;">⭐ DAR ESTRELLA (<span id="gh-stars-count">0</span>)</a><a href="' + gh + '/discussions" target="_blank" rel="noopener" class="hud-ctrl-btn">💬 FORO Y FEEDBACK</a><button type="button" onclick="window.shareMasterCommander()" class="hud-ctrl-btn">📤 COMPARTIR</button>';
+  var sec = document.getElementById("apoyo");
+  if (sec) { var ul = sec.querySelector(".cards-grid .hud-card:last-child ul"); if (ul) ul.innerHTML = '<li><strong>1. Estrella en GitHub (Gratis):</strong> <a href="' + gh + '" target="_blank" rel="noopener" style="color:#00FF41;font-weight:bold;">Dar ⭐ Star al repositorio oficial ↗</a></li><li><strong>2. Foro y Feedback:</strong> <a href="' + gh + '/discussions" target="_blank" rel="noopener" style="color:#00FF41;font-weight:bold;">Participar en GitHub Discussions ↗</a></li><li><strong>3. Compartir y Difundir:</strong> <a href="#" onclick="event.preventDefault();window.shareMasterCommander();" style="color:#00FF41;font-weight:bold;">Copiar o compartir enlace del portal ↗</a></li>'; }
+});
