@@ -18,12 +18,12 @@
   if (simMount) {
     var btns = [
       ["H", "▾ 1. DIAGNÓSTICO Y EVALUACIÓN"], ["autopiloto", "⚡ AUTO PILOTO ⚡", "sim-btn-warn"], ["diagnostico", "DIAGNÓSTICO GLOBAL"], ["hardware", "VISOR DE HARDWARE COMPLETO"], ["ping", "ESTADO DE CONEXIÓN Y PING"], ["speedtest", "TEST DE VELOCIDAD"], ["battery", "REPORTE DE BATERÍA"],
-      ["H", "▾ 2. RESPALDO Y RESTAURACIÓN"], ["restauraciones", "GESTOR DE RESTAURACIONES"], ["backup_reg", "BACK UP DE REGISTROS"], ["backups_dir", "ABRIR CARPETA /BACKUPS"], ["recuperador", "RECUPERADOR DE ARCHIVOS"],
+      ["H", "▾ 2. RESPALDO Y RESTAURACIÓN"], ["restauraciones", "GESTOR DE RESTAURACIONES"], ["backup_reg", "BACK UP DE REGISTROS"], ["backups_dir", "/BACKUPS"], ["recuperador", "RECUPERADOR DE ARCHIVOS"],
       ["H", "▾ 3. LIMPIEZA Y SANEAMIENTO"], ["limpieza", "LIMPIEZA PROFUNDA"], ["caches", "LIMPIAR CACHÉS OCULTAS"], ["navegadores", "LIMPIAR NAVEGADORES"], ["duplicados", "BUSCADOR DE DUPLICADOS"], ["desinstalador", "DESINSTALADOR DE PROGRAMAS"], ["bloatware", "ELIMINADOR DE BLOATWARE"],
       ["H", "▾ 4. CONTROL Y OPTIMIZACIÓN"], ["procesos", "GESTOR DE PROCESOS"], ["servicios", "GESTOR DE SERVICIOS"], ["inicio", "GESTOR DE INICIO / TAREAS"], ["analizador_inicio", "ANALIZADOR DE INICIO"], ["optimizar", "OPTIMIZAR DISCO (SSD/HDD)"],
       ["H", "▾ 5. RED, SEGURIDAD Y REPARACIÓN"], ["modulo_red", "MÓDULO DE RED"], ["reparar_red", "REPARAR RED TOTAL"], ["traceroute", "TRAZADOR DE RUTAS"], ["puertos", "GESTOR DE PUERTOS"], ["seguridad", "ESCANEO DE SEGURIDAD"], ["auditor", "AUDITOR FIREWALL / UPDATES"], ["reparar_sfc", "REPARAR SISTEMA (SFC)"], ["drivers", "ACTUALIZADOR DE DRIVERS"], ["cazador", "CAZADOR DE ARCHIVOS"],
       ["D", "▾ 6. HERRAMIENTAS DE DISCO (PELIGRO)"], ["formateo", "FORMATEO DE UNIDADES", "sim-btn-danger"], ["particiones", "GESTOR DE PARTICIONES", "sim-btn-danger"],
-      ["H", "▾ 7. AUTOMATIZACIÓN Y REPORTES"], ["programador", "PROGRAMADOR DE TAREAS"], ["exportar", "EXPORTAR REPORTE (TXT/PDF)"], ["historial", "HISTORIAL DE REPORTES"], ["logs_dir", "ABRIR CARPETA /LOGS"], ["masterlog", "VISOR MASTERLOG (AUDITORÍA)"], ["faq", "PREGUNTAS FRECUENTES (410)"], ["disclaimer", "TÉRMINOS LEGALES / DISCLAIMER"]
+      ["H", "▾ 7. AUTOMATIZACIÓN Y REPORTES"], ["programador", "PROGRAMADOR DE TAREAS"], ["exportar", "EXPORTAR REPORTE (TXT/PDF)"], ["historial", "HISTORIAL DE REPORTES"], ["logs_dir", "/LOGS"], ["masterlog", "VISOR MASTERLOG (AUDITORÍA)"], ["faq", "PREGUNTAS FRECUENTES (410)"], ["disclaimer", "TÉRMINOS LEGALES / DISCLAIMER"]
     ];
     var sideHtml = btns.map(function (b) {
       if (b[0] === "H") return '<div class="sim-sec-title">' + b[1] + '</div>';
@@ -85,3 +85,4 @@
     footMount.innerHTML = '<div class="container footer-grid"><div class="footer-brand"><img src="assets/img/logo.png" alt="SNK" class="footer-snk-logo" /><div><strong>SNK Pro Developments © 2026</strong><p>Ingenieria de Software Nativo para Windows • Master Commander v1.0.0</p></div></div><div class="footer-links"><a href="' + ghBase + '" target="_blank">Repositorio GitHub</a><a href="' + ghBase + s + 'releases" target="_blank">Releases Oficiales</a><a href="' + ghBase + s + 'issues" target="_blank">Soporte e Issues</a></div></div>';
   }
 };
+

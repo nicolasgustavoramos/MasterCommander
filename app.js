@@ -501,3 +501,51 @@ if (badgeEl && rel[0].tag_name) badgeEl.textContent = rel[0].tag_name + " LIVE";
 if (dlEl) dlEl.textContent = tot.toLocaleString();
 }).catch(function () { if (dlEl) dlEl.textContent = "v1.0.0 Oficial"; });
 }
+(function enhanceFinalExperience() {
+  // 1. Selector de voz neuronal femenina natural más cercana a Vesna
+  window.getVesnaFemaleVoice = function () {
+    if (!("speechSynthesis" in window)) return null;
+    var voices = window.speechSynthesis.getVoices() || [];
+    var esVoices = voices.filter(function (v) { return (v.lang || "").toLowerCase().indexOf("es") === 0; });
+    var natural = esVoices.find(function (v) { return /elvira|natural|neural|google español|helena|laura|sabina|monica|paulina/i.test(v.name); });
+    return natural || esVoices[0] || voices[0] || null;
+  };
+
+  // 2. Tooltips automáticos y lectura universal al posar el ratón sobre cualquier elemento
+  document.addEventListener("DOMContentLoaded", function () {
+    setTimeout(function () {
+      document.querySelectorAll("a, button, .hud-card, .shot-card, .doc-card, .tree-item, .wpf-hud-metrics span").forEach(function (el) {
+        if (!el.getAttribute("title")) {
+          var txt = (el.textContent || "").replace(/\s+/g, " ").trim();
+          if (txt && txt.length > 1) el.setAttribute("title", txt.slice(0, 140));
+        }
+      });
+
+      var skinsToggle = document.getElementById("sim-skins-toggle");
+      var skinsMenu = document.getElementById("sim-skins-menu");
+      if (skinsToggle && skinsMenu) {
+        skinsToggle.addEventListener("click", function (e) { e.stopPropagation(); skinsMenu.hidden = !skinsMenu.hidden; });
+        document.addEventListener("click", function (e) { if (!skinsMenu.contains(e.target) && e.target !== skinsToggle) skinsMenu.hidden = true; });
+      }
+    }, 300);
+
+    document.addEventListener("mouseover", function (e) {
+      if (typeof WEB_STATE === "undefined" || !WEB_STATE.voiceEnabled) return;
+      if (typeof NO_VOICE_LANGS !== "undefined" && NO_VOICE_LANGS[WEB_STATE.lang]) return;
+      var el = e.target.closest("h1, h2, h3, h4, p, li, a, button, label, .hud-pill, .wpf-hud-metrics span, .detail-badge");
+      if (!el) return;
+      var txt = (el.getAttribute("aria-label") || el.textContent || "").replace(/\s+/g, " ").trim();
+      if (txt && txt.length >= 2) speakWeb(txt, false);
+    });
+  });
+
+  // 3. Renderizado gráfico de Mermaid garantizado al pulsar la pestaña de diagramas
+  document.addEventListener("click", function (e) {
+    var tab = e.target.closest('[data-tab="tab-diagrams"]');
+    if (tab && window.mermaid) {
+      setTimeout(function () {
+        try { window.mermaid.run({ querySelector: "#tab-diagrams .mermaid" }); } catch (err) {}
+      }, 80);
+    }
+  });
+})();

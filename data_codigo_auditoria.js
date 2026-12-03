@@ -69,7 +69,7 @@ window.MC_DATA_CODE = {
 ],
 auditCards: [
 {
-title: "1. Blindaje de Seguridad Verificado (Óptimo)",
+title: "1. Auditoría de Seguridad Nativa (Win32 / Base64 / Anti-BSOD)",
 items: [
 "Ejecución PowerShell Base64 (-EncodedCommand): Elimina al 100 % riesgos de inyección de comandos por comillas o caracteres especiales en rutas de usuario.",
 "Escudos Anti-Destrucción: Listas negras de carpetas críticas del SO, protección de procesos/servicios del kernel y bloqueo de formateo sobre unidad de sistema.",
@@ -77,21 +77,21 @@ items: [
 ]
 },
 {
-title: "2. Optimización de Renderizado WPF (MatrixRainRenderer)",
+title: "2. Auditoría de Rendimiento Gráfico WPF (DirectX 60 FPS)",
 items: [
 "Diagnóstico: OnRender instancia FormattedText por carácter en cada frame (60 FPS).",
 "Mejora Recomendada: Implementar caché de glifos cuantizados (16 niveles alfa) para reducir en un 75 % las asignaciones en Gen0 del Garbage Collector en pantallas 4K."
 ]
 },
 {
-title: "3. Sincronización de Actualizaciones OTA (UpdateWindow)",
+title: "3. Canal de Actualizaciones OTA y Verificación SHA-256",
 items: [
 "Diagnóstico: En CheckForUpdatesOnStartup() actualizar la URL de version.json hacia githubusercontent.com.",
 "Beneficio: Habilita notificaciones automáticas silenciosas cada vez que publiques un nuevo tag vX.Y.Z en GitHub Releases."
 ]
 },
 {
-title: "4. Modularización Parcial Progresiva",
+title: "4. Plan de Escalabilidad y Refactorización Parcial (.NET 9)",
 items: [
 "Diagnóstico: MainWindow.xaml.cs concentra 21,525 líneas en un único archivo.",
 "Plan de Refactorización: Dividir en clases parciales (MainWindow.Telemetry.cs, MainWindow.Diagnostics.cs, MainWindow.NetworkAndSecurity.cs, MainWindow.StorageAndCleanup.cs) manteniendo el 100 % de compatibilidad XAML."
@@ -99,3 +99,4 @@ items: [
 }
 ]
 };
+

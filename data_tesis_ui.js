@@ -95,10 +95,10 @@
     { title: "Requisitos Técnicos del Sistema", items: ["Windows 10 (1809+) o Windows 11 x64 — Runtime .NET 9.0 x64 y Sherpa-ONNX autocontenidos (~350 MB libres).", "Cuenta de Administrador (auto-elevación UAC integrada)."] }
   ],
   manualCards: [
-    { title: "1. Instalación y Primer Arranque", items: ["Ejecuta MasterCommander_Setup_v1.0.0_x64.exe (solicitará permisos UAC de Administrador).", "Selecciona idioma, carpeta de destino y acepta los Términos Legales en WelcomeWindow."] },
-    { title: "2. Modo Simulación vs. Ejecución Real", items: ["La casilla MODO SIMULACIÓN (SEGURO) viene activada de fábrica para probar sin alterar archivos ni registros.", "Desmárcala cuando desees aplicar cambios reales en tu equipo."] },
-    { title: "3. Auto-Piloto y Reportes PDF", items: ["Pulsa AUTO PILOTO para ejecutar la limpieza de 5 fases con cálculo exacto de espacio liberado.", "Pulsa EXPORTAR REPORTE para generar archivos TXT y PDF ejecutivos en /Logs."] },
-    { title: "4. Asistente de Voz Vesna y 10 Idiomas", items: ["Clic izquierdo en el robot para activar/silenciar voz; clic derecho para velocidad, volumen y voces ONNX.", "Pulsa el selector de idioma para traducir toda la suite en vivo a 10 idiomas."] }
+    { title: "1. Instalación y Primer Arranque (Setup UAC + WelcomeWindow)", items: ["Ejecuta MasterCommander_Setup_v1.0.0_x64.exe (solicitará permisos UAC de Administrador).", "Selecciona idioma, carpeta de destino y acepta los Términos Legales en WelcomeWindow."] },
+    { title: "2. Seguridad por Diseño: Modo Simulación vs. Ejecución Real", items: ["La casilla MODO SIMULACIÓN (SEGURO) viene activada de fábrica para probar sin alterar archivos ni registros.", "Desmárcala cuando desees aplicar cambios reales en tu equipo."] },
+    { title: "3. Auto-Piloto en 5 Fases y Exportación Ejecutiva QuestPDF", items: ["Pulsa AUTO PILOTO para ejecutar la limpieza de 5 fases con cálculo exacto de espacio liberado.", "Pulsa EXPORTAR REPORTE para generar archivos TXT y PDF ejecutivos en /Logs."] },
+    { title: "4. Asistente Neuronal Vesna (Sherpa-ONNX) y 10 Idiomas en Vivo", items: ["Clic izquierdo en el robot para activar/silenciar voz; clic derecho para velocidad, volumen y voces ONNX.", "Pulsa el selector de idioma para traducir toda la suite en vivo a 10 idiomas."] }
   ],
   simulatorResponses: {
     autopiloto: { status: "Ejecutando Auto-Piloto...", lines: [{ text: "=== INICIANDO PROTOCOLO AUTO-PILOTO ===", cls: "c-warn" }, { text: "[20%] Papelera — Liberado: 412.8 MB", cls: "c-accent" }, { text: "[40%] Temporales — Liberado: 1.18 GB", cls: "c-accent" }, { text: "[60%] Caché DNS — 48 registros purgados", cls: "c-accent" }, { text: "[80%] Navegadores — Liberado: 685.4 MB", cls: "c-accent" }, { text: "[100%] Registros de eventos — Liberado: 38.2 MB", cls: "c-accent" }, { text: "=== AUTO-PILOTO COMPLETADO (100% — Total liberado: 2.31 GB) ===", cls: "c-warn" }], voice: "Auto Piloto completado. Total liberado: dos coma treinta y un gigabytes." },
@@ -154,3 +154,4 @@
     RU: { dir: "ltr", flag: "🇷🇺 RU ▾", heroSub: "Комплексный пакет для глубокой диагностики, профилактического обслуживания, криминалистического восстановления данных, аудита сети и HUD-телеметрии для Windows.", btnSetup: "Скачать установщик (Setup.exe)", btnExe: "Скачать исполняемый файл (.exe)", navSim: "Симулятор", navTools: "Инструменты", navMedia: "Галерея", navEnc: "Энциклопедия", navDl: "⬇ Скачать", voiceOn: "🤖 ГОЛОС ВКЛ", voiceOff: "🤖 ГОЛОС ВЫКЛ", voiceTestPhrase: "Здравствуйте, я Весна, ваш голосовой помощник в Master Commander." }
   }
 };
+
