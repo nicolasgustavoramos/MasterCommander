@@ -5,6 +5,12 @@
 # MASTER COMMANDER v1.0.0
 ### Suite Integral Nativa (.NET 9 WPF / C# / Win32 / Unsafe I/O) de Diagnóstico Profundo, Limpieza, Seguridad, Redes, Forense y Telemetría HUD
 
+> **Pionera en Inclusión Social, Accesibilidad Universal y Alfabetización Digital:** Primera suite nativa para Windows diseñada para que **personas con discapacidad visual** y usuarios de cualquier nivel operen con total autonomía **33 herramientas técnicas** en **10 idiomas en vivo**, guiados por síntesis vocal neuronal 100 % offline (**Vesna / Sherpa-ONNX**).
+
+<img src="assets/flags/flag_es.png" width="26" title="Español (Voz Vesna incluida)" /> <img src="assets/flags/flag_ca.png" width="26" title="Català" /> <img src="assets/flags/flag_en.png" width="26" title="English" /> <img src="assets/flags/flag_pt.png" width="26" title="Português" /> <img src="assets/flags/flag_it.png" width="26" title="Italiano" /> <img src="assets/flags/flag_fr.png" width="26" title="Français" /> <img src="assets/flags/flag_zh.png" width="26" title="中文 (Chino)" /> <img src="assets/flags/flag_hi.png" width="26" title="हिन्दी (Hindi)" /> <img src="assets/flags/flag_ar.png" width="26" title="العربية (Árabe RTL)" /> <img src="assets/flags/flag_ru.png" width="26" title="Русский (Ruso)" />
+
+<a href="https://nicolasgustavoramos.github.io/MasterCommander/"><img src="assets/img/btn_voice_read.png" alt="Activar Lectura por Voz Vesna" title="Abrir el portal interactivo con lectura vocal guiada por Vesna (velocidad, volumen y 10 idiomas)" /></a>
+
 <img src="assets/img/badge_platform.png" alt="Windows 10/11 x64" />
 <img src="assets/img/badge_framework.png" alt=".NET 9.0 WPF" />
 <img src="assets/img/badge_release.png" alt="Release v1.0.0" />
@@ -324,6 +330,7 @@ flowchart TD
 *Ingeniería de Software Nativo para Windows • Master Commander v1.0.0*
 
 </div>
+
 
 
 
