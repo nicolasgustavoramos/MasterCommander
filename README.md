@@ -162,21 +162,34 @@ Master Commander traduce dinamicamente toda su interfaz en tiempo real sin reini
 - **Modo Simulación (Seguro) Activado de Fábrica:** Permite probar todas las herramientas sin modificar archivos ni registros hasta desactivar explícitamente la casilla de seguridad.
 
 ---
-## Barra de Control Rapido Inferior (13 Herramientas de Acceso Inmediato)
+## Barra de Control Rapido Inferior (13 Controles Exactos)
 
-Ademas de las 33 herramientas principales, la barra inferior integra 13 controles directos con lectura vocal y ayuda contextual:
+Ademas de las 33 herramientas principales, la barra inferior integra **13 controles directos** con lectura vocal y ayuda contextual:
 
-| Control | Funcion Directa | Control | Funcion Directa |
-| :--- | :--- | :--- | :--- |
-| **`🎛️` Widgets HUD** | Activa/gestiona los 3 monitores flotantes (Anillos, Barra y ECG). | **`⬇` Actualizar** | Verifica nuevas versiones oficiales en GitHub Releases. |
-| **`🔧` Soporte** | Centro de asistencia oficial de SNK Pro Developments. | **`⚙️` Configuracion** | Personaliza colores HUD, botones visibles y tareas automaticas. |
-| **`📖` Manual PDF** | Genera y abre la guia completa del sistema en PDF (`QuestPDF`). | **`🖥️` Consolas** | Abre terminales `CMD` y `PowerShell` con privilegios elevados. |
-| **`🧭` Guia 18 Modulos** | Recorrido interactivo paso a paso para usuarios nuevos y avanzados. | **`🎨` SKINS** | Selector instantaneo entre los 6 temas visuales HUD. |
-| **`🌐` 10 Idiomas** | Cambio en caliente entre los 10 idiomas con sus 10 banderas. | **`🤖` Voz Vesna** | Activa/silencia la narracion neuronal y ajusta velocidad/volumen. |
-| **`ⓘ` LEEME** | Visor tecnico rapido con atajos de teclado y arquitectura. | **`?` Tutorial / Apoyo** | Ayuda interactiva en vivo y opciones de apoyo comunitario. |
+| # | Control | Funcion Directa |
+| :-: | :--- | :--- |
+| **1** | **`🎛️` Widgets HUD** | Activa y gestiona los 3 monitores flotantes (Anillos, Barra HUD y Osciloscopio ECG). |
+| **2** | **`🔧` Soporte Tecnico** | Abre el centro de asistencia oficial, enlaces y contacto de SNK Pro Developments. |
+| **3** | **`📖` Manual PDF** | Genera y abre la guia completa del sistema en formato PDF (`QuestPDF`). |
+| **4** | **`🧭` Guia 18 Modulos** | Inicia el recorrido interactivo paso a paso para usuarios nuevos y avanzados. |
+| **5** | **`🌐` 10 Idiomas** | Cambio instantaneo en caliente entre los 10 idiomas con sus 10 banderas. |
+| **6** | **`ⓘ` Visor LEEME** | Muestra la documentacion tecnica rapida, atajos de teclado y notas de version. |
+| **7** | **`⬇` Actualizar OTA** | Verifica nuevas versiones oficiales publicadas en GitHub Releases. |
+| **8** | **`⚙️` Configuracion General** | Abre el panel integral de ajustes de interfaz, telemetria, voz y automatizacion. |
+| **9** | **`🖥️` Consolas Admin** | Lanza terminales `CMD` y `PowerShell` con privilegios de Administrador. |
+| **10** | **`🎨` SKINS Visuales** | Cambia en vivo entre los 6 temas (`Cypher`, `DeepBlue`, `Amber`, `Fux`, `Light`, `Ultra`). |
+| **11** | **`🤖` Voz Vesna AI** | Activa/silencia la narracion neuronal y ajusta velocidad, volumen y modelos ONNX. |
+| **12** | **`?` Tutorial Guiado** | Explica paso a paso el funcionamiento de la consola y del Modo Simulacion. |
+| **13** | **`DONACIONES`** | Abre la ventana de apoyo comunitario para impulsar nuevas funciones. |
+
+### Panel de `⚙️ Configuracion General`
+
+- **Personalizacion de Menu y Apariencia:** Permite mostrar u ocultar botones individuales del panel lateral y ajustar colores HUD personalizados.
+- **Control de Telemetria y Graficos:** Configura el muestreo de sensores en tiempo real (`CPU`, `RAM`, `NET`, `TEMP`, `BAT`, `FPS`) y la animacion Matrix.
+- **Automatizacion y Mantenimiento Desatendido:** Administra tareas programadas silenciosas (`--silent`), limpieza automatica de `/Logs` y gestion de `/Backups`.
+- **Seguridad y Accesibilidad Vocal:** Define el comportamiento del `Modo Simulacion (Seguro)` y los parametros del motor neuronal offline **Vesna (`Sherpa-ONNX`)**.
 
 ---
-
 ## Estructura de la Solucion (3 Proyectos Nativo x64 — 52 Archivos)
 
 | Proyecto | Tecnologia | Responsabilidad Tecnica |
@@ -227,6 +240,7 @@ flowchart TD
 *Ingenieria de Software Nativo para Windows • Master Commander v1.0.0*
 
 </div>
+
 
 
 
