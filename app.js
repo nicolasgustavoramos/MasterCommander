@@ -72,7 +72,7 @@ function speakWeb(text, force = false) {
   if (!clean) return;
 
   const now = Date.now();
-  if (!force && clean === WEB_STATE.lastSpoken && now - WEB_STATE.lastSpokenAt < 3000) return;
+  if (!force && clean === WEB_STATE.lastSpoken && now - WEB_STATE.lastSpokenAt < 2500) return;
   WEB_STATE.lastSpoken = clean;
   WEB_STATE.lastSpokenAt = now;
 
@@ -154,15 +154,13 @@ function initLanguageAndVoiceEngine() {
 
   if (testBtn) {
     testBtn.addEventListener("click", () => {
-      const wasOff = !WEB_STATE.voiceEnabled;
       WEB_STATE.voiceEnabled = true;
+      const preset = window.MC_DATA_UI?.i18nPresets?.[WEB_STATE.lang] || window.MC_DATA_UI.i18nPresets.ES;
       if (voiceToggle) {
-        const preset = window.MC_DATA_UI?.i18nPresets?.[WEB_STATE.lang] || window.MC_DATA_UI.i18nPresets.ES;
         voiceToggle.textContent = preset.voiceOn;
         voiceToggle.classList.add("active");
-        speakWeb(preset.voiceTestPhrase, true);
       }
-      if (wasOff) speakWeb("Prueba de velocidad y volumen completada.", false);
+      speakWeb(preset.voiceTestPhrase, true);
     });
   }
 
@@ -171,7 +169,6 @@ function initLanguageAndVoiceEngine() {
     if (voicePanel && !voicePanel.contains(e.target) && e.target !== voiceGear) voicePanel.hidden = true;
   });
 
-  // Lectura automática al pasar el ratón por tarjetas y secciones principales
   document.addEventListener("mouseover", (e) => {
     if (!WEB_STATE.voiceEnabled) return;
     const target = e.target.closest(".hud-card, .btn-cyber, .shot-card, .doc-card, .sim-btn, .enc-tab");
@@ -211,45 +208,68 @@ function applyWebLanguage(code) {
     "#descargas": p.navDl
   };
   Object.entries(navMap).forEach(([href, label]) => {
-    const a = document.querySelector(`.nav-links a[href="${href}"]`);
-    if (a) a.textContent = label;
-  });
-
-  const voiceToggle = document.getElementById("web-voice-toggle");
-  if (voiceToggle) {
-    voiceToggle.textContent = WEB_STATE.voiceEnabled ? p.voiceOn : p.voiceOff;
-  }
-
-  if (WEB_STATE.voiceEnabled) {
-    speakWeb(p.voiceTestPhrase, true);
-  }
+const a = document.querySelector(.nav-links a[href="${href}"]);
+if (a) a.textContent = label;
+});
+const voiceToggle = document.getElementById("web-voice-toggle");
+if (voiceToggle) {
+voiceToggle.textContent = WEB_STATE.voiceEnabled ? p.voiceOn : p.voiceOff;
 }
-
+if (WEB_STATE.voiceEnabled) {
+speakWeb(p.voiceTestPhrase, true);
+}
+}
 /* ======================== 3. SIMULADOR INTERACTIVO VENTANA WPF ============ */
 function initWpfSimulator() {
-  const simWindow = document.getElementById("wpf-sim-window");
-  const consoleOut = document.getElementById("sim-console-output");
-  const statusText = document.getElementById("sim-status-text");
-  const progressBar = document.getElementById("sim-progress-bar");
-  const safeCheck = document.getElementById("sim-safe-mode");
-  const clearBtn = document.getElementById("sim-clear-console");
-  const vesnaBtn = document.getElementById("sim-vesna-btn");
-  let simVesnaActive = true;
-
-  // Reloj y telemetría viva en barra superior del simulador
-  setInterval(() => {
-    const now = new Date();
-    const clk = document.getElementById("sim-clock");
-    if (clk) clk.textContent = now.toTimeString().slice(0, 8);
-    const cpu = document.getElementById("sim-cpu");
-    if (cpu) cpu.textContent = `CPU: ${Math.floor(8 + Math.random() * 14)}%`;
-  }, 1000);
-
-  // Selector de los 6 Skins reales
-  document.querySelectorAll(".skin-chip").forEach((chip) => {
-    chip.addEventListener("click", () => {
-      document.querySelectorAll(".skin-chip").forEach(c => c.classList.remove("active"));
-      chip.classList.add("active");
+const simWindow = document.getElementById("wpf-sim-window");
+const consoleOut = document.getElementById("sim-console-output");
+const statusText = document.getElementById("sim-status-text");
+const progressBar = document.getElementById("sim-progress-bar");
+const safeCheck = document.getElementById("sim-safe-mode");
+const clearBtn = document.getElementById("sim-clear-console");
+const vesnaBtn = document.getElementById("sim-vesna-btn");
+const maxBtn = document.getElementById("sim-max-btn");
+let simVesnaActive = true;
+setInterval(() => {
+const now = new Date();
+const clk = document.getElementById("sim-clock");
+if (clk) clk.textContent = now.toTimeString().slice(0, 8);
+const cpu = document.getElementById("sim-cpu");
+if (cpu) cpu.textContent = CPU: ${Math.floor(8 + Math.random() * 14)}%;
+const net = document.getElementById("sim-net");
+if (net) net.textContent = NET: ↓ ${(0.8 + Math.random() * 1.9).toFixed(1)} MB/s | ↑ ${(0.2 + Math.random() * 0.6).toFixed(1)} MB/s;
+}, 1000);
+// Colapsar / expandir secciones del panel lateral
+document.querySelectorAll(".sim-sec-title").forEach((hdr) => {
+hdr.style.cursor = "pointer";
+hdr.addEventListener("click", () => {
+const isExpanded = hdr.textContent.trim().startsWith("▾");
+hdr.textContent = hdr.textContent.replace(isExpanded ? "▾" : "▸", isExpanded ? "▸" : "▾");
+let next = hdr.nextElementSibling;
+while (next && !next.classList.contains("sim-sec-title") && !next.classList.contains("sim-safe-check")) {
+next.style.display = isExpanded ? "none" : "block";
+next = next.nextElementSibling;
+}
+});
+});
+if (maxBtn && simWindow) {
+maxBtn.addEventListener("click", () => {
+simWindow.classList.toggle("sim-expanded");
+if (simWindow.classList.contains("sim-expanded")) {
+simWindow.style.position = "fixed";
+simWindow.style.inset = "16px";
+simWindow.style.zIndex = "500";
+} else {
+simWindow.style.position = "";
+simWindow.style.inset = "";
+simWindow.style.zIndex = "";
+}
+});
+}
+document.querySelectorAll(".skin-chip").forEach((chip) => {
+chip.addEventListener("click", () => {
+document.querySelectorAll(".skin-chip").forEach(c => c.classList.remove("active"));
+chip.classList.add("active");
 const skin = chip.getAttribute("data-skin");
 if (simWindow) simWindow.setAttribute("data-wpf-skin", skin);
 appendSimLine([SKIN] Tema visual cambiado a: ${chip.textContent}, "c-muted");
@@ -318,11 +338,9 @@ ${sec.desc}
 {sec.tools.map(t => `<li>{t}`).join("")}
 `).join("");
 }
-/* ======================== 5. MULTIMEDIA Y PLACEHOLDERS SVG ================ */
+/* ======================== 5. MULTIMEDIA Y LIGHTBOX ======================== */
 function createCyberSvgPlaceholder(title, subtitle) {
 return `
-
-
 
 
 `;
@@ -335,13 +353,15 @@ const modalTitle = document.getElementById("lightbox-title");
 const modalSlot = document.getElementById("lightbox-media-slot");
 const modalDesc = document.getElementById("lightbox-desc");
 const modalClose = document.getElementById("lightbox-close");
-// Fallback de vídeo si aún no se subió el MP4
+// Comprobar si existe el archivo de vídeo MP4; si no existe, mostrar banner Cypher limpio sin icono roto
 const videoEl = document.getElementById("demo-video");
 const videoFallback = document.getElementById("video-fallback-svg");
 if (videoEl && videoFallback) {
-const sourceEl = videoEl.querySelector("source");
-if (sourceEl) {
-sourceEl.addEventListener("error", () => {
+fetch("assets/video/demo_master_commander.mp4", { method: "HEAD" })
+.then(res => {
+if (!res.ok) throw new Error("No video yet");
+})
+.catch(() => {
 videoEl.hidden = true;
 videoFallback.hidden = false;
 videoFallback.innerHTML = createCyberSvgPlaceholder(
@@ -349,7 +369,6 @@ videoFallback.innerHTML = createCyberSvgPlaceholder(
 "Sube tu grabación MP4 como assets/video/demo_master_commander.mp4 para reproducirla aquí"
 );
 });
-}
 }
 if (!grid) return;
 grid.innerHTML = shots.map((s, idx) => `
@@ -394,7 +413,6 @@ const treeContainer = document.getElementById("project-file-tree");
 const detailViewer = document.getElementById("file-detail-viewer");
 const searchInput = document.getElementById("global-search-input");
 const searchCount = document.getElementById("search-results-count");
-// Pestañas
 document.querySelectorAll(".enc-tab").forEach((tab) => {
 tab.addEventListener("click", () => {
 document.querySelectorAll(".enc-tab").forEach(t => t.classList.remove("active"));
@@ -402,6 +420,10 @@ document.querySelectorAll(".enc-panel").forEach(p => p.classList.remove("active"
 tab.classList.add("active");
 const targetId = tab.getAttribute("data-tab");
 document.getElementById(targetId)?.classList.add("active");
+// Re-renderizar diagramas Mermaid cuando la pestaña sea visible
+if (targetId === "tab-diagrams" && window.mermaid) {
+try { window.mermaid.run(); } catch (_) {}
+}
 });
 });
 function showFileDetail(fileObj) {
@@ -466,7 +488,6 @@ renderTree();
 if (searchInput) {
 searchInput.addEventListener("input", () => renderTree(searchInput.value));
 }
-// Render Tesis, Manual y Auditoría
 const renderDocCards = (containerId, cards) => {
 const el = document.getElementById(containerId);
 if (!el || !cards) return;
@@ -484,7 +505,7 @@ renderDocCards("audit-content-container", window.MC_DATA_CODE?.auditCards);
 function initMermaidDiagrams() {
 if (window.mermaid) {
 window.mermaid.initialize({
-startOnLoad: true,
+startOnLoad: false,
 theme: "dark",
 themeVariables: {
 primaryColor: "#0A1A0E",
@@ -503,10 +524,10 @@ const dlEl = document.getElementById("gh-downloads");
 const badgeEl = document.getElementById("nav-release-badge");
 try {
 const resp = await fetch("github.com");
-if (!resp.ok) throw new Error("Sin releases publicados aún");
+if (!resp.ok) throw new Error("Sin releases");
 const releases = await resp.json();
 if (!Array.isArray(releases) || releases.length === 0) {
-if (dlEl) dlEl.textContent = "Lanzamiento Inicial";
+if (dlEl) dlEl.textContent = "Lanzamiento v1.0.0";
 return;
 }
 const latest = releases[0];

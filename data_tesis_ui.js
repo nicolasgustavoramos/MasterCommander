@@ -88,37 +88,37 @@ window.MC_DATA_UI = {
   screenshots: [
     {
       id: "screen-main",
-      src: "assets/img/screen_main.png",
+      src: "assets/img/screen_main.svg",
       title: "Consola Principal Cypher Matrix HUD",
       desc: "Ventana principal con telemetría en vivo (CPU, RAM, NET, TEMP, BAT, FPS, Reloj), menú lateral de 7 secciones personalizable y consola de salida."
     },
     {
       id: "screen-welcome",
-      src: "assets/img/screen_welcome.png",
+      src: "assets/img/screen_welcome.svg",
       title: "Pantalla de Bienvenida Multimedia y Términos Legales",
       desc: "Onboarding inmersivo con vídeo animado, lluvia Matrix, selector de 10 idiomas y lectura completa del acuerdo legal mediante Vesna AI."
     },
     {
       id: "screen-recovery",
-      src: "assets/img/screen_recovery.png",
+      src: "assets/img/screen_recovery.svg",
       title: "Recuperador Forense de Archivos (MFT + File Carving)",
       desc: "Escaneo de Papelera ($I), registros eliminados NTFS y sectores físicos raw con previsualización en memoria y protección anti-sobrescritura."
     },
     {
       id: "screen-partitions",
-      src: "assets/img/screen_partitions.png",
+      src: "assets/img/screen_partitions.svg",
       title: "Gestor de Particiones con Gráfico Circular y Cola Segura",
       desc: "Visualización proporcional del disco, tiradores arrastrables para redimensionar y cola transaccional reordenable antes de aplicar cambios."
     },
     {
       id: "screen-ports",
-      src: "assets/img/screen_ports.png",
+      src: "assets/img/screen_ports.svg",
       title: "Gestor de Puertos y Mapa de Topología de Red",
       desc: "Inspección de conexiones TCP/UDP, verificación de firmas digitales Authenticode, diagrama de 4 nodos y bloqueo directo en Firewall."
     },
     {
       id: "screen-widgets",
-      src: "assets/img/screen_widgets.png",
+      src: "assets/img/screen_widgets.svg",
       title: "Ecosistema de Widgets HUD Flotantes (Anillos, Barra y ECG)",
       desc: "Tres monitores de escritorio siempre visibles con métricas en tiempo real y curvas electrocardiograma de CPU y RAM."
     }
@@ -528,3 +528,4 @@ voiceTestPhrase: "Здравствуйте, я Весна, ваш голосов
 }
 }
 };
+
