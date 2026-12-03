@@ -655,3 +655,40 @@ setTimeout(function () {
     }
   });
 })();
+(function renderMermaidGuaranteed() {
+  var nl = String.fromCharCode(10);
+  var charts = [
+    ["flowchart TD", '  Setup["MasterCommander_Setup_v1.0.0_x64.exe"] --> App["MasterCommander.exe (.NET 9 WPF)"]', '  Setup --> Uninst["Uninstall_MasterCommander.exe"]', '  App --> Welcome["WelcomeWindow (Video + Legal)"]', '  Welcome --> Guide["QuickGuideWindow (18 Modulos)"]', '  Guide --> Main["MainWindow (33 Herramientas)"]', '  Main --> Forense["FileRecovery (MFT + Carving)"]', '  Main --> Voice["Vesna Sherpa-ONNX (10 Idiomas)"]'].join(nl),
+    ["sequenceDiagram", "  actor User", "  User->>MainWindow: Clic en Modulo", "  alt Modo Simulacion ON", "    MainWindow-->>User: Vista previa sin cambios", "  else Modo Real ON", "    MainWindow->>Semaphore: AdquirirTurno", "    MainWindow->>PowerShell: EncodedCommand Base64", "    PowerShell-->>MainWindow: Telemetria en vivo", "    MainWindow->>Vesna: Sintesis Vocal Offline", "  end"].join(nl),
+    ["flowchart LR", '  Disk["PhysicalDriveX (Raw I/O)"] --> Recycle["Papelera ($I)"]', '  Disk --> MFT["Registros FILE0 NTFS"]', '  Disk --> Carving["25+ Firmas Magicas"]', '  Recycle --> Mem["Preview en Memoria"]', '  MFT --> Mem', '  Carving --> Mem', '  Mem --> Safe["Restauracion en Unidad Segura"]'].join(nl),
+    ["flowchart TD", '  Guard["Capas de Seguridad"] --> UAC["Auto-Elevacion UAC"]', '  Guard --> B64["PowerShell Base64 Anti-Inyeccion"]', '  Guard --> AntiBSOD["Escudo Procesos y Servicios Criticos"]', '  Guard --> SysDrive["Bloqueo Formateo Unidad Sistema"]', '  Guard --> Obf["Obfuscar Release x64"]'].join(nl)
+  ];
+
+  function drawCharts(attempt) {
+    var nodes = document.querySelectorAll("#tab-diagrams .mermaid");
+    if (!nodes.length) return;
+    if (!window.mermaid || !window.mermaid.render) {
+      if ((attempt || 0) < 25) setTimeout(function () { drawCharts((attempt || 0) + 1); }, 200);
+      return;
+    }
+    window.mermaid.initialize({
+      startOnLoad: false,
+      theme: "dark",
+      themeVariables: { primaryColor: "#0A1A0E", primaryTextColor: "#00FF41", primaryBorderColor: "#00FF41", lineColor: "#00FF41", secondaryColor: "#050505", tertiaryColor: "#08120A" }
+    });
+    nodes.forEach(function (el, idx) {
+      if (!charts[idx]) return;
+      window.mermaid.render("mc-mermaid-svg-" + idx + "-" + Date.now(), charts[idx]).then(function (res) {
+        el.innerHTML = res.svg;
+      }).catch(function (err) {
+        console.error("Mermaid chart " + idx + " error:", err);
+      });
+    });
+  }
+
+  document.addEventListener("click", function (e) {
+    if (e.target.closest('[data-tab="tab-diagrams"]')) {
+      setTimeout(function () { drawCharts(0); }, 50);
+    }
+  });
+})();
