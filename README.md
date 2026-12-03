@@ -41,7 +41,7 @@
 
 - **Autonomía Total para Personas con Discapacidad Visual:** Es la primera suite integral de mantenimiento, diagnóstico y forense para Windows con **síntesis vocal neuronal 100 % offline integrada de serie (`Vesna / Sherpa-ONNX`)**. Cada botón, estado, alerta, diagnóstico y guía se narra en tiempo real, eliminando barreras de accesibilidad sin depender de internet ni de lectores externos.
 - **Puente contra la Brecha Digital (De Usuario Básico a Ingeniero):**
-  - *Para usuarios principiantes y alfabetización digital:* Cada herramienta incluye explicaciones pedagógicas claras, lectura vocal guiada, **Guía Interactiva de 18 módulos**, **410 preguntas frecuentes** y **Modo Simulación (Seguro)** activado por defecto para aprender sin riesgo alguno.
+  - *Para usuarios principiantes y alfabetización digital:* Cada herramienta incluye explicaciones pedagógicas claras, lectura vocal guiada, **Guía Interactiva de 24 módulos**, **410 preguntas frecuentes** y **Modo Simulación (Seguro)** activado por defecto para aprender sin riesgo alguno.
   - *Para técnicos avanzados, administradores IT y peritos forenses:* Acceso nativo `Win32 / WMI / CIM`, escaneo físico `raw` (`unsafe`) de sectores con análisis MFT y *File Carving*, verificación de firmas *Authenticode*, particionado transaccional GPT/MBR, reportes ejecutivos PDF y automatización CLI desatendida (`--silent`).
 - **Alcance Global en 10 Idiomas en Vivo (incluido RTL):** Traducción instantánea sin reiniciar en **Español, Català, English, Português, Italiano, Français, 中文, हिन्दी, العربية (RTL) y Русский**.
 
@@ -64,7 +64,7 @@ Reunir por separado las 33 herramientas equivalentes a **Master Commander v1.0.0
 | **11** | **Optimización `TRIM` NVMe/SSD + HDD + `FAT32`** | Desfragmentador Pro (**29 € – 49 €/año**) | **`TRIM` nativo en SSD**, desfragmentación HDD y **motor propio** para unidades `FAT32 / exFAT` |
 | **12** | **Reparación `SFC / DISM` + `VSS` + Registro** | Utilidad de rescate (**39 € – 59 €/año**) | **Puntos `VSS` sin límite de 24h**, respaldo de ramas `HKLM/HKCU/HKCR/HKU` y reparación `SFC/DISM` |
 | **13** | **Auto-Piloto 5 Fases + `--silent` + `QuestPDF`** | Suite Enterprise (**39 € – 59 €/año**) | **Mantenimiento automático en 5 fases**, tareas silenciosas `--silent` e **informes ejecutivos PDF** |
-| **14** | **3 Widgets HUD (`ECG`) + 6 Skins + `410 FAQ`** | Monitores escritorio (**22 € – 38 €/año**) | **Anillos HUD, Barra y Osciloscopio `ECG`** en vivo + **6 temas** + **Guía 18 Módulos y 410 FAQ** |
+| **14** | **3 Widgets HUD (`ECG`) + 6 Skins + `410 FAQ`** | Monitores escritorio (**22 € – 38 €/año**) | **Anillos HUD, Barra y Osciloscopio `ECG`** en vivo + **6 temas** + **Guía 24 Módulos y 410 FAQ** |
 | **TOTAL** | **Suite Integral Completa (33 Herramientas)** | **💸 `573 € – 1.328 €/año` (en 11+ licencias)** | **🟢 `0 €` (100 % Gratuito, Sin Suscripciones, Sin Anuncios y Sin Telemetría)** |
 
 <div align="right"><a href="#indice-cypher-matrix"><img src="assets/img/btn_top.png" alt="Volver al Indice" title="Regresar inmediatamente al Índice Interactivo Cypher Matrix" /></a></div>
@@ -103,7 +103,7 @@ Get-FileHash .\MasterCommander_Setup_v1.0.0_x64.exe -Algorithm SHA256
 | :--- | :--- |
 | **`Tab` / `Shift + Tab`** | Desplazamiento secuencial por botones y controles con lectura vocal automática de **Vesna**. |
 | **`Enter` / `Espacio`** | Ejecuta la herramienta o activa el control seleccionado en ese instante. |
-| **`F1`** | Abre la **Guía Interactiva de 18 Módulos** y el asistente de ayuda contextual. |
+| **`F1`** | Abre la **Guía Interactiva de 24 Módulos** y el asistente de ayuda contextual. |
 | **`F5`** | Lanza el **Diagnóstico Global** rápido del sistema. |
 | **`Ctrl + L`** | Limpia la salida de texto de la consola central. |
 | **`Esc`** | Cierra ventanas modales, paneles desplegables o vistas previas activas. |
@@ -238,7 +238,7 @@ Además de las 33 herramientas principales, la barra inferior integra **13 contr
 | **1** | **`🎛️` Widgets HUD** | Activa y gestiona los 3 monitores flotantes (Anillos, Barra HUD y Osciloscopio ECG). |
 | **2** | **`🔧` Soporte Técnico** | Abre el centro de asistencia oficial, enlaces y contacto de SNK Pro Developments. |
 | **3** | **`📖` Manual PDF** | Genera y abre la guía completa del sistema en formato PDF (`QuestPDF`). |
-| **4** | **`🧭` Guía 18 Módulos** | Inicia el recorrido interactivo paso a paso para usuarios nuevos y avanzados. |
+| **4** | **`🧭` Guía 24 Módulos** | Inicia el recorrido interactivo paso a paso para usuarios nuevos y avanzados. |
 | **5** | **`🌐` 10 Idiomas** | Cambio instantaneo en caliente entre los 10 idiomas con sus 10 banderas. |
 | **6** | **`ⓘ` Visor LEEME** | Muestra la documentación técnica rápida, atajos de teclado y notas de versión. |
 | **7** | **`⬇` Actualizar OTA** | Verifica nuevas versiones oficiales publicadas en GitHub Releases. |
@@ -283,7 +283,7 @@ flowchart TD
     Setup["MasterCommander_Setup_v1.0.0_x64.exe (WPF UAC)"] --> App["MasterCommander.exe (.NET 9 WPF x64 Obfuscar)"]
     Setup --> Uninst["Uninstall_MasterCommander.exe (Cypher HUD)"]
     App --> Welcome["WelcomeWindow (Video MP4 + Términos Legales)"]
-    Welcome --> Guide["QuickGuideWindow (18 Módulos Paso a Paso)"]
+    Welcome --> Guide["QuickGuideWindow (24 Módulos Paso a Paso)"]
     Guide --> Main["MainWindow (Consola Central + 33 Herramientas)"]
     Main --> Forense["FileRecoveryWindow (Unsafe Raw Disk + MFT + Carving)"]
     Main --> Widgets["3 Widgets HUD Flotantes (Anillos / Barra / ECG)"]
@@ -295,7 +295,7 @@ flowchart TD
 
 | Perfil | Escenario Habitual | Herramientas Clave Recomendadas |
 | :--- | :--- | :--- |
-| **1. Usuario Doméstico y Alfabetización Digital** | Mantener el PC rápido, libre de basura y aprender informática sin riesgo de dañar Windows. | **`⚡ Auto-Piloto`**, **`Modo Simulación (Seguro)`**, **`Guía de 18 Módulos`** y **`410 FAQ`**. |
+| **1. Usuario Doméstico y Alfabetización Digital** | Mantener el PC rápido, libre de basura y aprender informática sin riesgo de dañar Windows. | **`⚡ Auto-Piloto`**, **`Modo Simulación (Seguro)`**, **`Guía de 24 Módulos`** y **`410 FAQ`**. |
 | **2. Accesibilidad Universal (Discapacidad Visual)** | Operar con total autonomía herramientas técnicas y diagnósticos sin depender de lectores externos. | **`Voz Neuronal Vesna (Sherpa-ONNX)`** offline + navegación **`Keyboard-First`**. |
 | **3. Técnico IT, SysAdmin y Perito Forense** | Rescate de datos borrados, auditoría de seguridad, redes, particionado y reportes ejecutivos. | **`MFT + File Carving`**, **`Particiones GPT/MBR`**, **`Authenticode`**, **`QuestPDF`** y **`--silent`**. |
 
@@ -330,6 +330,7 @@ flowchart TD
 *Ingeniería de Software Nativo para Windows • Master Commander v1.0.0*
 
 </div>
+
 
 
 

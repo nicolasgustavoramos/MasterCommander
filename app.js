@@ -360,7 +360,7 @@ var extraTools = {
 widgets: ["[WIDGETS] Selector de 3 Widgets HUD Flotantes (Anillos, Barra HUD, Graficas ECG).", "c-cyan"],
 soporte: ["[SOPORTE] Panel SNK Pro Developments abierto con diagnostico y enlaces directos.", "c-cyan"],
 manual_pdf: ["[PDF] Manual Integral de Master Commander generado con QuestPDF.", "c-accent"],
-guia: ["[GUIA] Guia Interactiva de 18 modulos paso a paso abierta.", "c-cyan"],
+guia: ["[GUIA] Guia Interactiva de 24 modulos paso a paso abierta.", "c-cyan"],
 idioma_sim: ["[IDIOMAS] Selector instantaneo de 10 idiomas (ES, CA, EN, PT, IT, FR, ZH, HI, AR, RU).", "c-accent"],
 leeme: ["[LEEME] Manual tecnico completo cargado en visor.", "c-cyan"],
 update: ["[UPDATE] Version v1.0.0 verificada: Tienes la ultima version oficial instalada.", "c-accent"],
@@ -594,7 +594,7 @@ Object.assign(TOOLTIP_HELP, {
   widgets: "Widgets HUD Flotantes: Activa los 3 monitores de escritorio (Anillos HUD, Barra Superior y Osciloscopio ECG).",
   soporte: "Soporte Tecnico: Abre el centro de contacto y enlaces oficiales de SNK Pro Developments.",
   manual_pdf: "Manual Integral PDF: Genera y abre la guia completa de usuario de Master Commander en formato PDF.",
-  guia: "Guia Interactiva: Inicia el recorrido guiado paso a paso por los 18 modulos principales de la aplicacion.",
+  guia: "Guia Interactiva: Inicia el recorrido guiado paso a paso por los 24 modulos principales de la aplicacion.",
   idioma_sim: "Selector de 10 Idiomas: Traduce instantaneamente toda la interfaz a 10 idiomas distintos.",
   leeme: "Visor LEEME: Muestra la documentacion tecnica rapida de uso y atajos de teclado.",
   update: "Buscar Actualizaciones: Comprueba en GitHub Releases si existe una nueva version oficial disponible.",
@@ -902,4 +902,29 @@ window.renderEncyclopedia = function () {
     if (targetId === "tab-tesis" || targetId === "tab-manual" || targetId === "tab-audit") hydrateAllDocTabs();
     if (targetId === "tab-diagrams") renderSixEngineeringDiagrams();
   });
+})();
+
+window.MC_FAQ_SAMPLES = [
+  { q: "¿Qué es el Modo Simulación (Seguro)?", a: "Es un modo de vista previa activado de fábrica que permite ejecutar cualquiera de las 33 herramientas sin modificar archivos, discos ni el Registro de Windows." },
+  { q: "¿Cómo funciona la voz neuronal Vesna sin Internet?", a: "Integra el motor Sherpa-ONNX (VITS-Piper) ejecutado localmente en CPU con control de secuencia atómico y amplificación segura de 0 % a 150 %." },
+  { q: "¿Qué idiomas incluyen voz y traducción en vivo?", a: "Traduce al instante los 10 idiomas (ES, CA, EN, PT, IT, FR, ZH, HI, AR con soporte RTL y RU). Español e idiomas latinos usan síntesis nativa; ZH, HI, AR y RU permiten descargar modelos ONNX oficiales." },
+  { q: "¿Cómo recupera archivos borrados el Recuperador Forense?", a: "Analiza en 3 niveles: metadatos $I de la Papelera, registros FILE0 eliminados de la MFT NTFS y escaneo sectorial raw (unsafe) buscando más de 25 firmas mágicas binarias." },
+  { q: "¿Puedo programar limpiezas automáticas sin abrir ventanas?", a: "Sí, desde el Programador de Tareas o por consola usando MasterCommander.exe --silent --task=autopiloto." },
+  { q: "¿Cómo protege Master Commander contra bloqueos BSOD o formateos accidentales?", a: "Mediante listas de exclusión protegida en carpetas críticas, escudo anti-BSOD en procesos y servicios del kernel, serialización PowerShell Base64 y bloqueo estricto de formateo sobre la unidad del sistema." }
+];
+(function attachFaqSearchInManual() {
+  function mountFaqBox() {
+    var host = document.getElementById("tab-manual");
+    if (!host || document.getElementById("manual-faq-box")) return;
+    var wrap = document.createElement("div"); wrap.id = "manual-faq-box"; wrap.style.marginTop = "22px";
+    wrap.innerHTML = '<div class="encyclopedia-search-bar"><span>❓</span><input type="search" id="faq-search-input" placeholder="Filtrar Preguntas Frecuentes (410 FAQ) por palabra clave..." /><span id="faq-count">6 destacadas de 410 FAQ</span></div><div id="faq-cards-grid" class="doc-grid"></div>';
+    host.appendChild(wrap);
+    var inp = document.getElementById("faq-search-input"), grid = document.getElementById("faq-cards-grid");
+    function drawFaq(q) {
+      var s = (q || "").trim().toLowerCase(), list = (window.MC_FAQ_SAMPLES || []).filter(function (x) { return !s || x.q.toLowerCase().indexOf(s) !== -1 || x.a.toLowerCase().indexOf(s) !== -1; });
+      if (grid) grid.innerHTML = list.map(function (x) { return '<article class="doc-card"><h3>' + x.q + '</h3><ul><li>' + x.a + '</li></ul></article>'; }).join("");
+    }
+    drawFaq(""); if (inp) inp.addEventListener("input", function () { drawFaq(inp.value); });
+  }
+  mountFaqBox();
 })();
