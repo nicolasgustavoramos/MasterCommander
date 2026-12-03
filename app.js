@@ -208,7 +208,7 @@ function applyWebLanguage(code) {
     "#descargas": p.navDl
   };
   Object.entries(navMap).forEach(([href, label]) => {
-const a = document.querySelector(.nav-links a[href="${href}"]);
+const a = document.querySelector(".nav-links a[href=\"" + href + "\"]");
 if (a) a.textContent = label;
 });
 const voiceToggle = document.getElementById("web-voice-toggle");
@@ -542,3 +542,4 @@ if (dlEl) dlEl.textContent = totalDownloads.toLocaleString();
 if (dlEl) dlEl.textContent = "Disponible en Releases";
 }
 }
+
