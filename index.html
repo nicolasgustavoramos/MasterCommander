@@ -1,0 +1,354 @@
+﻿<!DOCTYPE html>
+<html lang="es" data-theme="cypher">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+  <title>Master Commander v1.0.0 — Suite de Diagnóstico, Seguridad y Forense para Windows x64 | SNK Pro Developments</title>
+  <meta name="description" content="Master Commander v1.0.0 por SNK Pro Developments: Suite nativa .NET 9 WPF para Windows 10/11 x64 con 33 herramientas de diagnóstico, limpieza profunda, recuperación forense de archivos, redes, seguridad y asistente de voz neuronal offline Vesna." />
+  <meta name="keywords" content="Master Commander, SNK Pro Developments, Windows 11, Windows 10, mantenimiento PC, recuperación de archivos, forense, Sherpa ONNX, Vesna TTS, diagnóstico hardware, .NET 9 WPF" />
+  <meta name="author" content="SNK Pro Developments" />
+  <meta name="theme-color" content="#00FF41" />
+  <link rel="canonical" href="https://nicolasgustavoramos.github.io/MasterCommander/" />
+
+  <!-- Favicon Oficial de Master Commander -->
+  <link rel="icon" type="image/png" sizes="512x512" href="assets/img/logo_mc.png" />
+  <link rel="apple-touch-icon" href="assets/img/logo_mc.png" />
+  <link rel="shortcut icon" type="image/png" href="assets/img/logo_mc.png" />
+
+  <!-- OpenGraph / Facebook / LinkedIn / Discord -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Master Commander — SNK Pro Developments" />
+  <meta property="og:title" content="Master Commander v1.0.0 — Suite Integral de Ingeniería y Forense para Windows x64" />
+  <meta property="og:description" content="33 herramientas nativas de diagnóstico, limpieza profunda, recuperación forense de sectores, seguridad, red y voz neuronal offline Vesna. 100% nativo .NET 9 WPF." />
+  <meta property="og:url" content="https://nicolasgustavoramos.github.io/MasterCommander/" />
+  <meta property="og:image" content="https://github.io" />
+
+  <!-- Twitter Cards -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Master Commander v1.0.0 — Suite Cypher Matrix HUD para Windows x64" />
+  <meta name="twitter:description" content="Diagnóstico global, recuperación forense de archivos, limpieza profunda, redes y asistente vocal offline Vesna." />
+  <meta name="twitter:image" content="https://github.io" />
+
+  <!-- Tipografías Técnicas -->
+  <link rel="preconnect" href="https://googleapis.com" />
+  <link rel="preconnect" href="https://gstatic.com" crossorigin />
+  <link href="https://googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Orbitron:wght@600;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Estilos Cypher Matrix HUD -->
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- Mermaid.js para Diagramas Arquitectónicos en Vivo -->
+  <script src="https://jsdelivr.net" defer></script>
+</head>
+<body>
+  <!-- Lienzo Matrix Animado de Fondo -->
+  <canvas id="matrix-bg" aria-hidden="true"></canvas>
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <!-- BARRA DE NAVEGACIÓN HUD SUPERIOR -->
+  <header class="hud-navbar">
+    <div class="container nav-inner">
+      <a href="#hero" class="brand-link" aria-label="Inicio Master Commander">
+        <img src="assets/img/logo_mc.png" alt="Master Commander Logo" class="brand-icon" />
+        <div class="brand-text">
+          <span class="brand-title">MASTER COMMANDER</span>
+          <span class="brand-sub">SNK PRO DEVELOPMENTS // v1.0.0 x64</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Navegación Principal">
+        <a href="#simulador">Simulador UI</a>
+        <a href="#arsenal">33 Herramientas</a>
+        <a href="#multimedia">Capturas y Video</a>
+        <a href="#enciclopedia">Enciclopedia Técnica</a>
+        <a href="#descargas" class="nav-cta">⬇ Descargar</a>
+      </nav>
+
+      <div class="nav-controls-hud">
+        <!-- Selector 10 Idiomas -->
+        <div class="lang-dropdown-wrap">
+          <button type="button" id="web-lang-btn" class="hud-ctrl-btn" title="Cambiar idioma de toda la web (10 idiomas)">🌐 ES ▾</button>
+          <div id="web-lang-menu" class="hud-dropdown-panel" hidden>
+            <button type="button" data-lang="ES">🇪🇸 ES — Español</button>
+            <button type="button" data-lang="CA">🏴 CA — Català</button>
+            <button type="button" data-lang="EN">🇬🇧 EN — English</button>
+            <button type="button" data-lang="PT">🇵🇹 PT — Português</button>
+            <button type="button" data-lang="IT">🇮🇹 IT — Italiano</button>
+            <button type="button" data-lang="FR">🇫🇷 FR — Français</button>
+            <button type="button" data-lang="ZH">🇨🇳 ZH — 中文 (Chino)</button>
+            <button type="button" data-lang="HI">🇮🇳 HI — हिन्दी (Hindi)</button>
+            <button type="button" data-lang="AR">🇸🇦 AR — العربية (Árabe)</button>
+            <button type="button" data-lang="RU">🇷🇺 RU — Русский (Ruso)</button>
+          </div>
+        </div>
+
+        <!-- Asistente de Voz Web + Ajustes de Velocidad y Volumen -->
+        <div class="voice-dropdown-wrap">
+          <button type="button" id="web-voice-toggle" class="hud-ctrl-btn" title="Clic: Activar/Desactivar lectura por voz al pasar el ratón">🤖 VOZ OFF</button>
+          <button type="button" id="web-voice-settings-btn" class="hud-ctrl-btn hud-gear-btn" title="Ajustar velocidad y volumen de voz">⚙</button>
+          <div id="web-voice-panel" class="hud-dropdown-panel voice-settings-box" hidden>
+            <div class="vp-title">🎙️ ASISTENTE DE VOZ WEB</div>
+            <label class="vp-row">
+              <span>⚡ Velocidad: <strong id="web-voice-rate-val">1.00x</strong></span>
+              <input type="range" id="web-voice-rate" min="0.50" max="2.00" step="0.05" value="1.00" />
+            </label>
+            <label class="vp-row">
+              <span>🔉 Volumen: <strong id="web-voice-vol-val">100%</strong></span>
+              <input type="range" id="web-voice-vol" min="0" max="100" step="5" value="100" />
+            </label>
+            <button type="button" id="web-voice-test" class="vp-test-btn">🔊 PROBAR VOZ AHORA</button>
+          </div>
+        </div>
+
+        <div class="nav-telemetry">
+          <span class="pulse-dot"></span>
+          <span id="nav-release-badge">v1.0.0 LIVE</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section id="hero" class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hud-pill">
+            <span class="pill-tag">WINDOWS 10 / 11 x64</span>
+            <span class="pill-sep">//</span>
+            <span>.NET 9.0 WPF NATIVE</span>
+            <span class="pill-sep">//</span>
+            <span>OFFLINE AI VOICE</span>
+          </div>
+
+          <h1 class="hero-title" data-text="MASTER COMMANDER">
+            MASTER COMMANDER
+          </h1>
+          <p class="hero-subtitle">
+            La suite definitiva de <strong>diagnóstico profundo, mantenimiento preventivo, recuperación forense de datos, auditoría de red y telemetría HUD</strong> para Windows.
+          </p>
+
+          <p class="hero-description">
+            Unifica <strong>33 módulos administrativos</strong> bajo una consola de precisión acelerada por DirectX, con modo simulación anti-errores, exportación ejecutiva en PDF y síntesis vocal neuronal 100 % local (<strong>Asistente Vesna — Sherpa-ONNX</strong>) en 10 idiomas.
+          </p>
+
+          <!-- Botones Directos de Descarga (GitHub Releases Latest) -->
+          <div id="descargas" class="download-actions">
+            <a href="https://github.com"
+               class="btn-cyber btn-primary" id="btn-download-setup">
+              <span class="btn-icon">⬇</span>
+              <span class="btn-meta">
+                <strong>Descargar Instalador (Setup.exe)</strong>
+                <small>Instalador Oficial x64 • Auto-elevación UAC • Desinstalador incluido</small>
+              </span>
+            </a>
+
+            <a href="https://github.com"
+               class="btn-cyber btn-secondary" id="btn-download-exe">
+              <span class="btn-icon">⚡</span>
+              <span class="btn-meta">
+                <strong>Descargar Ejecutable (.exe)</strong>
+                <small>Binario Principal x64 • Sin instalación requerida</small>
+              </span>
+            </a>
+          </div>
+
+          <!-- Telemetría de Lanzamiento y Hashes SHA-256 -->
+          <div class="release-telemetry-box">
+            <div class="telemetry-row">
+              <span><strong>Versión Activa:</strong> <code id="gh-version">v1.0.0</code></span>
+              <span><strong>Descargas Totales:</strong> <code id="gh-downloads">Sincronizando...</code></span>
+              <span><strong>Requisitos:</strong> Windows 10 (1809+) / 11 x64</span>
+            </div>
+            <div class="sha-row">
+              <span><strong>Verificación Integridad:</strong></span>
+              <a href="https://github.com" target="_blank" rel="noopener">
+                Descargar SHA256SUMS.txt
+              </a>
+              <span class="sep">|</span>
+              <a href="https://github.com" target="_blank" rel="noopener">
+                Ver Historial de Releases en GitHub ↗
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Emblema Oficial Hero -->
+        <div class="hero-visual">
+          <div class="emblem-frame">
+            <div class="hud-corner tl"></div>
+            <div class="hud-corner tr"></div>
+            <div class="hud-corner bl"></div>
+            <div class="hud-corner br"></div>
+            <img src="assets/img/logo_mc.png" alt="Emblema Oficial Master Commander" class="hero-logo-mc" />
+            <div class="emblem-caption">
+              <img src="assets/img/logo.png" alt="SNK Pro Developments" class="snk-mini-logo" />
+              <span>INGENIERÍA NATIVA X64 // CERO TELEMETRÍA</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SIMULADOR INTERACTIVO DE VENTANA PRINCIPAL (LIVE UI MOCKUP) -->
+    <section id="simulador" class="section-block">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">// PRUEBA LA CONSOLA EN VIVO ANTES DE DESCARGAR</span>
+          <h2>Simulador Interactivo de Ventana Principal</h2>
+          <p>Haz clic en cualquier botón del panel lateral, cambia el <strong>Skin Visual</strong> (Cypher por defecto, DeepBlue, Amber, Fux, Light, Ultra) o prueba el <strong>Modo Simulación</strong> para ver cómo responde la consola real.</p>
+        </div>
+
+        <div class="wpf-window-mockup" id="wpf-sim-window" data-wpf-skin="cypher">
+          <div class="wpf-topbar">
+            <div class="wpf-title-group">
+              <img src="assets/img/logo_mc.png" alt="MC" class="wpf-win-icon" />
+              <span>MASTER COMMANDER v1.0.0</span>
+            </div>
+
+            <div class="wpf-hud-metrics">
+              <span id="sim-cpu">CPU: 14%</span>
+              <span id="sim-ram">RAM: 42%</span>
+              <span id="sim-net">NET: ↓ 1.2 MB/s | ↑ 0.3 MB/s</span>
+              <span id="sim-temp">TEMP: 46°C</span>
+              <span id="sim-bat">BAT: 100%</span>
+              <span id="sim-fps">FPS: 60</span>
+              <span id="sim-clock">12:00:00</span>
+            </div>
+
+            <div class="wpf-win-controls">
+              <button type="button" title="Minimizar">_</button>
+              <button type="button" title="Maximizar">□</button>
+              <button type="button" title="Cerrar">X</button>
+            </div>
+          </div>
+
+▾ 1. DIAGNÓSTICO Y EVALUACIÓN
+⚡ AUTO PILOTO ⚡
+DIAGNÓSTICO GLOBAL
+VISOR DE HARDWARE COMPLETO
+ESTADO DE CONEXIÓN Y PING
+TEST DE VELOCIDAD
+REPORTE DE BATERÍA
+▾ 2. RESPALDO Y RESTAURACIÓN
+GESTOR DE RESTAURACIONES
+BACK UP DE REGISTROS
+RECUPERADOR DE ARCHIVOS
+▾ 3. LIMPIEZA Y SANEAMIENTO
+LIMPIEZA PROFUNDA
+LIMPIAR NAVEGADORES
+BUSCADOR DE DUPLICADOS
+ELIMINADOR DE BLOATWARE
+▾ 4. CONTROL Y OPTIMIZACIÓN
+GESTOR DE PROCESOS
+OPTIMIZAR DISCO (SSD/HDD)
+▾ 5. RED, SEGURIDAD Y REPARACIÓN
+REPARAR RED TOTAL
+TRAZADOR DE RUTAS
+GESTOR DE PUERTOS
+ESCANEO DE SEGURIDAD
+REPARAR SISTEMA (SFC)
+▾ 6. HERRAMIENTAS DE DISCO (PELIGRO)
+FORMATEO DE UNIDADES
+GESTOR DE PARTICIONES
+> Master Commander v1.0.0.
+> Desarrollado por SNK PRO Developments. 2026.
+> Simulador Interactivo Web listo. Haz clic en cualquier herramienta del menú izquierdo...
+🗑
+
+Estado: Listo
+
+
+
+🤖 VESNA ON
+SNK PRO Developments 2026
+
+
+🎨 SKINS:
+Cypher
+DeepBlue
+Amber
+Fux
+Light
+Ultra
+
+
+
+// ARQUITECTURA MODULAR DE 7 SECCIONES
+Arsenal Completo de Herramientas Nativas
+Cada botón de Master Commander ejecuta motores nativos sin dependencias externas ni servicios ocultos residentes.
+// CAPTURAS DE PANTALLA Y DEMOSTRACIÓN EN VIDEO
+Galería Visual y Demostración Operativa
+Haz clic en cualquier captura para ampliarla en el visor Lightbox de alta resolución o reproduce la demostración completa en video.
+▶ DEMOSTRACIÓN EN VIVO: MASTER COMMANDER v1.0.0 (HUD, AUTO-PILOTO, FORENSE Y VESNA AI)
+1080p 60FPS
+
+// AUDITORÍA FORENSE DEL 100% DE LOS 52 ARCHIVOS DEL PROYECTO
+Enciclopedia Técnica, Código Fuente y Arquitectura
+Explora el árbol completo de los 3 proyectos (.NET 9 WPF, Instalador y Desinstalador Ofuscado), consulta los diagramas de flujo y busca cualquier clase o método.
+🔍
+
+52 archivos indexados
+📁 Explorador de 52 Archivos y Sinopsis
+📘 Tesis Conceptual y FODA
+📖 Manual Operativo Completo
+🔀 Diagramas de Arquitectura (Mermaid)
+🛡️ Auditoría de Seguridad y Mejoras
+ESTRUCTURA DE SOLUCIÓN (52 ARCHIVOS)
+
+
+
+
+1. Arquitectura Global del Ecosistema Master Commander
+
+flowchart TD
+Setup["MasterCommander_Setup_v1.0.0_x64.exe\n(WPF Single-File UAC)"] -->|Despliega Payload + Registro| AppExe["MasterCommander.exe\n(.NET 9.0 WPF x64 Obfuscar)"]
+Setup -->|Instala Asistente| UninstExe["Uninstall_MasterCommander.exe\n(Cypher HUD Obfuscar)"]
+AppExe -->|Singleton Hilo UI| MainWin["MainWindow.xaml\n(Consola Central + 7 HUD)"]
+AppExe -->|Primer Arranque| WelcomeWin["WelcomeWindow.xaml\n(Video MP4 + Términos Legales)"]
+WelcomeWin --> QuickGuide["QuickGuideWindow.xaml\n(18 Módulos Interactivos)"]
+QuickGuide --> MainWin
+MainWin --> Forense["FileRecoveryWindow.xaml\n(Unsafe Raw Disk + MFT + Carving)"]
+MainWin --> Widgets["Widgets HUD Flotantes\n(Clásico / Barra / ECG)"]
+MainWin --> Voice["SpeechService.cs\n(Sherpa-ONNX VITS-Piper Offline)"]
+MainWin --> I18n["LanguageManager.cs\n(10 Idiomas JSON en Vivo)"]
+MainWin --> Modals["25 Subventanas Dinámicas\n(Red, Seguridad, Discos, PDF)"]
+
+2. Flujo de Ejecución Segura y Turnos Concurrentes
+
+sequenceDiagram
+actor Usuario
+participant UI as MainWindow (UI Thread)
+participant Sem as SemaphoreSlim + CTS
+participant PS as PowerShell Base64 / Win32
+participant TTS as Vesna (Sherpa-ONNX)
+Usuario->>UI: Clic en Módulo / Auto-Piloto
+alt Modo Simulación Activo
+UI->>Usuario: Muestra aviso [SIMULACIÓN] sin alterar sistema
+else Modo Real Activo
+UI->>Sem: AdquirirTurnoEjecucionAsync()
+opt Acción previa en curso
+Sem->>PS: Cancelar Token y Kill(true)
+Sem->>TTS: Anunciar interrupción controlada
+end
+UI->>PS: EjecutarScriptPSConTimeout(Base64)
+PS-->>UI: Salida OEM / Métricas en tiempo real
+UI->>TTS: Leer resumen y veredicto final
+UI->>Sem: LiberarTurnoEjecucion()
+end
+
+
+
+SNK Pro Developments © 2026
+Ingeniería de Software Nativo para Windows • Master Commander v1.0.0
+Repositorio GitHub
+Releases Oficiales
+Soporte e Issues
+
+
+Captura de Pantalla
+✕ CERRAR
+
+
