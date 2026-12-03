@@ -692,3 +692,67 @@ setTimeout(function () {
     }
   });
 })();
+window.renderArsenalCards = function () {
+  var grid = document.getElementById("features-grid");
+  var sections = (window.MC_DATA_UI && window.MC_DATA_UI.arsenalSections) || [];
+  if (!grid) return;
+  grid.innerHTML = sections.map(function (sec) {
+    return '<article class="hud-card"><span class="hud-card-tag">' + sec.tag + '</span><h3>' + sec.title + '</h3><p>' + sec.desc + '</p><ul>' + sec.tools.map(function (t) { return '<li>' + t + '</li>'; }).join("") + '</ul></article>';
+  }).join("");
+};
+window.renderArsenalCards();
+window.renderMultimediaGallery = function () {
+  var grid = document.getElementById("screenshots-grid"), shots = (window.MC_DATA_UI && window.MC_DATA_UI.screenshots) || [];
+  var modal = document.getElementById("lightbox-modal"), modalTitle = document.getElementById("lightbox-title"), modalSlot = document.getElementById("lightbox-media-slot"), modalDesc = document.getElementById("lightbox-desc"), modalClose = document.getElementById("lightbox-close"), vMount = document.getElementById("video-mount");
+  if (vMount) vMount.innerHTML = '<div class="video-showcase-card"><div class="video-header"><span>▶ DEMOSTRACIÓN OPERATIVA: MASTER COMMANDER v1.0.0 (HUD, AUTO-PILOTO, FORENSE Y VESNA AI)</span><span class="badge-hd">1080p 60FPS</span></div><div class="video-container"><img src="assets/img/screen_main.svg" alt="Demo HUD" style="width:100%;max-height:440px;object-fit:cover;display:block;" /></div></div>';
+  if (!grid) return;
+  grid.innerHTML = shots.map(function (s, idx) {
+    return '<div class="shot-card" data-shot-idx="' + idx + '" tabindex="0" role="button" title="Haz clic para ampliar: ' + s.title + '"><div class="shot-media"><img src="' + s.src + '" alt="' + s.title + '" /></div><div class="shot-info"><h4>' + s.title + '</h4><p>' + s.desc + '</p></div></div>';
+  }).join("");
+  grid.querySelectorAll(".shot-card").forEach(function (card) {
+    card.addEventListener("click", function () {
+      var item = shots[parseInt(card.getAttribute("data-shot-idx"), 10)];
+      if (!item || !modal) return;
+      modalTitle.textContent = item.title; modalDesc.textContent = item.desc;
+      modalSlot.innerHTML = '<img src="' + item.src + '" alt="' + item.title + '" />';
+      modal.hidden = false;
+    });
+  });
+  if (modalClose && modal) { modalClose.addEventListener("click", function () { modal.hidden = true; }); modal.addEventListener("click", function (e) { if (e.target === modal) modal.hidden = true; }); }
+};
+window.renderMultimediaGallery();
+var heroVBtn = document.getElementById("hero-voice-cta");
+if (heroVBtn) heroVBtn.addEventListener("click", function () { var t = document.getElementById("web-voice-toggle"); if (t) t.click(); });
+window.renderEncyclopedia = function () {
+  var files = (window.MC_DATA_CODE && window.MC_DATA_CODE.files) || [], tree = document.getElementById("project-file-tree"), viewer = document.getElementById("file-detail-viewer"), search = document.getElementById("global-search-input"), count = document.getElementById("search-results-count");
+  function showFile(f) {
+    if (!viewer || !f) return;
+    viewer.innerHTML = '<div class="detail-header"><h3>' + f.path + '</h3><div class="detail-badges"><span class="detail-badge">Capa: ' + f.group + '</span><span class="detail-badge">' + f.lines.toLocaleString() + ' líneas</span><span class="detail-badge">' + f.role + '</span></div></div><div class="detail-section"><h4>Sinopsis Técnica y Funcional</h4><p>' + f.summary + '</p></div><div class="detail-section"><h4>Anatomía Forense y Puntos Clave</h4><ul>' + f.details.map(function (d) { return '<li>' + d + '</li>'; }).join("") + '</ul></div>';
+  }
+  function drawTree(q) {
+    if (!tree) return;
+    var s = (q || "").trim().toLowerCase();
+    var list = s ? files.filter(function (f) { return f.path.toLowerCase().indexOf(s) !== -1 || f.role.toLowerCase().indexOf(s) !== -1 || f.summary.toLowerCase().indexOf(s) !== -1 || f.details.some(function (d) { return d.toLowerCase().indexOf(s) !== -1; }); }) : files;
+    if (count) count.textContent = list.length + " de " + files.length + " archivos";
+    var grp = {}; list.forEach(function (f) { if (!grp[f.group]) grp[f.group] = []; grp[f.group].push(f); });
+    tree.innerHTML = Object.keys(grp).map(function (g) {
+      return '<div class="tree-group-title">' + g + ' (' + grp[g].length + ')</div>' + grp[g].map(function (it) {
+        return '<button type="button" class="tree-item" data-file-path="' + it.path + '"><span>' + it.path.split(String.fromCharCode(92)).pop() + '</span><span class="tree-lines">' + it.lines + ' lín.</span></button>';
+      }).join("");
+    }).join("");
+    tree.querySelectorAll(".tree-item").forEach(function (b) { b.addEventListener("click", function () { tree.querySelectorAll(".tree-item").forEach(function (x) { x.classList.remove("active"); }); b.classList.add("active"); showFile(files.find(function (x) { return x.path === b.getAttribute("data-file-path"); })); }); });
+    if (list.length) { var first = tree.querySelector(".tree-item"); if (first) first.classList.add("active"); showFile(list[0]); }
+  }
+  drawTree(""); if (search) search.addEventListener("input", function () { drawTree(search.value); });
+};
+(function finishEncyclopedia() {
+  function drawCards(id, cards) {
+    var el = document.getElementById(id);
+    if (!el || !cards) return;
+    el.innerHTML = cards.map(function (c) { return '<article class="doc-card"><h3>' + c.title + '</h3><ul>' + c.items.map(function (i) { return '<li>' + i + '</li>'; }).join("") + '</ul></article>'; }).join("");
+  }
+  window.renderEncyclopedia();
+  drawCards("tesis-content-container", window.MC_DATA_UI && window.MC_DATA_UI.tesisCards);
+  drawCards("manual-content-container", window.MC_DATA_UI && window.MC_DATA_UI.manualCards);
+  drawCards("audit-content-container", window.MC_DATA_CODE && window.MC_DATA_CODE.auditCards);
+})();
