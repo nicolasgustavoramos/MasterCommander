@@ -29,7 +29,28 @@
 
 ### Comparativa Técnica y Económica frente a Suites Tradicionales
 
-Para ver la tabla completa con los 33 módulos nativos y costes de mercado, consulta el archivo fuente en el repositorio.## Descargas Oficiales (v1.0.0 — Windows 10 / 11 x64)
+Reunir por separado las capacidades de diagnóstico, limpieza, actualización de drivers, gestión de particiones y recuperación forense en suites comerciales tradicionales supone entre **150 € y 300 € al año** en múltiples licencias. **Master Commander v1.0.0** lo integra todo en una sola consola nativa **100 % gratuita, sin anuncios y sin telemetría**:
+
+| Capacidad Técnica / Funcional | Suites Tradicionales (Coste Anual) | Master Commander v1.0.0 |
+| :--- | :--- | :---: |
+| **1. Voz Neuronal Offline (Discapacidad Visual)** | No integrada (`0 €` — lectores externos sin contexto) | **Sí (`Vesna Sherpa-ONNX` 100 % local — `0 €`)** |
+| **2. 10 Idiomas en Vivo sin Reiniciar (+ RTL)** | Parcial / Requiere reiniciar la app | **Sí (10 idiomas instantáneos — `0 €`)** |
+| **3. Modo Simulación Seguro (Aprendizaje)** | Inexistente (modifica archivos de inmediato) | **Sí (Vista previa segura por defecto — `0 €`)** |
+| **4. Recuperación Forense (`MFT + File Carving`)** | Software aparte de pago (**70 € – 100 €/año**) | **Sí (Escaneo raw en memoria integrado — `0 €`)** |
+| **5. Gestor de Particiones GPT/MBR + Cola Segura** | Software aparte de pago (**50 € – 80 €/año**) | **Sí (Gráfico vectorial + cola segura — `0 €`)** |
+| **6. Limpieza Profunda + Cachés + Multi-Navegador** | Versión Pro de pago (**30 € – 50 €/año**) | **Sí (Sin anuncios ni rastreadores — `0 €`)** |
+| **7. Duplicados MD5 + Destrucción Forzada + Bloatware** | Desinstalador Pro aparte (**30 € – 50 €/año**) | **Sí (Escudo de 21 apps críticas — `0 €`)** |
+| **8. Actualizador de Drivers con Backup `pnputil`** | Software de drivers aparte (**30 € – 45 €/año**) | **Sí (Inventario PnP y respaldo — `0 €`)** |
+| **9. Reparación `SFC / DISM` + VSS sin límite 24h** | Herramientas de rescate (**30 € – 50 €/año**) | **Sí (Incluye Backup de Registro — `0 €`)** |
+| **10. Gestor Puertos + `Authenticode` + Firewall** | Monitor de red Pro (**40 € – 60 €/año**) | **Sí (Topología + Test Velocidad — `0 €`)** |
+| **11. Optimización SSD (`TRIM`), HDD y `FAT32/exFAT`** | Desfragmentador Pro (**25 € – 40 €/año**) | **Sí (Motor propio multi-sistema — `0 €`)** |
+| **12. Auto-Piloto 5 Fases + CLI `--silent` + `QuestPDF`** | Suites Enterprise (**30 € – 50 €/año**) | **Sí (Informes ejecutivos PDF — `0 €`)** |
+| **13. 3 Widgets HUD Flotantes (ECG) + 6 Skins en Vivo** | Monitores escritorio (**15 € – 30 €/año**) | **Sí (Anillos, Barra HUD y ECG — `0 €`)** |
+| **14. Guía 18 Módulos + 410 FAQ + `Zero-Telemetry`** | Recopilan telemetría y muestran anuncios | **Sí (100 % Offline y pedagógico — `0 €`)** |
+
+---
+
+## Descargas Oficiales (v1.0.0 — Windows 10 / 11 x64)
 
 | Paquete Oficial | Descripción | Descarga Directa |
 | :--- | :--- | :--- |
@@ -272,6 +293,8 @@ flowchart TD
 *Ingeniería de Software Nativo para Windows • Master Commander v1.0.0*
 
 </div>
+
+
 
 
 
