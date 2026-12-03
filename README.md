@@ -15,8 +15,10 @@
 
 </div>
 
----
 
+<div align="right"><a href="#indice-cypher-matrix"><code>[ ⬆️ VOLVER AL ÍNDICE CYPHER MATRIX ]</code></a></div>
+
+---
 <a id="indice-cypher-matrix"></a>
 ## 🧭 Índice Interactivo Cypher Matrix
 
@@ -29,16 +31,19 @@
 - **[07. Estructura de la Solución (52 Archivos), Seguridad y Arquitectura Mermaid](#estructura-de-la-solución-3-proyectos-nativo-x64--52-archivos)**
 - **[08. Casos de Uso por Perfil, Glosario Técnico e Instalación CLI (--silent)](#casos-de-uso-reales-por-perfil-de-usuario)**
 
+
+<div align="right"><a href="#indice-cypher-matrix"><code>[ ⬆️ VOLVER AL ÍNDICE CYPHER MATRIX ]</code></a></div>
+
 ---
 ## Pionera en Accesibilidad Universal, Inclusión Social y Alfabetización Digital
 
-**Master Commander v1.0.0** redefine el estándar de las utilidades de sistema al unir ingeniería de bajo nivel con un propósito humano y pedagogico claro:
+**Master Commander v1.0.0** redefine el estándar de las utilidades de sistema al unir ingeniería de bajo nivel con un propósito humano y pedagógico claro:
 
-- **Autonomía Total para Personas con Discapacidad Visual:** Es la primera suite integral de mantenimiento, diagnóstico y forense para Windows con **síntesis vocal neuronal 100 % offline integrada de serie (`Vesna / Sherpa-ONNX`)**. Cada boton, estado, alerta, diagnóstico y guia se narra en tiempo real, eliminando barreras de accesibilidad sin depender de internet ni de lectores externos.
-- **Puente contra la Brecha Digital (De Usuario Basico a Ingeniero):**
+- **Autonomía Total para Personas con Discapacidad Visual:** Es la primera suite integral de mantenimiento, diagnóstico y forense para Windows con **síntesis vocal neuronal 100 % offline integrada de serie (`Vesna / Sherpa-ONNX`)**. Cada botón, estado, alerta, diagnóstico y guía se narra en tiempo real, eliminando barreras de accesibilidad sin depender de internet ni de lectores externos.
+- **Puente contra la Brecha Digital (De Usuario Básico a Ingeniero):**
   - *Para usuarios principiantes y alfabetización digital:* Cada herramienta incluye explicaciones pedagógicas claras, lectura vocal guiada, **Guía Interactiva de 18 módulos**, **410 preguntas frecuentes** y **Modo Simulación (Seguro)** activado por defecto para aprender sin riesgo alguno.
-  - *Para técnicos avanzados, administradores IT y peritos forenses:* Acceso nativo `Win32 / WMI / CIM`, escaneo fisico `raw` (`unsafe`) de sectores con análisis MFT y *File Carving*, verificación de firmas *Authenticode*, particionado transaccional GPT/MBR, reportes ejecutivos PDF y automatización CLI desatendida (`--silent`).
-- **Alcance Global en 10 Idiomas en Vivo (incluido RTL):** Traducción instantanea sin reiniciar en **Español, Català, English, Português, Italiano, Français, 中文, हिन्दी, العربية (RTL) y Русский**.
+  - *Para técnicos avanzados, administradores IT y peritos forenses:* Acceso nativo `Win32 / WMI / CIM`, escaneo físico `raw` (`unsafe`) de sectores con análisis MFT y *File Carving*, verificación de firmas *Authenticode*, particionado transaccional GPT/MBR, reportes ejecutivos PDF y automatización CLI desatendida (`--silent`).
+- **Alcance Global en 10 Idiomas en Vivo (incluido RTL):** Traducción instantánea sin reiniciar en **Español, Català, English, Português, Italiano, Français, 中文, हिन्दी, العربية (RTL) y Русский**.
 
 ### Comparativa Técnica y Económica frente a Suites Tradicionales (Estudio de Mercado)
 
@@ -62,8 +67,10 @@ Reunir por separado las 33 herramientas equivalentes a **Master Commander v1.0.0
 | **14** | **3 Widgets HUD (`ECG`) + 6 Skins + `410 FAQ`** | Monitores escritorio (**22 € – 38 €/año**, ej. *Rainmeter / AIDA HUD*) | **Anillos HUD, Barra y Osciloscopio `ECG`** en vivo + **6 temas** + **Guía 18 Módulos y 410 FAQ** |
 | **TOTAL** | **Suite Integral Completa (33 Herramientas)** | **💸 `573 € – 1.328 €/año` (en 11+ licencias)** | **🟢 `0 €` (100 % Gratuito, Sin Suscripciones, Sin Anuncios y Sin Telemetría)** |
 
----
 
+<div align="right"><a href="#indice-cypher-matrix"><code>[ ⬆️ VOLVER AL ÍNDICE CYPHER MATRIX ]</code></a></div>
+
+---
 ## Descargas Oficiales (v1.0.0 — Windows 10 / 11 x64)
 
 | Paquete Oficial | Descripción | Descarga Directa |
@@ -74,6 +81,9 @@ Reunir por separado las 33 herramientas equivalentes a **Master Commander v1.0.0
 | **Verificación de Integridad** | Huellas criptográficas SHA-256 oficiales de todos los binarios publicados. | **[🛡️ Descargar SHA256SUMS.txt](https://github.com/nicolasgustavoramos/MasterCommander/releases/latest/download/SHA256SUMS.txt)** |
 
 > **Nota sobre GitHub Releases:** Puedes consultar todas las versiones, notas de lanzamiento y activos adjuntos en **[Releases Oficiales](https://github.com/nicolasgustavoramos/MasterCommander/releases)**.
+
+
+<div align="right"><a href="#indice-cypher-matrix"><code>[ ⬆️ VOLVER AL ÍNDICE CYPHER MATRIX ]</code></a></div>
 
 ---
 ### Verificación Criptográfica `SHA-256` en 1 Comando
@@ -100,8 +110,11 @@ Get-FileHash .\MasterCommander_Setup_v1.0.0_x64.exe -Algorithm SHA256
 | **`Ctrl + L`** | Limpia la salida de texto de la consola central. |
 | **`Esc`** | Cierra ventanas modales, paneles desplegables o vistas previas activas. |
 
+
+<div align="right"><a href="#indice-cypher-matrix"><code>[ ⬆️ VOLVER AL ÍNDICE CYPHER MATRIX ]</code></a></div>
+
 ---
-## Galeria Visual de la Aplicación
+## Galería Visual de la Aplicación
 
 > *(Espacios preparados para las capturas oficiales de Master Commander v1.0.0 en alta definición).*
 
@@ -115,13 +128,15 @@ Get-FileHash .\MasterCommander_Setup_v1.0.0_x64.exe -Algorithm SHA256
 | **Ecosistema de 3 Widgets HUD Flotantes** | **6 Skins Visuales y Selector de 10 Idiomas** |
 | <img src="assets/img/cap_07_widgets_hud.png" alt="Widgets HUD" width="420" /> | <img src="assets/img/cap_08_skins_idiomas.png" alt="Skins e Idiomas" width="420" /> |
 
----
 
+<div align="right"><a href="#indice-cypher-matrix"><code>[ ⬆️ VOLVER AL ÍNDICE CYPHER MATRIX ]</code></a></div>
+
+---
 ## Internacionalización (10 Idiomas) y Voz Neuronal Vesna AI (`Sherpa-ONNX`)
 
 Master Commander traduce dinámicamente toda su interfaz en tiempo real sin reiniciar la aplicación e integra síntesis vocal neuronal 100 % offline mediante **Sherpa-ONNX (VITS-Piper)**:
 
-| Bandera | Codigo | Idioma | Traducción UI Completa | Sintesis Vocal Vesna Offline |
+| Bandera | Código | Idioma | Traducción UI Completa | Síntesis Vocal Vesna Offline |
 | :---: | :---: | :--- | :---: | :--- |
 | <img src="assets/flags/flag_es.png" width="24" /> | `ES` | **Español** | Completa (Nativo) | Incluida de serie (`es_ES-davefx-medium` / Vesna) |
 | <img src="assets/flags/flag_ca.png" width="24" /> | `CA` | **Català** | Completa | Compatible con paquete neuronal |
@@ -134,12 +149,15 @@ Master Commander traduce dinámicamente toda su interfaz en tiempo real sin rein
 | <img src="assets/flags/flag_ar.png" width="24" /> | `AR` | **العربية (Árabe RTL)** | Completa (RTL) | Descarga opcional desde Sherpa-ONNX oficial |
 | <img src="assets/flags/flag_ru.png" width="24" /> | `RU` | **Русский (Ruso)** | Completa | Descarga opcional desde Sherpa-ONNX oficial |
 
+
+<div align="right"><a href="#indice-cypher-matrix"><code>[ ⬆️ VOLVER AL ÍNDICE CYPHER MATRIX ]</code></a></div>
+
 ---
 ## Arsenal Completo de 33 Herramientas (7 Secciones)
 
 ### 1. Diagnóstico y Evaluación Inicial
 
-| Herramienta | Capacidad Técnica y Funcion Principal |
+| Herramienta | Capacidad Técnica y Función Principal |
 | :--- | :--- |
 | **⚡ Auto-Piloto** | Protocolo automático en 5 fases (Papelera, Temporales, DNS, Navegadores y Logs) con cálculo exacto de espacio liberado. |
 | **Diagnóstico Global** | Audita salud SMART de discos, uso de RAM, tiempo activo, Windows Defender, Firewall y latencia de red. |
@@ -150,53 +168,53 @@ Master Commander traduce dinámicamente toda su interfaz en tiempo real sin rein
 
 ### 2. Respaldo Preventivo y Rescate Forense
 
-| Herramienta | Capacidad Técnica y Funcion Principal |
+| Herramienta | Capacidad Técnica y Función Principal |
 | :--- | :--- |
-| **Gestor de Restauraciones** | Crea, lista y administra puntos de restauracion VSS sin límite de 24 horas y ajusta la cuota en disco. |
+| **Gestor de Restauraciones** | Crea, lista y administra puntos de restauración VSS sin límite de 24 horas y ajusta la cuota en disco. |
 | **Back Up de Registros** | Exporta e importa copias de seguridad de las ramas `HKLM`, `HKCU`, `HKCR` y `HKU` en `/Backups`. |
 | **Recuperador Forense de Archivos** | Escanea Papelera (`$I`), registros eliminados de la MFT NTFS y sectores físicos `raw` (`unsafe`) por firmas mágicas. |
 
 ### 3. Limpieza y Saneamiento Profundo
 
-| Herramienta | Capacidad Técnica y Funcion Principal |
+| Herramienta | Capacidad Técnica y Función Principal |
 | :--- | :--- |
 | **Limpieza Profunda** | Purga temporales de usuario/sistema, vacía Papelera y permite gestionar `hiberfil.sys`. |
-| **Limpiar Caches Ocultas** | Elimina bases de datos de miniaturas (`thumbcache_*.db`, `iconcache_*.db`) y cache de resolución DNS. |
+| **Limpiar Caches Ocultas** | Elimina bases de datos de miniaturas (`thumbcache_*.db`, `iconcache_*.db`) y caché de resolución DNS. |
 | **Limpiar Navegadores** | Limpieza multi-perfil en Chrome, Edge, Brave, Opera, Vivaldi y Firefox preservando contraseñas y marcadores. |
 | **Buscador de Duplicados** | Agrupa archivos por tamaño exacto y huella criptográfica **MD5** preservando siempre el archivo original. |
 | **Desinstalador de Programas** | Inventaria software instalado e incluye modo **Destrucción Forzada** para desinstaladores corruptos. |
 | **Eliminador de Bloatware** | Purga aplicaciones preinstaladas UWP innecesarias protegiendo 21 componentes esenciales de Windows. |
 
-### 4. Control en Tiempo Real y Optimizacion
+### 4. Control en Tiempo Real y Optimización
 
-| Herramienta | Capacidad Técnica y Funcion Principal |
+| Herramienta | Capacidad Técnica y Función Principal |
 | :--- | :--- |
-| **Gestor de Procesos** | Monitoriza consumo de RAM e hilos con terminacion de arbol y escudo anti-BSOD para procesos criticos. |
+| **Gestor de Procesos** | Monitoriza consumo de RAM e hilos con terminación de árbol y escudo anti-BSOD para procesos críticos. |
 | **Gestor de Servicios** | Inicia, detiene, reinicia y cambia el modo de inicio de servicios Win32 protegiendo el núcleo del SO. |
 | **Gestor y Analizador de Inicio** | Audita claves `Run`, `StartupApproved`, carpetas Startup y Tareas Programadas detectando entradas huérfanas. |
 | **Optimizar Disco (SSD/HDD)** | Ejecuta `TRIM` nativo en NVMe/SSD, desfragmentación en HDD y motor propio para unidades FAT32/exFAT. |
 ### 5. Red, Seguridad y Reparación del Sistema
 
-| Herramienta | Capacidad Técnica y Funcion Principal |
+| Herramienta | Capacidad Técnica y Función Principal |
 | :--- | :--- |
-| **Módulo de Red y Reparar Red Total** | Reset completo de Winsock y pila TCP/IP, limpieza ARP, renovacion DHCP y perfiles DNS 1-clic. |
+| **Módulo de Red y Reparar Red Total** | Reset completo de Winsock y pila TCP/IP, limpieza ARP, renovación DHCP y perfiles DNS 1-clic. |
 | **Trazador de Rutas (`Tracert`)** | Análisis salto a salto hasta el destino midiendo latencia y pérdida de paquetes por nodo. |
 | **Gestor de Puertos** | Inspecciona sockets TCP/UDP abiertos, verifica firmas digitales **Authenticode** y bloquea IPs en Firewall. |
 | **Escaneo de Seguridad y Auditor** | Audita Windows Defender, Firewall, UAC, SmartScreen y Windows Update calculando puntuación `0-100`. |
 | **Reparar Sistema (`SFC / DISM`)** | Verifica y restaura la integridad de archivos protegidos del sistema operativo Windows. |
 | **Actualizador de Drivers** | Inventaria controladores Plug & Play, detecta errores y crea copias de seguridad con `pnputil`. |
-| **Cazador de Archivos** | Escaneo ultrarrápido de archivos pesados agrupados por categoria para liberar almacenamiento al instante. |
+| **Cazador de Archivos** | Escaneo ultrarrápido de archivos pesados agrupados por categoría para liberar almacenamiento al instante. |
 
 ### 6. Herramientas de Disco (Protegidas con Doble Confirmación)
 
-| Herramienta | Capacidad Técnica y Funcion Principal |
+| Herramienta | Capacidad Técnica y Función Principal |
 | :--- | :--- |
 | **Formateo de Unidades** | Formatea unidades externas USB/discos en `NTFS`, `exFAT` o `FAT32` con bloqueo estricto sobre la unidad del SO. |
 | **Gestor de Particiones** | Visualiza discos GPT/MBR con gráfico circular vectorial, mapa arrastrable y cola transaccional segura. |
 
 ### 7. Automatización, Reportes Ejecutivos y Telemetría
 
-| Herramienta | Capacidad Técnica y Funcion Principal |
+| Herramienta | Capacidad Técnica y Función Principal |
 | :--- | :--- |
 | **Programador de Tareas** | Crea tareas programadas nativas en Windows para mantenimientos desatendidos (`--silent`). |
 | **Exportar Reporte (`TXT / PDF`)** | Genera informes ejecutivos profesionales en PDF (**QuestPDF**) y texto plano en `/Logs`. |
@@ -204,27 +222,32 @@ Master Commander traduce dinámicamente toda su interfaz en tiempo real sin rein
 | **Visor MasterLog** | Auditor forense de `MasterCommander_Log.txt` con filtrado por severidad (`INFO`, `WARN`, `ERROR`). |
 | **Preguntas Frecuentes (`410 FAQ`)** | Enciclopedia interactiva integrada con 410 preguntas y respuestas sobre Windows y toda la suite. |
 
----
 
+<div align="right"><a href="#indice-cypher-matrix"><code>[ ⬆️ VOLVER AL ÍNDICE CYPHER MATRIX ]</code></a></div>
+
+---
 ## Ecosistema Visual: 6 Skins HUD y 3 Widgets Flotantes
 
 - **6 Skins Visuales Cambiables en Caliente:** `Cypher` (Verde Matrix), `DeepBlue` (Cian Táctico), `Amber` (Fósforo Ámbar), `Fux` (Neón Magenta), `Light` (Alto Contraste Diurno) y `Ultra` (Negro Puro OLED).
 - **3 Widgets HUD Flotantes:** Monitor Clásico de Anillos Circulares, Barra HUD Compacta Superior y Osciloscopio Gráfico Electrocardiograma (ECG) en tiempo real.
 - **Modo Simulación (Seguro) Activado de Fábrica:** Permite probar todas las herramientas sin modificar archivos ni registros hasta desactivar explícitamente la casilla de seguridad.
 
+
+<div align="right"><a href="#indice-cypher-matrix"><code>[ ⬆️ VOLVER AL ÍNDICE CYPHER MATRIX ]</code></a></div>
+
 ---
 ## Barra de Control Rápido Inferior (13 Controles Exactos)
 
-Ademas de las 33 herramientas principales, la barra inferior integra **13 controles directos** con lectura vocal y ayuda contextual:
+Además de las 33 herramientas principales, la barra inferior integra **13 controles directos** con lectura vocal y ayuda contextual:
 
-| # | Control | Funcion Directa |
+| # | Control | Función Directa |
 | :-: | :--- | :--- |
 | **1** | **`🎛️` Widgets HUD** | Activa y gestiona los 3 monitores flotantes (Anillos, Barra HUD y Osciloscopio ECG). |
-| **2** | **`🔧` Soporte Tecnico** | Abre el centro de asistencia oficial, enlaces y contacto de SNK Pro Developments. |
-| **3** | **`📖` Manual PDF** | Genera y abre la guia completa del sistema en formato PDF (`QuestPDF`). |
+| **2** | **`🔧` Soporte Técnico** | Abre el centro de asistencia oficial, enlaces y contacto de SNK Pro Developments. |
+| **3** | **`📖` Manual PDF** | Genera y abre la guía completa del sistema en formato PDF (`QuestPDF`). |
 | **4** | **`🧭` Guía 18 Módulos** | Inicia el recorrido interactivo paso a paso para usuarios nuevos y avanzados. |
 | **5** | **`🌐` 10 Idiomas** | Cambio instantaneo en caliente entre los 10 idiomas con sus 10 banderas. |
-| **6** | **`ⓘ` Visor LEEME** | Muestra la documentacion técnica rapida, atajos de teclado y notas de version. |
+| **6** | **`ⓘ` Visor LEEME** | Muestra la documentación técnica rápida, atajos de teclado y notas de versión. |
 | **7** | **`⬇` Actualizar OTA** | Verifica nuevas versiones oficiales publicadas en GitHub Releases. |
 | **8** | **`⚙️` Configuración General** | Abre el panel integral de ajustes de interfaz, telemetría, voz y automatización. |
 | **9** | **`🖥️` Consolas Admin** | Lanza terminales `CMD` y `PowerShell` con privilegios de Administrador. |
@@ -235,25 +258,31 @@ Ademas de las 33 herramientas principales, la barra inferior integra **13 contro
 
 ### Panel de `⚙️ Configuración General`
 
-- **Personalizacion de Menu y Apariencia:** Permite mostrar u ocultar botones individuales del panel lateral y ajustar colores HUD personalizados.
-- **Control de Telemetría y Graficos:** Configura el muestreo de sensores en tiempo real (`CPU`, `RAM`, `NET`, `TEMP`, `BAT`, `FPS`) y la animacion Matrix.
-- **Automatización y Mantenimiento Desatendido:** Administra tareas programadas silenciosas (`--silent`), limpieza automatica de `/Logs` y gestion de `/Backups`.
-- **Seguridad y Accesibilidad Vocal:** Define el comportamiento del `Modo Simulación (Seguro)` y los parametros del motor neuronal offline **Vesna (`Sherpa-ONNX`)**.
+- **Personalización de Menú y Apariencia:** Permite mostrar u ocultar botones individuales del panel lateral y ajustar colores HUD personalizados.
+- **Control de Telemetría y Gráficos:** Configura el muestreo de sensores en tiempo real (`CPU`, `RAM`, `NET`, `TEMP`, `BAT`, `FPS`) y la animación Matrix.
+- **Automatización y Mantenimiento Desatendido:** Administra tareas programadas silenciosas (`--silent`), limpieza automática de `/Logs` y gestión de `/Backups`.
+- **Seguridad y Accesibilidad Vocal:** Define el comportamiento del `Modo Simulación (Seguro)` y los parámetros del motor neuronal offline **Vesna (`Sherpa-ONNX`)**.
+
+
+<div align="right"><a href="#indice-cypher-matrix"><code>[ ⬆️ VOLVER AL ÍNDICE CYPHER MATRIX ]</code></a></div>
 
 ---
 ## Estructura de la Solución (3 Proyectos Nativo x64 — 52 Archivos)
 
 | Proyecto | Tecnologia | Responsabilidad Técnica |
 | :--- | :--- | :--- |
-| **`MasterCommander`** | `.NET 9.0 WPF / C# / Win32 / Unsafe` | Nucleo central: consola principal, 33 módulos, motor forense MFT/Carving, 3 widgets HUD, gestor de idiomas y voz neuronal Vesna (`Sherpa-ONNX`). |
-| **`MasterCommander.Installer`** | `.NET 9.0 WPF x64` | Instalador gráfico autocontenido con auto-elevación UAC, descompresion de recursos, accesos directos y registro en Windows. |
+| **`MasterCommander`** | `.NET 9.0 WPF / C# / Win32 / Unsafe` | Núcleo central: consola principal, 33 módulos, motor forense MFT/Carving, 3 widgets HUD, gestor de idiomas y voz neuronal Vesna (`Sherpa-ONNX`). |
+| **`MasterCommander.Installer`** | `.NET 9.0 WPF x64` | Instalador gráfico autocontenido con auto-elevación UAC, descompresión de recursos, accesos directos y registro en Windows. |
 | **`MasterCommander.Uninstaller`** | `.NET 9.0 WPF x64` | Desinstalador dedicado con eliminación limpia de binarios, entradas de registro y borrado opcional de logs y configuración. |
 
-### Capas de Blindaje y Seguridad por Diseno
+### Capas de Blindaje y Seguridad por Diseño
 
 - **Zero-Injection PowerShell (`-EncodedCommand Base64`):** Todos los comandos administrativos se serializan en UTF-16LE Base64, eliminando riesgos por comillas o caracteres especiales en rutas.
-- **Escudos Anti-Destrucción:** Listas de exclusión protegida para carpetas críticas del sistema operativo, proteccion de procesos/servicios del kernel contra cierres accidentales (anti-BSOD) y bloqueo de formateo sobre la unidad del sistema.
-- **Ofuscacion de Produccion (`Obfuscar`):** Proteccion de simbolos en compilacion Release x64 junto con verificación criptográfica `SHA-256`.
+- **Escudos Anti-Destrucción:** Listas de exclusión protegida para carpetas críticas del sistema operativo, protección de procesos/servicios del kernel contra cierres accidentales (anti-BSOD) y bloqueo de formateo sobre la unidad del sistema.
+- **Ofuscación de Produccion (`Obfuscar`):** Proteccion de simbolos en compilacion Release x64 junto con verificación criptográfica `SHA-256`.
+
+
+<div align="right"><a href="#indice-cypher-matrix"><code>[ ⬆️ VOLVER AL ÍNDICE CYPHER MATRIX ]</code></a></div>
 
 ---
 ## Arquitectura del Ecosistema (`.NET 9.0 WPF x64`)
@@ -286,6 +315,9 @@ flowchart TD
 - **Firmas `Authenticode`:** Validación criptográfica de certificados digitales de editores de software en procesos y puertos de red activos.
 - **`TRIM` y `SFC / DISM`:** Optimización nativa de bloques libres en unidades `NVMe/SSD` y reparación de integridad de archivos protegidos del sistema operativo.
 
+
+<div align="right"><a href="#indice-cypher-matrix"><code>[ ⬆️ VOLVER AL ÍNDICE CYPHER MATRIX ]</code></a></div>
+
 ---
 ## Instalación, Automatización CLI y Requisitos
 
@@ -297,8 +329,10 @@ flowchart TD
    ```
 4. **Requisitos del Sistema:** Windows 10 (1809+) o Windows 11 de 64 bits (`x64`), privilegios de Administrador y ~350 MB libres en disco (runtime .NET 9 y motor vocal Sherpa-ONNX autocontenidos).
 
----
 
+<div align="right"><a href="#indice-cypher-matrix"><code>[ ⬆️ VOLVER AL ÍNDICE CYPHER MATRIX ]</code></a></div>
+
+---
 <div align="center">
 
 <img src="assets/img/logo.png" alt="SNK Pro Developments" width="140" />
@@ -307,6 +341,7 @@ flowchart TD
 *Ingeniería de Software Nativo para Windows • Master Commander v1.0.0*
 
 </div>
+
 
 
 
