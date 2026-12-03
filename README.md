@@ -5,11 +5,11 @@
 # MASTER COMMANDER v1.0.0
 ### Suite Integral Nativa (.NET 9 WPF / C# / Win32 / Unsafe I/O) de Diagnostico Profundo, Limpieza, Seguridad, Redes, Forense y Telemetria HUD
 
-<img src="assets/img/badge_platform.svg" alt="Windows 10/11 x64" />
-<img src="assets/img/badge_framework.svg" alt=".NET 9.0 WPF" />
-<img src="assets/img/badge_release.svg" alt="Release v1.0.0" />
-<img src="assets/img/badge_voice.svg" alt="Vesna AI Offline" />
-<img src="assets/img/badge_offline.svg" alt="100% Local" />
+<img src="assets/img/badge_platform.png" alt="Windows 10/11 x64" />
+<img src="assets/img/badge_framework.png" alt=".NET 9.0 WPF" />
+<img src="assets/img/badge_release.png" alt="Release v1.0.0" />
+<img src="assets/img/badge_voice.png" alt="Vesna AI Offline" />
+<img src="assets/img/badge_offline.png" alt="100% Local" />
 
 **[🌐 PORTAL WEB OFICIAL Y SIMULADOR INTERACTIVO](https://nicolasgustavoramos.github.io/MasterCommander/)**
 
@@ -17,6 +17,27 @@
 
 ---
 
+## Pionera en Accesibilidad Universal, Inclusion Social y Alfabetizacion Digital
+
+**Master Commander v1.0.0** redefine el estandar de las utilidades de sistema al unir ingenieria de bajo nivel con un proposito humano y pedagogico claro:
+
+- **Autonomia Total para Personas con Discapacidad Visual:** Es la primera suite integral de mantenimiento, diagnostico y forense para Windows con **sintesis vocal neuronal 100 % offline integrada de serie (`Vesna / Sherpa-ONNX`)**. Cada boton, estado, alerta, diagnostico y guia se narra en tiempo real, eliminando barreras de accesibilidad sin depender de internet ni de lectores externos.
+- **Puente contra la Brecha Digital (De Usuario Basico a Ingeniero):**
+  - *Para usuarios principiantes y alfabetizacion digital:* Cada herramienta incluye explicaciones pedagógicas claras, lectura vocal guiada, **Guia Interactiva de 18 modulos**, **410 preguntas frecuentes** y **Modo Simulacion (Seguro)** activado por defecto para aprender sin riesgo alguno.
+  - *Para tecnicos avanzados, administradores IT y peritos forenses:* Acceso nativo `Win32 / WMI / CIM`, escaneo fisico `raw` (`unsafe`) de sectores con analisis MFT y *File Carving*, verificacion de firmas *Authenticode*, particionado transaccional GPT/MBR, reportes ejecutivos PDF y automatizacion CLI desatendida (`--silent`).
+- **Alcance Global en 10 Idiomas en Vivo (incluido RTL):** Traduccion instantanea sin reiniciar en **Espanol, Catala, English, Portugues, Italiano, Francais, 中文, हिन्दी, العربية (RTL) y Русский**.
+
+### Comparativa frente a Suites Tradicionales
+
+| Caracteristica Clave | Suites Tradicionales | Master Commander v1.0.0 |
+| :--- | :---: | :---: |
+| **Voz Neuronal Offline Integrada (Discapacidad Visual)** | No | **Si (`Vesna Sherpa-ONNX` 100% local)** |
+| **10 Idiomas en Vivo sin Reiniciar (con Soporte RTL)** | Parcial / Requiere reinicio | **Si (10 idiomas instantaneos)** |
+| **Modo Simulacion Seguro por Defecto (Aprendizaje)** | No | **Si (Vista previa sin modificar disco/registro)** |
+| **Recuperacion Forense Raw (`MFT + File Carving`)** | De pago / Herramienta aparte | **Si (Integrado con vista previa en memoria)** |
+| **Privacidad Absoluta (`Zero-Telemetry / Offline`)** | Recopilan telemetria / Ads | **100% Local, sin anuncios ni nube** |
+
+---
 ## Descargas Oficiales (v1.0.0 — Windows 10 / 11 x64)
 
 | Paquete Oficial | Descripcion | Descarga Directa |
@@ -141,6 +162,36 @@ Master Commander traduce dinamicamente toda su interfaz en tiempo real sin reini
 - **Modo Simulación (Seguro) Activado de Fábrica:** Permite probar todas las herramientas sin modificar archivos ni registros hasta desactivar explícitamente la casilla de seguridad.
 
 ---
+## Barra de Control Rapido Inferior (13 Herramientas de Acceso Inmediato)
+
+Ademas de las 33 herramientas principales, la barra inferior integra 13 controles directos con lectura vocal y ayuda contextual:
+
+| Control | Funcion Directa | Control | Funcion Directa |
+| :--- | :--- | :--- | :--- |
+| **`🎛️` Widgets HUD** | Activa/gestiona los 3 monitores flotantes (Anillos, Barra y ECG). | **`⬇` Actualizar** | Verifica nuevas versiones oficiales en GitHub Releases. |
+| **`🔧` Soporte** | Centro de asistencia oficial de SNK Pro Developments. | **`⚙️` Configuracion** | Personaliza colores HUD, botones visibles y tareas automaticas. |
+| **`📖` Manual PDF** | Genera y abre la guia completa del sistema en PDF (`QuestPDF`). | **`🖥️` Consolas** | Abre terminales `CMD` y `PowerShell` con privilegios elevados. |
+| **`🧭` Guia 18 Modulos** | Recorrido interactivo paso a paso para usuarios nuevos y avanzados. | **`🎨` SKINS** | Selector instantaneo entre los 6 temas visuales HUD. |
+| **`🌐` 10 Idiomas** | Cambio en caliente entre los 10 idiomas con sus 10 banderas. | **`🤖` Voz Vesna** | Activa/silencia la narracion neuronal y ajusta velocidad/volumen. |
+| **`ⓘ` LEEME** | Visor tecnico rapido con atajos de teclado y arquitectura. | **`?` Tutorial / Apoyo** | Ayuda interactiva en vivo y opciones de apoyo comunitario. |
+
+---
+
+## Estructura de la Solucion (3 Proyectos Nativo x64 — 52 Archivos)
+
+| Proyecto | Tecnologia | Responsabilidad Tecnica |
+| :--- | :--- | :--- |
+| **`MasterCommander`** | `.NET 9.0 WPF / C# / Win32 / Unsafe` | Nucleo central: consola principal, 33 modulos, motor forense MFT/Carving, 3 widgets HUD, gestor de idiomas y voz neuronal Vesna (`Sherpa-ONNX`). |
+| **`MasterCommander.Installer`** | `.NET 9.0 WPF x64` | Instalador grafico autocontenido con auto-elevacion UAC, descompresion de recursos, accesos directos y registro en Windows. |
+| **`MasterCommander.Uninstaller`** | `.NET 9.0 WPF x64` | Desinstalador dedicado con eliminacion limpia de binarios, entradas de registro y borrado opcional de logs y configuracion. |
+
+### Capas de Blindaje y Seguridad por Diseno
+
+- **Zero-Injection PowerShell (`-EncodedCommand Base64`):** Todos los comandos administrativos se serializan en UTF-16LE Base64, eliminando riesgos por comillas o caracteres especiales en rutas.
+- **Escudos Anti-Destruccion:** Listas negras de carpetas criticas del sistema operativo, proteccion de procesos/servicios del kernel contra cierres accidentales (anti-BSOD) y bloqueo de formateo sobre la unidad del sistema.
+- **Ofuscacion de Produccion (`Obfuscar`):** Proteccion de simbolos en compilacion Release x64 junto con verificacion criptografica `SHA-256`.
+
+---
 ## Arquitectura del Ecosistema (`.NET 9.0 WPF x64`)
 
 ```mermaid
@@ -176,3 +227,6 @@ flowchart TD
 *Ingenieria de Software Nativo para Windows • Master Commander v1.0.0*
 
 </div>
+
+
+
