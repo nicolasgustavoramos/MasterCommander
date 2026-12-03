@@ -549,3 +549,78 @@ if (dlEl) dlEl.textContent = tot.toLocaleString();
     }
   });
 })();
+var TOOLTIP_HELP = {
+  autopiloto: "Auto-Piloto: Ejecuta secuencialmente las 5 fases de mantenimiento (Papelera, Temporales, DNS, Navegadores y Logs) calculando el espacio total liberado.",
+  diagnostico: "Diagnostico Global: Audita salud SMART de discos, memoria RAM, tiempo activo, Windows Defender, Firewall y latencia de red.",
+  hardware: "Visor de Hardware Completo: Inspecciona 8 categorias WMI/CIM incluyendo CPU, zocalos RAM, GPU, placa base, TPM 2.0 y BIOS.",
+  ping: "Estado de Conexion y Ping: Mide latencia minima, media y maxima, Jitter, perdida de paquetes e IP publica en tiempo real.",
+  speedtest: "Test de Velocidad: Realiza una prueba real en memoria de bajada y subida contra los servidores edge de Cloudflare.",
+  battery: "Reporte de Bateria: Analiza capacidad de diseno frente a capacidad actual en mWh, ciclos de carga y porcentaje de desgaste.",
+  restauraciones: "Gestor de Restauraciones: Crea, lista y administra puntos de restauracion VSS de Windows sin limite de 24 horas.",
+  backup_reg: "Back Up de Registros: Exporta e importa copias de seguridad de las ramas HKLM, HKCU, HKCR y HKU del Registro de Windows.",
+  backups_dir: "Carpeta Backups: Abre directamente en el Explorador de Windows el directorio donde se guardan tus copias de seguridad.",
+  recuperador: "Recuperador Forense de Archivos: Escanea Papelera ($I), registros eliminados de la MFT NTFS y sectores fisicos raw mediante File Carving.",
+  limpieza: "Limpieza Profunda: Elimina archivos temporales de usuario y sistema, vacia la Papelera y libera hiberfil.sys de forma segura.",
+  caches: "Limpiar Caches Ocultas: Purga las bases de datos de miniaturas thumbcache, iconcache y la cache de resolucion DNS.",
+  navegadores: "Limpiar Navegadores: Limpia caches multi-perfil en Chrome, Edge, Brave, Opera, Vivaldi y Firefox sin borrar tus contrasenas.",
+  duplicados: "Buscador de Duplicados: Detecta archivos identicos comparando tamano exacto y huella hash MD5 preservando siempre el original.",
+  desinstalador: "Desinstalador de Programas: Inventaria software instalado e incluye modo Destruccion Forzada para programas corruptos.",
+  bloatware: "Eliminador de Bloatware: Desinstala aplicaciones preinstaladas innecesarias protegiendo los 21 componentes esenciales de Windows.",
+  procesos: "Gestor de Procesos: Muestra procesos activos, consumo de RAM e hilos con escudo anti-BSOD para procesos criticos.",
+  servicios: "Gestor de Servicios: Permite iniciar, detener, reiniciar y cambiar el tipo de arranque de los servicios Win32 de Windows.",
+  inicio: "Gestor de Inicio y Tareas: Audita y controla programas en claves Run, StartupApproved y Tareas Programadas.",
+  analizador_inicio: "Analizador de Inicio: Detecta entradas huerfanas, rutas rotas y cuellos de botella en el arranque de Windows.",
+  optimizar: "Optimizar Disco (SSD/HDD): Ejecuta TRIM nativo en unidades NVMe/SSD y desfragmentacion inteligente en discos mecanicos HDD."
+};
+Object.assign(TOOLTIP_HELP, {
+  modulo_red: "Modulo de Red: Gestiona adaptadores Ethernet y Wi-Fi con cambio instantaneo de DNS (Cloudflare, Quad9, Google, OpenDNS).",
+  reparar_red: "Reparar Red Total: Ejecuta reinicio completo de Winsock, pila TCP/IP, limpieza ARP y renovacion DHCP.",
+  traceroute: "Trazador de Rutas: Analiza cada salto de red (hop) hasta el destino midiendo latencia y perdida por nodo.",
+  puertos: "Gestor de Puertos: Inspecciona conexiones TCP/UDP abiertas, verifica firmas digitales Authenticode y bloquea en Firewall.",
+  seguridad: "Escaneo de Seguridad: Verifica estado de Microsoft Defender, actualiza firmas antimalware y lanza escaneo rapido.",
+  auditor: "Auditor Firewall y Updates: Evalua la puntuacion de seguridad del sistema revisando Firewall, UAC, SmartScreen y actualizaciones.",
+  reparar_sfc: "Reparar Sistema (SFC/DISM): Verifica y restaura archivos protegidos del sistema operativo Windows mediante DISM y SFC.",
+  drivers: "Actualizador de Drivers: Inventaria controladores Plug and Play, detecta dispositivos con error y crea copias de seguridad.",
+  cazador: "Cazador de Archivos: Localiza ultrarrapidamente archivos pesados agrupados por categoria para liberar espacio.",
+  formateo: "Formateo de Unidades: Formatea unidades externas en NTFS, exFAT o FAT32 con bloqueo de seguridad sobre el disco del sistema.",
+  particiones: "Gestor de Particiones: Visualiza discos GPT/MBR con grafico circular vectorial y cola transaccional de operaciones.",
+  programador: "Programador de Tareas: Crea tareas programadas nativas en Windows para ejecutar mantenimientos silenciosos (--silent).",
+  exportar: "Exportar Reporte (TXT/PDF): Genera un informe ejecutivo profesional en formato PDF (QuestPDF) y texto plano en /Logs.",
+  historial: "Historial de Reportes: Examina todos los informes PDF y TXT generados anteriormente con vista previa integrada.",
+  logs_dir: "Carpeta Logs: Abre directamente en el Explorador de Windows el directorio donde se almacenan los reportes.",
+  masterlog: "Visor MasterLog: Analiza la bitacora forense MasterCommander_Log.txt con filtrado por nivel de severidad.",
+  faq: "Preguntas Frecuentes (410): Abre la enciclopedia interactiva con 410 preguntas y respuestas sobre Windows y la suite.",
+  disclaimer: "Terminos Legales y Disclaimer: Muestra el acuerdo de licencia y exencion de responsabilidad de SNK Pro Developments.",
+  widgets: "Widgets HUD Flotantes: Activa los 3 monitores de escritorio (Anillos HUD, Barra Superior y Osciloscopio ECG).",
+  soporte: "Soporte Tecnico: Abre el centro de contacto y enlaces oficiales de SNK Pro Developments.",
+  manual_pdf: "Manual Integral PDF: Genera y abre la guia completa de usuario de Master Commander en formato PDF.",
+  guia: "Guia Interactiva: Inicia el recorrido guiado paso a paso por los 18 modulos principales de la aplicacion.",
+  idioma_sim: "Selector de 10 Idiomas: Traduce instantaneamente toda la interfaz a 10 idiomas distintos.",
+  leeme: "Visor LEEME: Muestra la documentacion tecnica rapida de uso y atajos de teclado.",
+  update: "Buscar Actualizaciones: Comprueba en GitHub Releases si existe una nueva version oficial disponible.",
+  config: "Configuracion Avanzada: Permite personalizar colores HUD, botones visibles en el menu y tareas automaticas.",
+  consolas: "Consolas Administrativas: Abre simbolos del sistema CMD o PowerShell con privilegios elevados.",
+  tutorial: "Tutorial Interactivo: Muestra la ayuda contextual sobre el funcionamiento de la consola y el Modo Simulacion.",
+  donaciones: "Apoyo al Proyecto: Muestra las opciones para apoyar el desarrollo continuo de Master Commander."
+});
+
+setTimeout(function () {
+  document.querySelectorAll("[data-action]").forEach(function (el) {
+    var act = el.getAttribute("data-action");
+    if (TOOLTIP_HELP[act]) {
+      el.setAttribute("title", TOOLTIP_HELP[act]);
+      el.setAttribute("aria-label", TOOLTIP_HELP[act]);
+    }
+  });
+  var navTips = {
+    "#simulador": "Abre el Simulador Interactivo idéntico a la ventana principal de Master Commander con 33 herramientas.",
+    "#arsenal": "Explora las 7 secciones y 33 herramientas nativas organizadas por especialidad tecnica.",
+    "#multimedia": "Visualiza las capturas de interfaz Cypher Matrix HUD y amplia cada pantalla en alta definicion.",
+    "#enciclopedia": "Accede a la auditoria de los 52 archivos de codigo fuente, Tesis, Manual, Diagramas Mermaid y Seguridad.",
+    "#descargas": "Descarga el Instalador Oficial Setup.exe, la Version Portable .zip o el ejecutable principal x64."
+  };
+  Object.keys(navTips).forEach(function (href) {
+    var a = document.querySelector('.nav-links a[href="' + href + '"]');
+    if (a) { a.setAttribute("title", navTips[href]); a.setAttribute("aria-label", navTips[href]); }
+  });
+}, 450);

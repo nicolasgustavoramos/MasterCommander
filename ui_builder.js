@@ -59,10 +59,11 @@
   }
   var encMount = document.getElementById("enciclopedia-mount");
   if (encMount) {
-    var d1 = "flowchart TD\nSetup[MasterCommander_Setup_v1.0.0_x64.exe] --> App[MasterCommander.exe .NET 9 WPF]\nSetup --> Uninst[Uninstall_MasterCommander.exe]\nApp --> Welcome[WelcomeWindow + Video + Legal]\nWelcome --> Guide[QuickGuideWindow 18 Modulos]\nGuide --> Main[MainWindow 33 Herramientas]\nMain --> Forense[FileRecovery MFT + Carving]\nMain --> Voice[Vesna Sherpa-ONNX 10 Idiomas]";
-    var d2 = "sequenceDiagram\nactor User\nUser->>MainWindow: Clic en Modulo\nalt Modo Simulacion ON\nMainWindow-->>User: Vista previa sin cambios\nelse Modo Real ON\nMainWindow->>Semaphore: AdquirirTurno\nMainWindow->>PowerShell: EncodedCommand Base64\nPowerShell-->>MainWindow: Telemetria en vivo\nMainWindow->>Vesna: Sintesis Vocal Offline\nend";
-    var d3 = "flowchart LR\nDisk[PhysicalDriveX Raw I/O] --> Recycle[Papelera $I]\nDisk --> MFT[Registros FILE0 NTFS]\nDisk --> Carving[25+ Firmas Magicas]\nRecycle --> Mem[Preview en Memoria]\nMFT --> Mem\nCarving --> Mem\nMem --> Safe[Restauracion en Unidad Segura]";
-    var d4 = "flowchart TD\nGuard[Capas de Seguridad] --> UAC[Auto-Elevacion UAC]\nGuard --> B64[PowerShell Base64 Anti-Inyeccion]\nGuard --> AntiBSOD[Escudo Procesos/Servicios Criticos]\nGuard --> SysDrive[Bloqueo Formateo Unidad Sistema]\nGuard --> Obf[Obfuscar Release x64]";
+    var nl = String.fromCharCode(10);
+    var d1 = ["flowchart TD", "Setup[MasterCommander_Setup_v1.0.0_x64.exe] --> App[MasterCommander.exe .NET 9 WPF]", "Setup --> Uninst[Uninstall_MasterCommander.exe]", "App --> Welcome[WelcomeWindow + Video + Legal]", "Welcome --> Guide[QuickGuideWindow 18 Modulos]", "Guide --> Main[MainWindow 33 Herramientas]", "Main --> Forense[FileRecovery MFT + Carving]", "Main --> Voice[Vesna Sherpa-ONNX 10 Idiomas]"].join(nl);
+    var d2 = ["sequenceDiagram", "actor User", "User->>MainWindow: Clic en Modulo", "alt Modo Simulacion ON", "MainWindow-->>User: Vista previa sin cambios", "else Modo Real ON", "MainWindow->>Semaphore: AdquirirTurno", "MainWindow->>PowerShell: EncodedCommand Base64", "PowerShell-->>MainWindow: Telemetria en vivo", "MainWindow->>Vesna: Sintesis Vocal Offline", "end"].join(nl);
+    var d3 = ["flowchart LR", "Disk[PhysicalDriveX Raw I/O] --> Recycle[Papelera $I]", "Disk --> MFT[Registros FILE0 NTFS]", "Disk --> Carving[25+ Firmas Magicas]", "Recycle --> Mem[Preview en Memoria]", "MFT --> Mem", "Carving --> Mem", "Mem --> Safe[Restauracion en Unidad Segura]"].join(nl);
+    var d4 = ["flowchart TD", "Guard[Capas de Seguridad] --> UAC[Auto-Elevacion UAC]", "Guard --> B64[PowerShell Base64 Anti-Inyeccion]", "Guard --> AntiBSOD[Escudo Procesos/Servicios Criticos]", "Guard --> SysDrive[Bloqueo Formateo Unidad Sistema]", "Guard --> Obf[Obfuscar Release x64]"].join(nl);
 
     encMount.innerHTML =
       '<div class="section-header"><span class="section-kicker">// AUDITORIA FORENSE DEL 100% DE LOS 52 ARCHIVOS</span><h2>Enciclopedia Tecnica, Codigo Fuente y Arquitectura</h2><p>Explora el arbol completo de los 3 proyectos, tesis, manual operativo, 4 diagramas de arquitectura y auditoria.</p></div>' +
@@ -85,4 +86,5 @@
     footMount.innerHTML = '<div class="container footer-grid"><div class="footer-brand"><img src="assets/img/logo.png" alt="SNK" class="footer-snk-logo" /><div><strong>SNK Pro Developments © 2026</strong><p>Ingenieria de Software Nativo para Windows • Master Commander v1.0.0</p></div></div><div class="footer-links"><a href="' + ghBase + '" target="_blank">Repositorio GitHub</a><a href="' + ghBase + s + 'releases" target="_blank">Releases Oficiales</a><a href="' + ghBase + s + 'issues" target="_blank">Soporte e Issues</a></div></div>';
   }
 };
+
 
