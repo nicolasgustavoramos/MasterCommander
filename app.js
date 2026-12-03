@@ -756,3 +756,38 @@ window.renderEncyclopedia = function () {
   drawCards("manual-content-container", window.MC_DATA_UI && window.MC_DATA_UI.manualCards);
   drawCards("audit-content-container", window.MC_DATA_CODE && window.MC_DATA_CODE.auditCards);
 })();
+(function fixEncyclopediaTabsAndDiagrams() {
+  function drawSvgDiagrams() {
+    var host = document.querySelector("#tab-diagrams .diagrams-grid");
+    if (!host) return;
+    function box(x, y, w, h, t1, t2) {
+      return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="6" fill="#07120B" stroke="#00FF41" stroke-width="1.6"/>' +
+             '<text x="' + (x + w / 2) + '" y="' + (y + (t2 ? 22 : 28)) + '" fill="#00FF41" font-family="Consolas,monospace" font-size="12" font-weight="bold" text-anchor="middle">' + t1 + '</text>' +
+             (t2 ? '<text x="' + (x + w / 2) + '" y="' + (y + 39) + '" fill="#8CB898" font-family="Consolas,monospace" font-size="10.5" text-anchor="middle">' + t2 + '</text>' : '');
+    }
+    function arrow(x1, y1, x2, y2) {
+      return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="#00FF41" stroke-width="1.6"/><polygon points="' + x2 + ',' + y2 + ' ' + (x2 - 5) + ',' + (y2 - 8) + ' ' + (x2 + 5) + ',' + (y2 - 8) + '" fill="#00FF41"/>';
+    }
+    var s1 = '<svg viewBox="0 0 760 250" width="100%">' + box(240,10,280,48,"MasterCommander_Setup_v1.0.0_x64.exe","Instalador WPF con Auto-Elevación UAC") + arrow(320,58,190,95) + arrow(440,58,570,95) + box(40,95,300,48,"MasterCommander.exe (.NET 9 WPF)","Consola Central + 33 Herramientas") + box(430,95,280,48,"Uninstall_MasterCommander.exe","Asistente Cypher HUD") + arrow(120,143,120,185) + arrow(260,143,410,185) + box(20,185,210,48,"FileRecoveryWindow","Unsafe Raw + MFT + Carving") + box(260,185,230,48,"Vesna AI (Sherpa-ONNX)","Síntesis Vocal 100% Offline") + box(515,185,225,48,"3 Widgets HUD + 10 Idiomas","Anillos / Barra / ECG + RTL") + '</svg>';
+    var s2 = '<svg viewBox="0 0 760 210" width="100%">' + box(20,20,150,48,"Usuario / Teclado","Clic o F1 / F5") + arrow(170,44,230,44) + box(230,20,190,48,"MainWindow (Semaphore)","Control Turno Único") + arrow(420,44,490,44) + box(490,10,245,44,"Modo Simulación ON","Vista Previa Segura Sin Cambios") + box(490,74,245,48,"Modo Real: PowerShell Base64","-EncodedCommand Anti-Inyección") + arrow(612,122,612,152) + box(490,152,245,46,"Telemetría + Voz Vesna","Reporte QuestPDF en /Logs") + '</svg>';
+    var s3 = '<svg viewBox="0 0 760 190" width="100%">' + box(15,65,175,54,"\\\\.\\PhysicalDriveX","Lectura Raw Unsafe I/O") + arrow(190,92,245,92) + box(245,10,210,44,"1. Papelera ($I / $R)","Metadatos y Ruta Original") + box(245,68,210,44,"2. Registros FILE0 MFT","Entradas Borradas NTFS") + box(245,126,210,44,"3. File Carving Binario","+25 Firmas Mágicas") + arrow(455,92,515,92) + box(515,65,225,54,"Preview RAM & Unidad Segura","Bloqueo Anti-Sobrescritura") + '</svg>';
+    var s4 = '<svg viewBox="0 0 760 180" width="100%">' + box(255,10,250,44,"5 Capas de Blindaje Nativo","Seguridad por Diseño x64") + box(15,95,165,54,"Auto-Elevación UAC","Privilegios Admin") + box(195,95,180,54,"PowerShell Base64","Cero Inyección") + box(390,95,175,54,"Escudo Anti-BSOD","Protección Kernel") + box(580,95,165,54,"Bloqueo Disco SO","Obfuscar + SHA-256") + '</svg>';
+    host.innerHTML =
+      '<div class="diagram-card"><h3>1. Arquitectura Global del Ecosistema (.NET 9.0 WPF x64)</h3>' + s1 + '</div>' +
+      '<div class="diagram-card"><h3>2. Flujo de Ejecución Segura, Turnos y Voz Vesna</h3>' + s2 + '</div>' +
+      '<div class="diagram-card"><h3>3. Pipeline Forense MFT NTFS + File Carving Raw</h3>' + s3 + '</div>' +
+      '<div class="diagram-card"><h3>4. Capas de Blindaje y Seguridad Nativa</h3>' + s4 + '</div>';
+  }
+
+  document.addEventListener("click", function (e) {
+    var tab = e.target.closest(".enc-tab");
+    if (!tab) return;
+    document.querySelectorAll(".enc-tab").forEach(function (t) { t.classList.remove("active"); });
+    document.querySelectorAll(".enc-panel").forEach(function (p) { p.classList.remove("active"); });
+    tab.classList.add("active");
+    var targetId = tab.getAttribute("data-tab");
+    var panel = document.getElementById(targetId);
+    if (panel) panel.classList.add("active");
+    if (targetId === "tab-diagrams") drawSvgDiagrams();
+  });
+})();
