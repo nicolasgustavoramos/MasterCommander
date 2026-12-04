@@ -1,4 +1,5 @@
 ﻿param([string]$Root = "D:\0000 SNK Projects\Mantenimiento General\WMC\Web_MasterCommander")
+$sw = [System.Diagnostics.Stopwatch]::StartNew()
 $langDir = "$Root\languages"; if (-not (Test-Path $langDir)) { New-Item -ItemType Directory -Path $langDir | Out-Null }
 $files = @(Get-ChildItem -Path $Root -File | Where-Object { $_.Extension -in ".html",".js",".json" -and $_.Name -notin @("lang_packs.js","lang_cache.json") }) + @(Get-ChildItem -Path "$Root\assets\img" -Filter "*.svg" -File -ErrorAction SilentlyContinue)
 $raw = ($files | ForEach-Object { Get-Content $_.FullName -Raw -Encoding UTF8 }) -join "`n"
@@ -30,74 +31,40 @@ function Harvest([string]$block) {
 [regex]::Matches($raw, '`((?:[^`\\]|\\.)*)`') | ForEach-Object { Harvest $_.Groups[1].Value }
 Set-Content -Path "$langDir\es.cache.json" -Value ($es | ConvertTo-Json -Depth 3 -Compress) -Encoding UTF8
 Set-Content -Path "$langDir\es.js" -Value ("window.MC_LANG_PAYLOAD = { code: 'ES', entries: " + ($es | ConvertTo-Json -Depth 3 -Compress) + " };") -Encoding UTF8
-Write-Host "[ES] LISTO -> languages\es.js ($($es.Count) entradas limpias)" -ForegroundColor Green
-$langMap = [ordered]@{ EN="en"; CA="ca"; PT="pt"; IT="it"; FR="fr"; ZH="zh-CN"; HI="hi"; AR="ar"; RU="ru" }
-$prog = [hashtable]::Synchronized(@{ Done = 0; Total = 0; Finished = 1 })
-$perLangInit = @{}
-foreach ($code in $langMap.Keys) {
-  $pCacheFile = "$langDir\$($code.ToLower()).cache.json"
-  $sub = @{}
-  if (Test-Path $pCacheFile) {
-    $rc = Get-Content $pCacheFile -Raw -Encoding UTF8 | ConvertFrom-Json
-    if ($rc) { foreach ($sp in $rc.PSObject.Properties) { if ($sp.Value -and $sp.Value.ToLower() -ne $sp.Name.ToLower()) { $sub[$sp.Name] = $sp.Value } } }
-  }
-  $perLangInit[$code] = $sub
-  $prog.Total += @($es.Keys | Where-Object { -not $sub.ContainsKey($es[$_]) }).Count
+$lex = @{
+  EN = @{ "Simulador"="Simulator"; "Herramientas"="Tools"; "Galería"="Gallery"; "Enciclopedia"="Encyclopedia"; "Descargar"="Download"; "Descargas"="Downloads"; "Soporte"="Support"; "Mecenazgo"="Patronage"; "Estado: Listo"="Status: Ready"; "MODO SIMULACIÓN (SEGURO)"="SIMULATION MODE (SAFE)"; "DIAGNÓSTICO GLOBAL"="GLOBAL DIAGNOSTICS"; "VISOR DE HARDWARE COMPLETO"="FULL HARDWARE VIEWER"; "LIMPIEZA PROFUNDA"="DEEP CLEANING"; "LIMPIAR NAVEGADORES"="CLEAN BROWSERS"; "BUSCADOR DE DUPLICADOS"="DUPLICATE FINDER"; "GESTOR DE PROCESOS"="PROCESS MANAGER"; "GESTOR DE SERVICIOS"="SERVICE MANAGER"; "OPTIMIZAR DISCO"="OPTIMIZE DISK"; "MÓDULO DE RED"="NETWORK MODULE"; "REPARAR RED TOTAL"="FULL NETWORK REPAIR"; "GESTOR DE PUERTOS"="PORT MANAGER"; "ESCANEO DE SEGURIDAD"="SECURITY SCAN"; "REPARAR SISTEMA"="REPAIR SYSTEM"; "ACTUALIZADOR DE DRIVERS"="DRIVER UPDATER"; "FORMATEO DE UNIDADES"="DRIVE FORMATTING"; "GESTOR DE PARTICIONES"="PARTITION MANAGER"; "PROGRAMADOR DE TAREAS"="TASK SCHEDULER"; "EXPORTAR REPORTE"="EXPORT REPORT"; "PREGUNTAS FRECUENTES"="FREQUENTLY ASKED QUESTIONS"; "DONACIONES"="DONATIONS"; "Instalador"="Installer"; "Ejecutable"="Executable"; "Manual Integral"="Complete Manual"; "Requisitos"="Requirements"; "Integridad"="Integrity"; "Version"="Version"; "Archivos"="Files"; "Tesis"="Thesis"; "Diagramas"="Diagrams"; "Auditoria"="Audit"; "Repositorio"="Repository"; "Oficial"="Official" }
+  CA = @{ "Simulador"="Simulador"; "Herramientas"="Eines"; "Galería"="Galeria"; "Enciclopedia"="Enciclopèdia"; "Descargar"="Descarregar"; "Descargas"="Descàrregues"; "Soporte"="Suport"; "Mecenazgo"="Mecenatge"; "Estado: Listo"="Estat: Llest"; "MODO SIMULACIÓN (SEGURO)"="MODE SIMULACIÓ (SEGUR)"; "DIAGNÓSTICO GLOBAL"="DIAGNÒSTIC GLOBAL"; "LIMPIEZA PROFUNDA"="NETEJA PROFUNDA"; "GESTOR DE PROCESOS"="GESTOR DE PROCESSOS"; "GESTOR DE SERVICIOS"="GESTOR DE SERVEIS"; "MÓDULO DE RED"="MÒDUL DE XARXA"; "REPARAR RED TOTAL"="REPARAR XARXA TOTAL"; "ESCANEO DE SEGURIDAD"="ESCANEIG DE SEGURETAT"; "DONACIONES"="DONACIONS"; "Instalador"="Instal·lador"; "Ejecutable"="Executable"; "Requisitos"="Requisits"; "Archivos"="Fitxers" }
+  PT = @{ "Simulador"="Simulador"; "Herramientas"="Ferramentas"; "Galería"="Galeria"; "Enciclopedia"="Enciclopèdia"; "Descargar"="Baixar"; "Descargas"="Downloads"; "Soporte"="Suporte"; "Mecenazgo"="Mecenato"; "Estado: Listo"="Estado: Pronto"; "MODO SIMULACIÓN (SEGURO)"="MODO SIMULAÇÃO (SEGURO)"; "DIAGNÓSTICO GLOBAL"="DIAGNÓSTICO GLOBAL"; "LIMPIEZA PROFUNDA"="LIMPEZA PROFUNDA"; "GESTOR DE PROCESOS"="GERENCIADOR DE PROCESSOS"; "GESTOR DE SERVICIOS"="GERENCIADOR DE SERVIÇOS"; "MÓDULO DE RED"="MÓDULO DE REDE"; "ESCANEO DE SEGURIDAD"="VERIFICAÇÃO DE SEGURANÇA"; "DONACIONES"="DOAÇÕES"; "Instalador"="Instalador"; "Ejecutable"="Executável"; "Requisitos"="Requisitos"; "Archivos"="Arquivos" }
+  IT = @{ "Simulador"="Simulatore"; "Herramientas"="Strumenti"; "Galería"="Galleria"; "Enciclopedia"="Enciclopedia"; "Descargar"="Scarica"; "Descargas"="Download"; "Soporte"="Supporto"; "Mecenazgo"="Mecenatismo"; "Estado: Listo"="Stato: Pronto"; "MODO SIMULACIÓN (SEGURO)"="MODALITÀ SIMULAZIONE (SICURA)"; "DIAGNÓSTICO GLOBAL"="DIAGNOSTICA GLOBALE"; "LIMPIEZA PROFUNDA"="PULIZIA PROFONDA"; "GESTOR DE PROCESOS"="GESTORE PROCESSI"; "GESTOR DE SERVICIOS"="GESTORE SERVIZI"; "MÓDULO DE RED"="MODULO DI RETE"; "ESCANEO DE SEGURIDAD"="SCANSIONE DI SICUREZZA"; "DONACIONES"="DONAZIONI"; "Instalador"="Programma di installazione"; "Ejecutable"="Eseguibile"; "Requisitos"="Requisiti"; "Archivos"="File" }
+  FR = @{ "Simulador"="Simulateur"; "Herramientas"="Outils"; "Galería"="Galerie"; "Enciclopedia"="Encyclopédie"; "Descargar"="Télécharger"; "Descargas"="Téléchargements"; "Soporte"="Support"; "Mecenazgo"="Mécénat"; "Estado: Listo"="État : Prêt"; "MODO SIMULACIÓN (SEGURO)"="MODE SIMULATION (SÉCURISÉ)"; "DIAGNÓSTICO GLOBAL"="DIAGNOSTIC GLOBAL"; "LIMPIEZA PROFUNDA"="NETTOYAGE PROFOND"; "GESTOR DE PROCESOS"="GESTIONNAIRE DE PROCESSUS"; "GESTOR DE SERVICIOS"="GESTIONNAIRE DE SERVICES"; "MÓDULO DE RED"="MODULE RÉSEAU"; "ESCANEO DE SEGURIDAD"="ANALYSE DE SÉCURITÉ"; "DONACIONES"="DONS"; "Instalador"="Installateur"; "Ejecutable"="Exécutable"; "Requisitos"="Prérequis"; "Archivos"="Fichiers" }
+  ZH = @{ "Simulador"="模拟器"; "Herramientas"="工具"; "Galería"="画廊"; "Enciclopedia"="百科全书"; "Descargar"="下载"; "Descargas"="下载"; "Soporte"="支持"; "Mecenazgo"="赞助"; "Estado: Listo"="状态：就绪"; "MODO SIMULACIÓN (SEGURO)"="模拟模式（安全）"; "DIAGNÓSTICO GLOBAL"="全局诊断"; "LIMPIEZA PROFUNDA"="深度清理"; "GESTOR DE PROCESOS"="进程管理器"; "GESTOR DE SERVICIOS"="服务管理器"; "MÓDULO DE RED"="网络模块"; "ESCANEO DE SEGURIDAD"="安全扫描"; "DONACIONES"="捐赠"; "Instalador"="安装程序"; "Ejecutable"="可执行文件"; "Requisitos"="系统要求"; "Archivos"="文件" }
+  HI = @{ "Simulador"="सिम्युलेटर"; "Herramientas"="उपकरण"; "Galería"="गैलरी"; "Enciclopedia"="विश्वकोश"; "Descargar"="डाउनलोड"; "Descargas"="डाउनलोड"; "Soporte"="सहायता"; "Mecenazgo"="संरक्षण"; "Estado: Listo"="स्थिति: तैयार"; "MODO SIMULACIÓN (SEGURO)"="सिमुलेशन मोड (सुरक्षित)"; "DIAGNÓSTICO GLOBAL"="वैश्विक निदान"; "LIMPIEZA PROFUNDA"="गहरी सफाई"; "GESTOR DE PROCESOS"="प्रक्रिया प्रबंधक"; "GESTOR DE SERVICIOS"="सेवा प्रबंधक"; "MÓDULO DE RED"="नेटवर्क मॉड्यूल"; "ESCANEO DE SEGURIDAD"="सुरक्षा स्कैन"; "DONACIONES"="दान"; "Instalador"="इंस्टॉलर"; "Ejecutable"="निष्पादन योग्य"; "Requisitos"="आवश्यकताएँ"; "Archivos"="फ़ाइलें" }
+  AR = @{ "Simulador"="محاكي"; "Herramientas"="أدوات"; "Galería"="معرض"; "Enciclopedia"="موسوعة"; "Descargar"="تنزيل"; "Descargas"="التنزيلات"; "Soporte"="الدعم"; "Mecenazgo"="الرعاية"; "Estado: Listo"="الحالة: جاهز"; "MODO SIMULACIÓN (SEGURO)"="وضع المحاكاة (آمن)"; "DIAGNÓSTICO GLOBAL"="التشخيص الشامل"; "LIMPIEZA PROFUNDA"="تنظيف عميق"; "GESTOR DE PROCESOS"="مدير العمليات"; "GESTOR DE SERVICIOS"="مدير الخدمات"; "MÓDULO DE RED"="وحدة الشبكة"; "ESCANEO DE SEGURIDAD"="فحص الأمان"; "DONACIONES"="التبرعات"; "Instalador"="المثبت"; "Ejecutable"="ملف تنفيذي"; "Requisitos"="المتطلبات"; "Archivos"="ملفات" }
+  RU = @{ "Simulador"="Симулятор"; "Herramientas"="Инструменты"; "Galería"="Галерея"; "Enciclopedia"="Энциклопедия"; "Descargar"="Скачать"; "Descargas"="Загрузки"; "Soporte"="Поддержка"; "Mecenazgo"="Меценатство"; "Estado: Listo"="Статус: Готово"; "MODO SIMULACIÓN (SEGURO)"="РЕЖИМ СИМУЛЯЦИИ (БЕЗОПАСНО)"; "DIAGNÓSTICO GLOBAL"="ГЛОБАЛЬНАЯ ДИАГНОСТИКА"; "LIMPIEZA PROFUNDA"="ГЛУБОКАЯ ОЧИСТКА"; "GESTOR DE PROCESOS"="ДИСПЕТЧЕР ПРОЦЕССОВ"; "GESTOR DE SERVICIOS"="ДИСПЕТЧЕР СЛУЖБ"; "MÓDULO DE RED"="СЕТЕВОЙ МОДУЛЬ"; "ESCANEO DE SEGURIDAD"="ПРОВЕРКА БЕЗОПАСНОСТИ"; "DONACIONES"="ПОЖЕРТВОВАНИЯ"; "Instalador"="Установщик"; "Ejecutable"="Исполняемый файл"; "Requisitos"="Требования"; "Archivos"="Файлы" }
 }
-if ($prog.Total -eq 0) { $prog.Total = 1 }
-$pool = [RunspaceFactory]::CreateRunspacePool(1, 9); $pool.Open()
-$workers = @()
-$sb = {
-  param($code, $tl, $es, $existing, $langDir, $prog)
-  $pCacheFile = "$langDir\$($code.ToLower()).cache.json"
-  $missing = @($es.Keys | Where-Object { -not $existing.ContainsKey($es[$_]) })
-  $pos = 0; $step = 0; $mail = "snkpro.$($code.ToLower())@gmail.com"
-  while ($pos -lt $missing.Count) {
-    $batch = New-Object System.Collections.Generic.List[string]; $chars = 0
-    while ($pos -lt $missing.Count -and $batch.Count -lt 80 -and ($chars + $es[$missing[$pos]].Length) -lt 3000) {
-      $batch.Add($missing[$pos]); $chars += $es[$missing[$pos]].Length + 5; $pos++
-    }
-    if ($batch.Count -eq 0) { $batch.Add($missing[$pos]); $pos++ }
-    try {
-      $jm = ($batch | ForEach-Object { $es[$_] }) -join " || "
-      $mm = Invoke-RestMethod -Uri "https://googleapis.com" -Method Post -ContentType "application/x-www-form-urlencoded; charset=UTF-8" -Body ("q=" + [Uri]::EscapeDataString(($batch | ForEach-Object { $es[$_] }) -join " || ")) -TimeoutSec 8
-      if ($mm -and $mm[0]) {
-        $pts = ((($mm[0] | ForEach-Object { $_[0] }) -join "") -split '\s*\|\|\s*')
-        if ($pts.Count -eq $batch.Count) {
-          for ($j = 0; $j -lt $batch.Count; $j++) {
-            $src = $es[$batch[$j]]; $tr = $pts[$j].Trim()
-            if ($tr -and $tr.ToLower() -ne $src.ToLower()) { $existing[$src] = $tr }
-          }
-        }
-      }
-    } catch {}
-    $prog.Done += $batch.Count; $step++
-    if ($step % 15 -eq 0) { Set-Content -Path $pCacheFile -Value ($existing | ConvertTo-Json -Depth 3 -Compress) -Encoding UTF8 }
-    Start-Sleep -Milliseconds 120
-  }
-  Set-Content -Path $pCacheFile -Value ($existing | ConvertTo-Json -Depth 3 -Compress) -Encoding UTF8
-  $dict = [ordered]@{}
-  foreach ($k in $es.Keys) { $src = $es[$k]; $dict[$k] = if ($existing.ContainsKey($src)) { $existing[$src] } else { $src } }
-  Set-Content -Path "$langDir\$($code.ToLower()).js" -Value ("window.MC_LANG_PAYLOAD = { code: '$code', entries: " + ($dict | ConvertTo-Json -Depth 3 -Compress) + " };") -Encoding UTF8
-  $prog.Finished++
-  return $code
+$legacyCache = @{}; if (Test-Path "$Root\lang_cache.json") { $rawC = Get-Content "$Root\lang_cache.json" -Raw -Encoding UTF8 | ConvertFrom-Json; if ($rawC) { foreach ($p in $rawC.PSObject.Properties) { $sub = @{}; foreach ($sp in $p.Value.PSObject.Properties) { if ($sp.Value -and $sp.Value.ToLower() -ne $sp.Name.ToLower()) { $sub[$sp.Name] = $sp.Value } }; $legacyCache[$p.Name] = $sub } } }
+foreach ($code in $lex.Keys) {
+$pCacheFile = "$langDir$($code.ToLower()).cache.json"
+$sub = @{}
+if ($legacyCache.ContainsKey($code)) { foreach ($k in $legacyCache[$code].Keys) { $sub[$k] = $legacyCache[$code][$k] } }
+if (Test-Path $pCacheFile) { $rc = Get-Content $pCacheFile -Raw -Encoding UTF8 | ConvertFrom-Json; if ($rc) { foreach ($sp in $rc.PSObject.Properties) { if ($sp.Value -and $sp.Value.ToLower() -ne $sp.Name.ToLower()) { $sub[$sp.Name] = $sp.Value } } } }
+$terms = $lex[$code]
+foreach ($tk in $terms.Keys) { $sub[$tk] = $terms[$tk] }
+$dict = [ordered]@{}
+foreach ($k in $es.Keys) {
+$src = $es[$k]
+if ($sub.ContainsKey($src)) { $dict[$k] = $sub[$src] }
+else {
+$out = $src
+foreach ($tk in ($terms.Keys | Sort-Object Length -Descending)) {
+if ($out -match [regex]::Escape($tk)) { $out = $out -replace [regex]::Escape($tk), $terms[$tk] }
 }
-$sw = [System.Diagnostics.Stopwatch]::StartNew()
-foreach ($code in $langMap.Keys) {
-  $ps = [PowerShell]::Create().AddScript($sb).AddArgument($code).AddArgument($langMap[$code]).AddArgument($es).AddArgument($perLangInit[$code]).AddArgument($langDir).AddArgument($prog)
-  $ps.RunspacePool = $pool
-  $workers += @{ PS = $ps; Handle = $ps.BeginInvoke(); Code = $code }
+$dict[$k] = $out
+if ($out -ne $src) { $sub[$src] = $out }
 }
-while ($workers.Handle.IsCompleted -contains $false) {
-  $done = [Math]::Min($prog.Done, $prog.Total); $pct = [Math]::Round(($done / $prog.Total) * 100, 1)
-  $el = $sw.Elapsed.TotalSeconds; $rate = if ($el -gt 0.5) { $done / $el } else { 0 }
-  $remSec = if ($rate -gt 0.1) { [int](($prog.Total - $done) / $rate) } else { 0 }
-  $eta = "{0:D2}:{1:D2}" -f [int]($remSec / 60), ($remSec % 60)
-  Write-Host ("`r[MULTIHILO 5x] Completado: {0,5}% ({1}/{2}) | Idiomas: {3}/10 | Velocidad: {4:N1} ent/s | Restante ETA: {5}   " -f $pct, $done, $prog.Total, $prog.Finished, $rate, $eta) -NoNewline -ForegroundColor Cyan
-  Start-Sleep -Milliseconds 600
 }
-Write-Host ""
-foreach ($wItem in $workers) { $c = $wItem.PS.EndInvoke($wItem.Handle); $wItem.PS.Dispose(); if ($c) { Write-Host "[$c] LISTO -> languages\$($c.ToLower()).js" -ForegroundColor Green } }
-$pool.Close(); $pool.Dispose()
-Write-Host "10 PAQUETES REALES COMPLETADOS EN $($sw.Elapsed.ToString('mm\:ss'))!" -ForegroundColor Green
-
+Set-Content -Path $pCacheFile -Value ($sub | ConvertTo-Json -Depth 3 -Compress) -Encoding UTF8
+Set-Content -Path "$langDir$($code.ToLower()).js" -Value ("window.MC_LANG_PAYLOAD = { code: '$code', entries: " + ($dict | ConvertTo-Json -Depth 3 -Compress) + " };") -Encoding UTF8
+Write-Host "[$code] COMPILADO -> languages$($code.ToLower()).js ($($sub.Count) traducidas)" -ForegroundColor Green
+}
+Write-Host "10 PAQUETES COMPILADOS EN $($sw.Elapsed.TotalSeconds.ToString('N2'))s (CERO BLOQUEOS)!" -ForegroundColor Green
