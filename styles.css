@@ -1965,3 +1965,15 @@ html, body {
   .release-telemetry-box { grid-column: 1 / -1 !important; display: flex !important; flex-wrap: wrap !important; justify-content: space-between !important; align-items: center !important; padding: 7px 14px !important; font-size: 0.74rem !important; }
   .telemetry-row, .sha-row { margin-bottom: 0 !important; }
 }
+@media (min-width: 981px) {
+  .hero-section { padding: 22px 0 22px !important; }
+  .hero-grid { display: grid !important; grid-template-columns: 1.48fr 0.62fr !important; grid-template-rows: auto auto auto !important; column-gap: 24px !important; row-gap: 10px !important; align-items: stretch !important; }
+  .hero-left { display: contents !important; }
+  .hero-left > *:not(.download-actions):not(.release-telemetry-box) { grid-column: 1 !important; }
+  .download-actions { grid-column: 1 !important; grid-row: 2 !important; display: grid !important; grid-template-columns: repeat(2, 1fr) !important; gap: 10px !important; margin: 2px 0 !important; }
+  .download-actions .btn-cyber { padding: 10px 14px !important; }
+  .release-telemetry-box { grid-column: 1 !important; grid-row: 3 !important; display: flex !important; justify-content: space-between !important; align-items: center !important; padding: 9px 14px !important; margin: 0 !important; }
+  .hero-right, .emblem-frame { grid-column: 2 !important; grid-row: 1 / 4 !important; height: 100% !important; display: flex !important; flex-direction: column !important; justify-content: space-between !important; align-items: center !important; padding: 24px 18px 16px !important; }
+  .hero-logo-mc { max-width: 225px !important; margin: auto 0 !important; }
+  .emblem-caption { width: 100% !important; padding-top: 12px !important; font-size: 0.70rem !important; }
+}
