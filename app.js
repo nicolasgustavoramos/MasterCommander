@@ -1336,3 +1336,32 @@ window.addEventListener("load", function () {
   var sBtn = document.getElementById("sim-skins-drop-btn"), sMenu = document.getElementById("sim-skins-drop-menu");
   if (sBtn && sMenu) autoCloseOnLeave(sBtn.parentElement, sMenu);
 });
+window.addEventListener("load", function () {
+  var win = document.getElementById("wpf-sim-window");
+  var maxBtn = document.getElementById("sim-max-btn");
+  if (win && maxBtn) {
+    maxBtn.onclick = function (e) {
+      e.stopPropagation();
+      var on = !win.classList.contains("is-maximized");
+      win.classList.toggle("is-maximized", on);
+      win.setAttribute("data-maximized", on ? "true" : "false");
+      maxBtn.textContent = on ? "❐" : "□";
+    };
+  }
+  var hudBtn = document.getElementById("sm-hud-btn");
+  if (hudBtn) {
+    hudBtn.onclick = function (e) {
+      e.stopPropagation();
+      window.MC_HUD_ON = !window.MC_HUD_ON;
+      this.textContent = window.MC_HUD_ON ? "HUD" : "No HUD";
+      this.classList.toggle("active", window.MC_HUD_ON);
+      var cpu = document.getElementById("sim-cpu");
+      var strip = cpu ? cpu.parentElement : null;
+      if (strip && strip.parentElement && strip.parentElement.textContent.indexOf("RAM") !== -1 && strip.parentElement.textContent.indexOf("FPS") !== -1) strip = strip.parentElement;
+      if (strip) {
+        if (window.MC_HUD_ON) strip.style.removeProperty("display");
+        else strip.style.setProperty("display", "none", "important");
+      }
+    };
+  }
+});

@@ -2040,3 +2040,8 @@ html, body {
 .vesna-sub-item { position: relative; }
 .vesna-sub-fly { display: none; position: absolute; left: 100%; bottom: 0; background: #050B08; border: 1px solid var(--sim-accent); padding: 8px 10px; min-width: 195px; z-index: 95; }
 .vesna-sub-item:hover .vesna-sub-fly, .vesna-sub-item.open .vesna-sub-fly { display: block; }
+.wpf-window.maximized, .wpf-window.is-maximized, .wpf-window[data-maximized="true"] { position: fixed !important; inset: 12px !important; width: auto !important; height: calc(100vh - 24px) !important; max-width: none !important; z-index: 9999 !important; display: flex !important; flex-direction: column !important; margin: 0 !important; }
+.wpf-window.maximized .wpf-body, .wpf-window.is-maximized .wpf-body, .wpf-window[data-maximized="true"] .wpf-body { flex: 1 !important; min-height: 0 !important; overflow: hidden !important; }
+.wpf-window.maximized .wpf-sidebar, .wpf-window.is-maximized .wpf-sidebar, .wpf-window[data-maximized="true"] .wpf-sidebar { max-height: none !important; height: 100% !important; overflow-y: auto !important; }
+.wpf-window.maximized .wpf-console-wrap, .wpf-window.is-maximized .wpf-console-wrap, .wpf-window[data-maximized="true"] .wpf-console-wrap { height: 100% !important; }
+#sim-vesna-menu, #sim-skins-drop-menu { z-index: 10020 !important; }
