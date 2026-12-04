@@ -1309,3 +1309,30 @@ window.addEventListener("load", function () {
   var hudBtn = document.getElementById("sm-hud-btn");
   if (hudBtn) hudBtn.onclick = function (e) { e.stopPropagation(); window.MC_HUD_ON = !window.MC_HUD_ON; this.textContent = window.MC_HUD_ON ? "HUD" : "No HUD"; this.classList.toggle("active", window.MC_HUD_ON); document.querySelectorAll(".wpf-telemetry, .wpf-telemetry-strip").forEach(function (el) { el.style.display = window.MC_HUD_ON ? "" : "none"; }); };
 });
+window.addEventListener("load", function () {
+  var hudBtn = document.getElementById("sm-hud-btn");
+  if (hudBtn) {
+    hudBtn.onclick = function (e) {
+      e.stopPropagation();
+      window.MC_HUD_ON = !window.MC_HUD_ON;
+      this.textContent = window.MC_HUD_ON ? "HUD" : "No HUD";
+      this.classList.toggle("active", window.MC_HUD_ON);
+      document.querySelectorAll(".wpf-tel-strip, .wpf-telemetry, .wpf-telemetry-strip").forEach(function (el) {
+        if (window.MC_HUD_ON) el.style.removeProperty("display");
+        else el.style.setProperty("display", "none", "important");
+      });
+    };
+  }
+  var autoCloseOnLeave = function (wrap, menu) {
+    if (!wrap || !menu) return;
+    var timer = null;
+    var enter = function () { if (timer) { clearTimeout(timer); timer = null; } };
+    var leave = function () { timer = setTimeout(function () { menu.style.display = "none"; }, 220); };
+    wrap.addEventListener("mouseenter", enter); menu.addEventListener("mouseenter", enter);
+    wrap.addEventListener("mouseleave", leave); menu.addEventListener("mouseleave", leave);
+  };
+  var vBtn = document.getElementById("sim-vesna-btn"), vMenu = document.getElementById("sim-vesna-menu");
+  if (vBtn && vMenu) autoCloseOnLeave(vBtn.parentElement, vMenu);
+  var sBtn = document.getElementById("sim-skins-drop-btn"), sMenu = document.getElementById("sim-skins-drop-menu");
+  if (sBtn && sMenu) autoCloseOnLeave(sBtn.parentElement, sMenu);
+});
