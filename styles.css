@@ -2024,3 +2024,8 @@ html, body {
   .lightbox-dialog { width: 96vw !important; padding: 10px !important; max-height: 90vh; overflow-y: auto; }
   .footer-links { flex-wrap: wrap !important; justify-content: center !important; gap: 10px !important; }
 }
+@media (min-width: 981px) {
+  .hero-grid { row-gap: 14px !important; }
+  .download-actions { gap: 12px !important; margin-bottom: 16px !important; }
+  .release-telemetry-box { margin-top: 6px !important; }
+}
