@@ -1977,3 +1977,13 @@ html, body {
   .hero-logo-mc { max-width: 225px !important; margin: auto 0 !important; }
   .emblem-caption { width: 100% !important; padding-top: 12px !important; font-size: 0.70rem !important; }
 }
+#hero-social-slot a, #hero-social-slot a:hover, #hero-social-slot button { text-decoration: none !important; }
+@media (min-width: 981px) {
+  .hero-section { min-height: calc(100vh - 48px) !important; padding: 34px 0 36px !important; display: flex !important; align-items: center !important; }
+  .hero-grid { row-gap: 22px !important; }
+  .hero-title { font-size: 2.65rem !important; margin-bottom: 10px !important; }
+  .hero-subtitle { font-size: 1.02rem !important; margin-bottom: 10px !important; }
+  .hero-description { font-size: 0.85rem !important; line-height: 1.48 !important; }
+  .download-actions .btn-cyber { padding: 13px 16px !important; }
+  .release-telemetry-box { padding: 12px 16px !important; }
+}
