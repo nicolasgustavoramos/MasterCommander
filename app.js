@@ -1521,3 +1521,14 @@ window.addEventListener("load", function () {
     document.head.appendChild(sc);
   };
 });
+window.addEventListener("load", function () {
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest("[data-lang]");
+    if (!btn) return;
+    var code = (btn.getAttribute("data-lang") || "").toUpperCase();
+    if (!code) return;
+    var menu = document.getElementById("web-lang-menu");
+    if (menu) menu.hidden = true;
+    if (window.applyWebLanguage) window.applyWebLanguage(code);
+  }, true);
+});
