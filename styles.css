@@ -1926,3 +1926,6 @@ html, body {
     gap: 14px;
   }
 }
+#hero-social-slot { margin-top: 14px; margin-bottom: 18px; }
+.download-actions { display: grid !important; grid-template-columns: repeat(2, 1fr) !important; gap: 14px !important; }
+@media (max-width: 720px) { .download-actions { grid-template-columns: 1fr !important; } }
