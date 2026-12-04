@@ -1243,3 +1243,35 @@ window.addEventListener("load", function () {
   document.querySelectorAll(".wpf-bottombar [data-action]").forEach(function (b) { var k = b.getAttribute("data-action"); if (botMap[k]) { b.title = botMap[k]; b.setAttribute("aria-label", botMap[k]); } });
   var vb = document.getElementById("sim-vesna-btn"); if (vb) { vb.title = "Asistente de Voz Neuronal Vesna (Sherpa-ONNX Offline): Haz clic para activar o silenciar la narración vocal de la consola y sus herramientas."; vb.setAttribute("aria-label", vb.title); }
 });
+window.addEventListener("load", function () {
+  var oldMx = document.getElementById("sim-full-matrix"); if (oldMx) oldMx.remove();
+  var win = document.getElementById("wpf-sim-window");
+  var clr = document.getElementById("sim-clear-btn");
+  if (clr) clr.onclick = function () { var out = document.getElementById("sim-console-output"); if (out) out.innerHTML = "<p>&gt; Consola limpiada. Esperando...</p>"; };
+  window.MC_VESNA_RATE = 1.0; window.MC_VESNA_VOL = 100; window.MC_FX_ON = true; window.MC_HUD_ON = true;
+  var say = function (t) { if (!window.MC_SIM_VOICE_ON || !("speechSynthesis" in window)) return; window.speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(t); u.lang = "es-ES"; u.rate = window.MC_VESNA_RATE; u.volume = Math.min(1, window.MC_VESNA_VOL / 100); window.speechSynthesis.speak(u); };
+  var vBtn = document.getElementById("sim-vesna-btn");
+  if (vBtn) {
+    var oldVm = document.getElementById("sim-vesna-menu"); if (oldVm) oldVm.remove();
+    vBtn.parentElement.style.position = "relative";
+    var vm = document.createElement("div"); vm.id = "sim-vesna-menu";
+    vm.style.cssText = "display:none;position:absolute;bottom:38px;left:0;background:#050B08;border:1px solid var(--sim-accent);padding:6px;flex-direction:column;gap:4px;z-index:90;min-width:195px;font-size:0.76rem;";
+    vm.innerHTML = '<button type="button" class="skin-chip" id="vm-toggle" style="text-align:left;">🔊 Voz Vesna: OFF</button><div class="vesna-sub-item"><button type="button" class="skin-chip" style="width:100%;display:flex;justify-content:space-between;"><span>Velocidad</span><span>▸</span></button><div class="vesna-sub-fly"><div style="display:flex;justify-content:space-between;margin-bottom:4px;"><span>Velocidad</span><strong id="vm-rate-val">1.0x</strong></div><input type="range" id="vm-rate" min="0.5" max="2.0" step="0.1" value="1.0" style="width:100%;accent-color:var(--sim-accent);"></div></div><div class="vesna-sub-item"><button type="button" class="skin-chip" style="width:100%;display:flex;justify-content:space-between;"><span>Volumen</span><span>▸</span></button><div class="vesna-sub-fly"><div style="display:flex;justify-content:space-between;margin-bottom:4px;"><span>Volumen</span><strong id="vm-vol-val">100%</strong></div><input type="range" id="vm-vol" min="0" max="150" step="5" value="100" style="width:100%;accent-color:var(--sim-accent);"></div></div><button type="button" class="skin-chip" id="vm-test" style="text-align:left;">▶ Probar Voz</button>';
+    vBtn.parentElement.appendChild(vm);
+    vBtn.onclick = function (e) { e.stopPropagation(); vm.style.display = vm.style.display === "flex" ? "none" : "flex"; };
+    vm.onclick = function (e) { e.stopPropagation(); };
+    document.addEventListener("click", function () { vm.style.display = "none"; });
+    var syncV = function () { var t = document.getElementById("vm-toggle"); if (t) { t.textContent = window.MC_SIM_VOICE_ON ? "🔊 Voz Vesna: ON" : "🔇 Voz Vesna: OFF"; t.classList.toggle("active", !!window.MC_SIM_VOICE_ON); } vBtn.classList.toggle("active", !!window.MC_SIM_VOICE_ON); vBtn.style.boxShadow = window.MC_SIM_VOICE_ON ? "0 0 12px var(--sim-accent)" : "none"; vBtn.style.background = window.MC_SIM_VOICE_ON ? "rgba(0,255,65,0.22)" : ""; };
+    document.getElementById("vm-toggle").onclick = function () { window.MC_SIM_VOICE_ON = !window.MC_SIM_VOICE_ON; syncV(); if (window.MC_SIM_VOICE_ON) say("Asistente vocal Vesna activado."); else if ("speechSynthesis" in window) window.speechSynthesis.cancel(); };
+    document.getElementById("vm-rate").oninput = function (e) { window.MC_VESNA_RATE = parseFloat(e.target.value); document.getElementById("vm-rate-val").textContent = window.MC_VESNA_RATE.toFixed(1) + "x"; };
+    document.getElementById("vm-vol").oninput = function (e) { window.MC_VESNA_VOL = parseInt(e.target.value, 10); document.getElementById("vm-vol-val").textContent = window.MC_VESNA_VOL + "%"; };
+    document.getElementById("vm-test").onclick = function () { window.MC_SIM_VOICE_ON = true; syncV(); say("Master Commander listo. Todos los módulos operativos."); };
+  }
+  var sm = document.getElementById("sim-skins-drop-menu");
+  if (sm) {
+    sm.innerHTML = '<button type="button" class="skin-chip active" data-skin="cypher">Cypher</button><button type="button" class="skin-chip" data-skin="deepblue">DeepBlue</button><button type="button" class="skin-chip" data-skin="amber">Amber</button><button type="button" class="skin-chip" data-skin="fux">Fux</button><button type="button" class="skin-chip" data-skin="light">Light</button><button type="button" class="skin-chip" data-skin="ultra">Ultra</button><hr style="border:0;border-top:1px solid rgba(0,255,65,0.25);margin:3px 0;"><button type="button" class="skin-chip active" id="sm-fx-btn">FX</button><button type="button" class="skin-chip active" id="sm-hud-btn">HUD</button>';
+    sm.querySelectorAll("[data-skin]").forEach(function (ch) { ch.onclick = function (e) { e.stopPropagation(); sm.querySelectorAll("[data-skin]").forEach(function (x) { x.classList.remove("active"); }); ch.classList.add("active"); if (win) win.setAttribute("data-wpf-skin", ch.getAttribute("data-skin")); sm.style.display = "none"; }; });
+    document.getElementById("sm-fx-btn").onclick = function (e) { e.stopPropagation(); window.MC_FX_ON = !window.MC_FX_ON; this.textContent = window.MC_FX_ON ? "FX" : "No FX"; this.classList.toggle("active", window.MC_FX_ON); var mx = document.getElementById("sim-inner-matrix"); if (mx) mx.style.visibility = window.MC_FX_ON ? "visible" : "hidden"; };
+    document.getElementById("sm-hud-btn").onclick = function (e) { e.stopPropagation(); window.MC_HUD_ON = !window.MC_HUD_ON; this.textContent = window.MC_HUD_ON ? "HUD" : "No HUD"; this.classList.toggle("active", window.MC_HUD_ON); var tel = document.querySelector(".wpf-telemetry-strip"); if (tel) tel.style.visibility = window.MC_HUD_ON ? "visible" : "hidden"; };
+  }
+});

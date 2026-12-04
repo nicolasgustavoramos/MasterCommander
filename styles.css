@@ -2035,3 +2035,8 @@ html, body {
 .wpf-sidebar, .wpf-console-wrap { background: rgba(5, 11, 8, 0.74) !important; }
 #sim-inner-matrix { display: none !important; }
 #sim-full-matrix { position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; opacity: 0.24 !important; pointer-events: none !important; z-index: 1 !important; }
+#sim-full-matrix { display: none !important; }
+#sim-inner-matrix { display: block !important; opacity: 0.22 !important; }
+.vesna-sub-item { position: relative; }
+.vesna-sub-fly { display: none; position: absolute; left: 100%; bottom: 0; background: #050B08; border: 1px solid var(--sim-accent); padding: 8px 10px; min-width: 195px; z-index: 95; }
+.vesna-sub-item:hover .vesna-sub-fly, .vesna-sub-item.open .vesna-sub-fly { display: block; }
