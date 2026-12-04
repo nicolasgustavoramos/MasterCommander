@@ -1994,3 +1994,33 @@ html, body {
   .download-actions { margin: 0 !important; gap: 14px !important; }
   .release-telemetry-box { margin-top: 0 !important; padding: 13px 16px !important; }
 }
+@media (max-width: 980px) {
+  .hud-navbar .nav-inner { height: auto !important; min-height: 54px; padding: 8px 12px !important; flex-wrap: wrap !important; }
+  .nav-links { display: flex !important; order: 3; width: 100%; justify-content: flex-start; overflow-x: auto; padding-bottom: 4px; gap: 6px; -webkit-overflow-scrolling: touch; }
+  .nav-links a { font-size: 0.72rem !important; height: 28px !important; padding: 0 9px !important; flex-shrink: 0; }
+  .hero-section { padding: 20px 0 28px !important; min-height: auto !important; display: block !important; }
+  .hero-grid { display: flex !important; flex-direction: column !important; gap: 18px !important; }
+  .hero-title { font-size: 1.85rem !important; letter-spacing: 1px !important; word-break: break-word; }
+  .download-actions { grid-template-columns: 1fr !important; gap: 10px !important; }
+  .emblem-frame { padding: 16px !important; width: 100% !important; }
+  .hero-logo-mc { max-width: 155px !important; margin-bottom: 10px !important; }
+  .wpf-body { grid-template-columns: 1fr !important; min-height: auto !important; }
+  .wpf-sidebar { width: 100% !important; max-height: 220px !important; }
+  .wpf-console-wrap { min-height: 250px !important; }
+  .wpf-bottombar { flex-direction: column !important; align-items: stretch !important; }
+  .wpf-bottom-left, .wpf-bottom-right { justify-content: center !important; }
+  #sim-skins-drop-menu { left: 0 !important; right: auto !important; }
+  .code-explorer-layout { grid-template-columns: 1fr !important; min-height: auto !important; }
+  .file-tree-pane, .file-detail-pane { max-height: 320px !important; }
+  .diagram-card svg { width: 100% !important; height: auto !important; }
+}
+@media (max-width: 560px) {
+  .brand-title { font-size: 0.88rem !important; }
+  .brand-sub, .nav-telemetry { display: none !important; }
+  #hero-social-slot { flex-direction: column !important; width: 100% !important; }
+  #hero-social-slot a, #hero-social-slot button { width: 100% !important; justify-content: center !important; }
+  .enc-tabs { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 6px !important; }
+  .enc-tabs .enc-tab:last-child { grid-column: 1 / -1 !important; }
+  .lightbox-dialog { width: 96vw !important; padding: 10px !important; max-height: 90vh; overflow-y: auto; }
+  .footer-links { flex-wrap: wrap !important; justify-content: center !important; gap: 10px !important; }
+}
