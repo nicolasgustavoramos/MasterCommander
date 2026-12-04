@@ -1037,3 +1037,44 @@ window.addEventListener("load", function () {
   var sec = document.getElementById("apoyo");
   if (sec) { var ul = sec.querySelector(".cards-grid .hud-card:last-child ul"); if (ul) ul.innerHTML = '<li><strong>1. Estrella en GitHub (Gratis):</strong> <a href="' + gh + '" target="_blank" rel="noopener" style="color:#00FF41;font-weight:bold;">Dar ⭐ Star al repositorio oficial ↗</a></li><li><strong>2. Foro y Feedback:</strong> Propón mejoras en <a href="' + gh + s + 'discussions" target="_blank" rel="noopener" style="color:#00FF41;font-weight:bold;">GitHub Discussions ↗</a> o mediante <a href="#" onclick="event.preventDefault();window.openSnkSupportModal();" style="color:#00FF41;font-weight:bold;">Soporte Técnico</a>.</li><li><strong>3. Aporte Directo / Patrocinio:</strong> <a href="' + gh + '" target="_blank" rel="noopener" style="color:#00FF41;font-weight:bold;">Apoyar el proyecto en GitHub ↗</a> • <a href="#" onclick="event.preventDefault();window.shareMasterCommander();" style="color:#00FF41;font-weight:bold;">Compartir ↗</a></li>'; }
 });
+window.addEventListener("load", function () {
+  var map = {
+    "sim-cpu": "Uso total del procesador (CPU) muestreado en tiempo real cada segundo mediante Win32 GetSystemTimes.",
+    "sim-ram": "Porcentaje de memoria física (RAM) en uso frente al total instalado mediante GlobalMemoryStatusEx.",
+    "sim-net": "Tráfico de red instantáneo de bajada (↓) y subida (↑) en MB/s en todas las interfaces activas.",
+    "sim-temp": "Temperatura térmica actual del procesador y sensores de placa base monitorizados por WMI.",
+    "sim-bat": "Nivel de carga y salud energética de la batería del portátil (o alimentación AC en escritorio).",
+    "sim-fps": "Tasa de refresco de la animación Matrix y la interfaz DirectX WPF (60 FPS fluidos).",
+    "sim-clock": "Reloj del sistema sincronizado en tiempo real en formato 24 horas.",
+    "sim-max-btn": "Maximizar o restaurar el Simulador Interactivo a pantalla completa dentro del navegador.",
+    "sim-clear-btn": "Limpiar todo el historial de mensajes de la consola central (equivale al atajo Ctrl + L).",
+    "sim-skins-drop-btn": "Desplegar el selector de los 6 Skins visuales HUD cambiables en caliente sin reiniciar.",
+    "sim-vesna-btn": "Activar o silenciar la síntesis vocal neuronal offline Vesna (Sherpa-ONNX) dentro de la consola."
+  };
+  Object.keys(map).forEach(function (id) { var el = document.getElementById(id); if (el) { el.title = map[id]; el.setAttribute("aria-label", map[id]); } });
+  var safeLbl = document.querySelector(".sim-safe-check");
+  if (safeLbl) safeLbl.title = "Modo Simulación (Seguro): Activado de fábrica para previsualizar operaciones sin modificar archivos, discos ni el Registro de Windows.";
+  document.querySelectorAll(".sim-sec-title").forEach(function (h) { h.title = "Haz clic para expandir o contraer las herramientas de " + h.textContent.replace(/[▾▸]/g, "").trim(); });
+});
+window.addEventListener("load", function () {
+  var skins = {
+    cypher: "Skin Cypher (Por defecto): Verde fósforo Matrix neón (#00FF41) sobre fondo obsidiana (#050505).",
+    deepblue: "Skin DeepBlue: Cian táctico de alta visibilidad (#00FFFF) sobre azul abisal (#000414).",
+    amber: "Skin Amber: Fósforo ámbar retro de terminal clásica (#FFBF00) ideal para descanso visual nocturno.",
+    fux: "Skin Fux: Neón magenta ciberpunk (#FF00FF) de alto contraste sobre fondo oscuro.",
+    light: "Skin Light: Modo claro diurno (#0078D7 sobre blanco) pensado para entornos con mucha luz solar.",
+    ultra: "Skin Ultra: Blanco puro (#FFFFFF) sobre negro OLED (#000000) con máximo contraste de accesibilidad."
+  };
+  document.querySelectorAll(".skin-chip").forEach(function (c) { var k = c.getAttribute("data-skin"); if (skins[k]) { c.title = skins[k]; c.setAttribute("aria-label", skins[k]); } });
+  var tabs = {
+    "tab-tree": "Explora los 52 archivos fuente de los 3 proyectos (.sln, .csproj, .xaml, .cs, .json y .ps1) con su sinopsis y anatomía forense.",
+    "tab-tesis": "Consulta la Tesis Técnica, Impacto Social, Matriz FODA completa y el Estudio de Mercado (573 € – 1.328 €/año vs. 0 €).",
+    "tab-manual": "Lee el Manual Integral, el visor técnico LEEME, la Guía Interactiva de 24 Módulos y el buscador de Preguntas Frecuentes.",
+    "tab-diagrams": "Visualiza los 6 Diagramas Vectoriales de Arquitectura del ecosistema, seguridad, MFT/Carving, i18n y telemetría HUD.",
+    "tab-audit": "Revisa la Auditoría Forense de seguridad Win32/Base64, firmas mágicas de File Carving, motor Sherpa-ONNX y ciclo de despliegue."
+  };
+  document.querySelectorAll(".enc-tab").forEach(function (t) { var k = t.getAttribute("data-tab"); if (tabs[k]) { t.title = tabs[k]; t.setAttribute("aria-label", tabs[k]); } });
+  var sIn = document.getElementById("global-search-input"); if (sIn) sIn.title = "Filtra al instante entre los 52 archivos por nombre, clase C#, API Win32, comando o característica técnica.";
+  var fIn = document.getElementById("faq-search-input"); if (fIn) fIn.title = "Busca preguntas y respuestas frecuentes sobre el funcionamiento de Master Commander y Windows.";
+  document.querySelectorAll(".footer-links a").forEach(function (a) { a.title = "Abrir en nueva pestaña: " + a.textContent.trim() + " oficial de Master Commander."; });
+});
