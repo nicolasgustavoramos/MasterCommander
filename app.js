@@ -1382,3 +1382,11 @@ window.addEventListener("load", function () {
 window.addEventListener("load",function(){var w=document.getElementById("wpf-sim-window"),b=document.getElementById("sim-max-btn");if(w&&b){b.addEventListener("click",function(e){e.stopImmediatePropagation();var on=!w.classList.contains("is-maximized");w.classList.toggle("is-maximized",on);w.removeAttribute("style");b.textContent=on?"❐":"□";},true);}});
 
 window.addEventListener("load",function(){var w=document.getElementById("wpf-sim-window"),mx=document.getElementById("sim-max-btn"),mn=document.getElementById("sim-min-btn");if(w&&mx){mx.addEventListener("click",function(e){e.stopImmediatePropagation();var on=!w.classList.contains("is-maximized");w.classList.toggle("is-maximized",on);w.classList.remove("is-minimized");mx.textContent=on?"❐":"□";},true);}if(w&&mn){mn.addEventListener("click",function(e){e.stopImmediatePropagation();w.classList.remove("is-maximized");w.classList.toggle("is-minimized");if(mx)mx.textContent="□";},true);}});
+window.addEventListener("load", function () {
+  var w = document.getElementById("wpf-sim-window"); if (!w) return;
+  var btns = Array.from(w.querySelectorAll(".wpf-titlebar button"));
+  var minB = btns.find(function (b) { return b.textContent.trim() === "_" || b.textContent.trim() === "−"; });
+  var maxB = document.getElementById("sim-max-btn") || btns.find(function (b) { return b.textContent.trim() === "□" || b.textContent.trim() === "❐"; });
+  if (maxB) { var cMax = maxB.cloneNode(true); maxB.parentNode.replaceChild(cMax, maxB); cMax.onclick = function (e) { e.stopPropagation(); var on = !w.classList.contains("is-maximized"); w.classList.toggle("is-maximized", on); w.classList.remove("is-minimized"); cMax.textContent = on ? "❐" : "□"; }; }
+  if (minB) { var cMin = minB.cloneNode(true); minB.parentNode.replaceChild(cMin, minB); cMin.onclick = function (e) { e.stopPropagation(); w.classList.remove("is-maximized"); w.classList.toggle("is-minimized"); var curMax = document.getElementById("sim-max-btn"); if (curMax) curMax.textContent = "□"; }; }
+});
