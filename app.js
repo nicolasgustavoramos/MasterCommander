@@ -1174,3 +1174,72 @@ window.addEventListener("load", function () {
   var vBot = document.getElementById("sim-vesna-btn"); if (vBot) { vBot.title = "Asistente de Voz Neuronal Vesna (Sherpa-ONNX Offline): Haz clic para activar o silenciar la narración vocal de la consola y sus herramientas."; vBot.setAttribute("aria-label", vBot.title); }
   var skBtn = document.getElementById("sim-skins-drop-btn"); if (skBtn) { skBtn.title = "Selector de 6 Skins Visuales HUD: Cambia en vivo entre Cypher, DeepBlue, Amber, Fux, Light y Ultra."; skBtn.setAttribute("aria-label", skBtn.title); }
 });
+window.addEventListener("load", function () {
+  var bar = document.querySelector(".wpf-bottombar");
+  var modal = document.getElementById("lightbox-modal"), mTitle = document.getElementById("lightbox-title"), mSlot = document.getElementById("lightbox-media-slot"), mDesc = document.getElementById("lightbox-desc");
+  var speak = function (txt) { if (!window.MC_SIM_VOICE_ON || !("speechSynthesis" in window)) return; window.speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(txt); u.lang = "es-ES"; u.rate = 1.02; window.speechSynthesis.speak(u); };
+  var openBox = function (t, html, d) { if (!modal) return; mTitle.textContent = t; mSlot.innerHTML = html; mDesc.textContent = d; modal.hidden = false; speak(t); };
+  if (bar) {
+    bar.addEventListener("click", function (e) {
+      var btn = e.target.closest("button"); if (!btn) return;
+      if (btn.id === "sim-vesna-btn") { window.MC_SIM_VOICE_ON = !window.MC_SIM_VOICE_ON; btn.style.boxShadow = window.MC_SIM_VOICE_ON ? "0 0 12px var(--sim-accent)" : "none"; btn.style.background = window.MC_SIM_VOICE_ON ? "rgba(0,255,65,0.22)" : ""; var out = document.getElementById("sim-console-output"); if (out) { var p = document.createElement("p"); p.style.color = "#00FF41"; p.textContent = window.MC_SIM_VOICE_ON ? "> [VESNA AI] Síntesis vocal neuronal activada." : "> [VESNA AI] Síntesis vocal silenciada."; out.appendChild(p); out.scrollTop = out.scrollHeight; } if (window.MC_SIM_VOICE_ON) speak("Asistente vocal Vesna activado."); return; }
+      var act = btn.getAttribute("data-action"); if (!act) return;
+      if (act === "soporte" && window.openSnkSupportModal) { window.openSnkSupportModal(); return; }
+      if (act === "donaciones") { var ap = document.getElementById("apoyo"); if (ap) ap.scrollIntoView({ behavior: "smooth" }); return; }
+      if (act === "manual_pdf") { window.open("assets/docs/Manual_MasterCommander_v1.0.0.pdf", "_blank"); return; }
+      var views = {
+        widgets: ["⊞ WIDGETS HUD FLOTANTES", "<div style='padding:18px;' class='doc-grid'><div class='doc-card'><h3>1. Monitor Anillos HUD</h3><ul><li>Arcos circulares CPU y RAM arrastrables en escritorio.</li></ul></div><div class='doc-card'><h3>2. Barra HUD Superior</h3><ul><li>Barra compacta acoplable con CPU, RAM, NET, TEMP, BAT y FPS.</li></ul></div><div class='doc-card'><h3>3. Osciloscopio ECG</h3><ul><li>Gráfica vectorial en tiempo real estilo electrocardiograma.</li></ul></div></div>", "Tres monitores flotantes independientes sincronizados con el skin activo."],
+        guia: ["🧭 GUÍA INTERACTIVA DE 24 MÓDULOS", "<div style='padding:18px;' class='doc-card'><h3>Recorrido Completo Paso a Paso</h3><ul><li>Consulta el desglose completo de los 24 módulos en la sección Enciclopedia -> Manual Integral.</li></ul></div>", "Guía pedagógica integrada en Master Commander v1.0.0."],
+        idioma_sim: ["🌐 SELECTOR DE 10 IDIOMAS EN VIVO", "<div style='padding:18px;' class='doc-card'><h3>10 Idiomas con Paridad Completa (6,403 líneas c/u)</h3><ul><li>Español, Català, English, Português, Italiano, Français, 中文, हिन्दी, العربية (RTL) y Русский.</li></ul></div>", "Traducción instantánea sin reiniciar la aplicación."],
+        leeme: ["ⓘ MANUAL TÉCNICO LEEME", "<div style='padding:18px;' class='doc-card'><h3>Master Commander v1.0.0 x64</h3><ul><li>33 herramientas nativas (.NET 9 WPF / Win32 / Unsafe) • Modo Simulación seguro • Cero telemetría • Atajos: F1 Guía, F5 Diagnóstico, Ctrl+L Limpiar.</li></ul></div>", "Documentación rápida incluida en el paquete oficial."],
+        update: ["⬇ ACTUALIZACIONES OTA (GITHUB RELEASES)", "<div style='padding:18px;' class='doc-card'><h3>Estado: Actualizado (v1.0.0 Oficial)</h3><ul><li>Tu instalación está al día con la última compilación verificada mediante SHA256SUMS.txt.</li></ul></div>", "Comprobación segura contra el repositorio oficial."],
+        config: ["⚙️ CONFIGURACIÓN GENERAL", "<div style='padding:18px;' class='doc-grid'><div class='doc-card'><h3>Interfaz y Sensores</h3><ul><li>Personalización de botones laterales, frecuencia de muestreo y colores HUD.</li></ul></div><div class='doc-card'><h3>Automatización y Voz</h3><ul><li>Tareas silenciosas (--silent), limpieza de /Logs y parámetros de Vesna AI.</li></ul></div></div>", "Panel de control integral de Master Commander."],
+        consolas: ["🖥️ CONSOLAS ADMINISTRATIVAS", "<div style='padding:18px;' class='doc-card'><h3>Terminales con Privilegios Elevados</h3><ul><li>Permite lanzar CMD.exe o PowerShell.exe como Administrador directamente en la ruta del sistema.</li></ul></div>", "Acceso rápido a consolas de sistema."],
+        vesna_panel: ["🔊 PANEL DE CONFIGURACIÓN DE VOZ VESNA", "<div style='padding:18px;' class='doc-card'><h3>Motor Neuronal Sherpa-ONNX (VITS-Piper Offline)</h3><ul><li>Control de volumen (0 %–150 %), velocidad de locución y lectura automática de botones al navegar con Tab o ratón.</li></ul></div>", "Accesibilidad universal 100 % sin conexión a Internet."],
+        tutorial: ["? TUTORIAL INTERACTIVO DE CONSOLA", "<div style='padding:18px;' class='doc-card'><h3>Cómo usar Master Commander de forma segura</h3><ul><li>1. Selecciona cualquiera de los 33 módulos en el panel izquierdo. 2. Observa la salida detallada en la consola central. 3. Cambia entre los 6 Skins o activa la voz Vesna en la barra inferior.</li></ul></div>", "Introducción rápida a la interfaz Cypher HUD."]
+      };
+      if (views[act]) openBox(views[act][0], views[act][1], views[act][2]);
+    });
+  }
+});
+window.addEventListener("load", function () {
+  var byText = [
+    ["AUTO PILOTO", "Auto-Piloto en 5 Fases: Ejecuta secuencialmente limpieza de Papelera, temporales de usuario/sistema, caché DNS, cachés multi-perfil de 6 navegadores y registros de eventos calculando el espacio exacto recuperado."],
+    ["DIAGNÓSTICO GLOBAL", "Diagnóstico Global del Sistema: Analiza salud de CPU, RAM, discos físicos SMART, red, Windows Update, seguridad y servicios críticos en un informe unificado."],
+    ["VISOR DE HARDWARE", "Visor de Hardware Completo WMI: Inspecciona procesador, placa base, BIOS/UEFI, módulos RAM, GPU, discos NVMe/SSD/HDD, tarjetas de red y sensores térmicos en 8 categorías."],
+    ["CONEXIÓN Y PING", "Estado de Conexión y Ping: Verifica puerta de enlace, resolución DNS, latencia ICMP en milisegundos, pérdida de paquetes y conectividad real a Internet."],
+    ["TEST DE VELOCIDAD", "Test de Velocidad de Red: Mide la velocidad real de descarga (Mbps), subida (Mbps) y ping sin abrir navegadores ni publicidad."],
+    ["REPORTE DE BATERÍA", "Reporte de Batería: Genera y analiza el informe energético oficial powercfg /batteryreport con capacidad de diseño vs. carga actual y ciclos de desgaste."],
+    ["RESTAURACIONES", "Gestor de Restauraciones VSS: Crea y administra puntos de restauración instantáneos del sistema saltando el bloqueo nativo de Windows de 1 punto cada 24 horas."],
+    ["BACKUP DE REGISTROS", "Backup de Registros: Realiza copias de seguridad completas de los subárboles HKLM y HKCU en formato .reg antes de cualquier optimización profunda."],
+    ["/BACKUPS", "Abrir /Backups: Abre directamente la carpeta local donde se almacenan los respaldos del Registro, informes y copias de seguridad."],
+    ["RECUPERADOR DE ARCHIVOS", "Recuperador Forense de Archivos: Escanea en 3 niveles (Papelera $I, registros borrados MFT FILE0 y File Carving raw unsafe de +25 firmas mágicas) para rescatar datos eliminados."],
+    ["LIMPIEZA PROFUNDA", "Limpieza Profunda: Purga archivos temporales de usuario y sistema, volcados de memoria, caché de Windows Update y residuos obsoletos con listas de exclusión protegida."],
+    ["CACHÉS OCULTAS", "Limpiar Cachés Ocultas: Elimina cachés de miniaturas, iconos, DirectX Shader Cache, Delivery Optimization y paquetes residuales ocultos."],
+    ["LIMPIAR NAVEGADORES", "Limpiar Navegadores: Limpia cachés y temporales de todos los perfiles de Chrome, Edge, Brave, Opera, Vivaldi y Firefox sin borrar contraseñas ni marcadores."],
+    ["BUSCADOR DE DUPLICADOS", "Buscador de Duplicados MD5: Localiza archivos idénticos comparando tamaño exacto y huella criptográfica MD5, protegiendo siempre el archivo original."],
+    ["DESINSTALADOR", "Desinstalador de Programas: Lista aplicaciones Win32/UWP instaladas y ofrece Destrucción Forzada para eliminar software rebelde y sus restos en el Registro."],
+    ["BLOATWARE", "Eliminador de Bloatware: Detecta y desinstala aplicaciones preinstaladas innecesarias de Windows (AppX/Provisioned) liberando RAM y procesos en segundo plano."],
+    ["GESTOR DE PROCESOS", "Gestor de Procesos: Monitoriza consumo de CPU/RAM/hilos en tiempo real y permite terminar procesos o árboles completos con escudo anti-BSOD integrado."],
+    ["GESTOR DE SERVICIOS", "Gestor de Servicios Win32: Permite iniciar, detener, reiniciar y cambiar el tipo de inicio (Automático, Manual, Deshabilitado) protegiendo servicios vitales del kernel."],
+    ["INICIO", "Gestor y Analizador de Inicio: Audita entradas Run/RunOnce, carpetas Startup, StartupApproved y tareas programadas que ralentizan el arranque de Windows."],
+    ["OPTIMIZAR DISCO", "Optimizador de Disco: Ejecuta TRIM inteligente en unidades NVMe/SSD, desfragmentación en HDD mecánicos y motor nativo para volúmenes FAT32/exFAT."],
+    ["REPARAR RED", "Reparar Red Total: Restablece pila Winsock, catálogo TCP/IP, renueva concesiones DHCP, vacía caché DNS y aplica perfiles DNS rápidos (Cloudflare, Google, Quad9)."],
+    ["TRAZADOR DE RUTAS", "Trazador de Rutas (Tracert): Muestra salto a salto cada nodo y latencia entre tu equipo y cualquier dominio o servidor remoto."],
+    ["GESTOR DE PUERTOS", "Gestor de Puertos y Firewall: Lista sockets TCP/UDP activos, identifica el proceso propietario, verifica su firma digital Authenticode y bloquea IPs maliciosas."],
+    ["ESCANEO DE SEGURIDAD", "Escaneo de Seguridad y Auditor: Evalúa el estado de Windows Defender, Firewall, UAC, BitLocker, RDP y políticas críticas asignando una puntuación de 0 a 100."],
+    ["REPARAR SISTEMA", "Reparar Sistema (SFC / DISM): Ejecuta comprobación y reparación automática de archivos protegidos de Windows e imagen del sistema (RestoreHealth)."],
+    ["DRIVERS", "Actualizador de Drivers: Inventaría controladores instalados mediante pnputil/WMI, detecta dispositivos con error y respalda drivers críticos."],
+    ["CAZADOR DE ARCHIVOS", "Cazador de Archivos: Búsqueda ultrarrápida por nombre, extensión, tamaño mínimo o fecha de modificación en cualquier unidad."],
+    ["FORMATEO SEGURO", "Formateo Seguro de Unidades: Formatea unidades USB o particiones secundarias en NTFS, exFAT o FAT32 con bloqueo estricto sobre la unidad del sistema operativo."],
+    ["PARTICIONES", "Gestor de Particiones GPT/MBR: Visualiza discos y volúmenes mediante gráfico circular/proporcional con cola transaccional segura y doble confirmación."],
+    ["ASISTENTE DE VOZ", "Asistente de Voz Vesna (Sherpa-ONNX): Abre el panel de control vocal neuronal 100 % offline con ajuste de velocidad, ganancia (0 %–150 %) y modelos multilingües."],
+    ["PROGRAMADOR DE TAREAS", "Programador de Tareas (--silent): Configura ejecuciones automáticas periódicas en el Programador de Windows en modo silencioso sin ventanas."],
+    ["EXPORTACIÓN", "Exportación Ejecutiva PDF (QuestPDF): Genera informes técnicos profesionales en PDF con métricas del sistema, resultados de auditoría y marca corporativa."],
+    ["MASTERLOG", "MasterLog y Auditoría: Abre el visor de registros detallados de todas las operaciones, diagnósticos y simulaciones realizadas."]
+  ];
+  document.querySelectorAll(".wpf-sidebar button").forEach(function (btn) { var t = btn.textContent.toUpperCase(); for (var i = 0; i < byText.length; i++) { if (t.indexOf(byText[i][0]) !== -1) { btn.title = byText[i][1]; btn.setAttribute("aria-label", byText[i][1]); break; } } });
+  var botMap = { widgets: "Widgets HUD Flotantes: Abre el selector de los 3 monitores flotantes siempre visibles (Anillos Circulares, Barra Superior y Osciloscopio ECG).", soporte: "Soporte Técnico Oficial: Abre la ventana de asistencia de SNK Pro Developments con verificación Captcha Visual y Audible.", manual_pdf: "Manual Integral PDF: Abre o descarga la documentación completa oficial de Master Commander v1.0.0.", guia: "Guía Interactiva de 24 Módulos: Inicia el recorrido guiado paso a paso por todas las capacidades de la suite.", idioma_sim: "Selector de 10 Idiomas: Cambia el idioma de la interfaz en tiempo real (ES, CA, EN, PT, IT, FR, ZH, HI, AR con RTL y RU).", leeme: "Visor Técnico LEEME: Muestra la ficha técnica rápida, arquitectura, modos de operación y atajos de teclado.", update: "Actualizar OTA: Comprueba en GitHub Releases si existe una nueva versión oficial verificada mediante SHA-256.", config: "Configuración General: Personaliza botones visibles, colores HUD, muestreo de sensores, tareas --silent y parámetros de voz.", consolas: "Consolas Administrativas: Lanza terminales CMD o PowerShell con privilegios elevados de Administrador.", vesna_panel: "Configuración de Voz Vesna: Ajusta volumen, velocidad de lectura y lectura automática de controles al navegar.", tutorial: "Tutorial Interactivo: Inicia la visita guiada rápida sobre el uso seguro de la consola y el Modo Simulación.", donaciones: "Apoyar el Proyecto / Donaciones: Abre la sección de Mecenazgo e Inclusión Digital para colaborar con el desarrollo gratuito." };
+  document.querySelectorAll(".wpf-bottombar [data-action]").forEach(function (b) { var k = b.getAttribute("data-action"); if (botMap[k]) { b.title = botMap[k]; b.setAttribute("aria-label", botMap[k]); } });
+  var vb = document.getElementById("sim-vesna-btn"); if (vb) { vb.title = "Asistente de Voz Neuronal Vesna (Sherpa-ONNX Offline): Haz clic para activar o silenciar la narración vocal de la consola y sus herramientas."; vb.setAttribute("aria-label", vb.title); }
+});
