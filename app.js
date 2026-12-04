@@ -1388,3 +1388,54 @@ window.addEventListener("load", function () {
     else if (!big && win.classList.contains("is-maximized")) win.classList.remove("is-maximized");
   }).observe(win, { attributes: true, attributeFilter: ["class", "style"] });
 });
+window.addEventListener("load", function () {
+  window.MC_LANG_SEQ = 0; window.MC_ACTIVE_DICT = null;
+  var voiceMap = { ES: "es-ES", CA: "ca-ES", EN: "en-US", PT: "pt-PT", IT: "it-IT", FR: "fr-FR", ZH: "zh-CN", HI: "hi-IN", AR: "ar-SA", RU: "ru-RU" };
+  var norm = function (s) { return (s || "").replace(/\s+/g, " ").trim(); };
+  window.MC_APPLY_LANGUAGE_ATOMIC = function (rawLang) {
+    var lang = (rawLang || "ES").toUpperCase();
+    var packs = window.MC_LANG_PACKS;
+    if (!packs || !packs[lang] || !packs.ES) return;
+    var seq = ++window.MC_LANG_SEQ;
+    window.MC_ACTIVE_DICT = null;
+    try { sessionStorage.removeItem("mc_i18n_cache"); localStorage.setItem("mc_web_lang", lang); } catch (e) {}
+    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    var esPack = packs.ES, targetPack = packs[lang], lookup = Object.create(null);
+    Object.keys(esPack).forEach(function (k) { lookup[esPack[k]] = targetPack[k] || esPack[k]; });
+    window.MC_ACTIVE_DICT = lookup;
+    document.documentElement.lang = lang.toLowerCase();
+    document.documentElement.dir = lang === "AR" ? "rtl" : "ltr";
+    window.MC_WEB_VOICE_LANG = voiceMap[lang] || "es-ES";
+    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+    var node;
+    while ((node = walker.nextNode())) {
+      if (seq !== window.MC_LANG_SEQ) return;
+      var p = node.parentElement;
+      if (!p || p.tagName === "SCRIPT" || p.tagName === "STYLE" || p.id === "sim-console-output") continue;
+      if (!node._mcOrigEs) node._mcOrigEs = norm(node.nodeValue);
+      var key = node._mcOrigEs;
+      if (key && lookup[key]) {
+        var lead = (node.nodeValue.match(/^\s*/) || [""])[0], trail = (node.nodeValue.match(/\s*$/) || [""])[0];
+        node.nodeValue = lead + lookup[key] + trail;
+      }
+    }
+    document.querySelectorAll("[title],[placeholder],[aria-label],[data-tooltip]").forEach(function (el) {
+      if (seq !== window.MC_LANG_SEQ) return;
+      ["title", "placeholder", "aria-label", "data-tooltip"].forEach(function (attr) {
+        var v = el.getAttribute(attr); if (!v) return;
+        var origAttr = "data-orig-" + attr;
+        if (!el.hasAttribute(origAttr)) el.setAttribute(origAttr, norm(v));
+        var k = el.getAttribute(origAttr);
+        if (k && lookup[k]) el.setAttribute(attr, lookup[k]);
+      });
+    });
+    var simLangBtn = document.querySelector('[data-action="idioma_sim"]');
+    if (simLangBtn) simLangBtn.textContent = "🌐 " + lang;
+  };
+  document.addEventListener("click", function (e) {
+    var opt = e.target.closest("[data-lang], .lang-option, #web-lang-menu button, #web-lang-menu a");
+    if (!opt) return;
+    var code = (opt.getAttribute("data-lang") || opt.textContent.trim().slice(0, 2)).toUpperCase();
+    if (window.MC_LANG_PACKS && window.MC_LANG_PACKS[code]) setTimeout(function () { window.MC_APPLY_LANGUAGE_ATOMIC(code); }, 10);
+  }, true);
+});
