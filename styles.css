@@ -1945,3 +1945,23 @@ html, body {
   .emblem-frame { padding: 18px 18px 14px !important; }
   .hero-logo-mc { max-width: 215px !important; margin-bottom: 12px !important; }
 }
+@media (min-width: 981px) {
+  .hud-navbar .nav-inner { height: 52px !important; }
+  .hero-section { padding: 14px 0 14px !important; }
+  .hero-grid { grid-template-columns: 1.45fr 0.65fr !important; gap: 20px !important; align-items: start !important; }
+  .hud-pill { margin-bottom: 6px !important; padding: 3px 10px !important; font-size: 0.70rem !important; }
+  .hero-title { font-size: 2.35rem !important; margin-bottom: 6px !important; line-height: 1.05 !important; }
+  .hero-subtitle { font-size: 0.94rem !important; margin-bottom: 6px !important; line-height: 1.32 !important; }
+  .hero-description { font-size: 0.80rem !important; margin-bottom: 8px !important; line-height: 1.38 !important; }
+  #hero-social-slot { display: flex !important; flex-wrap: wrap !important; gap: 8px !important; margin: 8px 0 10px !important; }
+  .emblem-frame { padding: 12px 14px 10px !important; }
+  .hero-logo-mc { max-width: 165px !important; margin-bottom: 8px !important; }
+  .emblem-caption { padding-top: 8px !important; font-size: 0.66rem !important; }
+  .download-actions { grid-column: 1 / -1 !important; display: grid !important; grid-template-columns: repeat(4, 1fr) !important; gap: 10px !important; margin: 4px 0 8px !important; }
+  .download-actions .btn-cyber { padding: 8px 11px !important; gap: 9px !important; }
+  .download-actions .btn-icon { font-size: 1.2rem !important; }
+  .download-actions .btn-meta strong { font-size: 0.84rem !important; line-height: 1.2 !important; }
+  .download-actions .btn-meta small { font-size: 0.68rem !important; line-height: 1.2 !important; }
+  .release-telemetry-box { grid-column: 1 / -1 !important; display: flex !important; flex-wrap: wrap !important; justify-content: space-between !important; align-items: center !important; padding: 7px 14px !important; font-size: 0.74rem !important; }
+  .telemetry-row, .sha-row { margin-bottom: 0 !important; }
+}
