@@ -1379,4 +1379,5 @@ window.addEventListener("load", function () {
     };
   }
 });
-window.addEventListener("load",function(){var w=document.getElementById("wpf-sim-window"),b=document.getElementById("sim-max-btn");if(w&&b){b.addEventListener("click",function(e){e.stopImmediatePropagation();var on=!w.classList.contains("is-maximized");w.className=on?"wpf-window is-maximized":"wpf-window";w.removeAttribute("style");b.textContent=on?"❐":"□";},true);}});
+window.addEventListener("load",function(){var w=document.getElementById("wpf-sim-window"),b=document.getElementById("sim-max-btn");if(w&&b){b.addEventListener("click",function(e){e.stopImmediatePropagation();var on=!w.classList.contains("is-maximized");w.classList.toggle("is-maximized",on);w.removeAttribute("style");b.textContent=on?"❐":"□";},true);}});
+
