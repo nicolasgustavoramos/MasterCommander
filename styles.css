@@ -2058,3 +2058,4 @@ html, body {
 .wpf-window.is-maximized .wpf-body { flex: 1 1 auto !important; height: 100% !important; max-height: none !important; min-height: 0 !important; align-items: stretch !important; overflow: hidden !important; }
 .wpf-window.is-maximized .wpf-sidebar, .wpf-window.is-maximized .wpf-console-wrap { height: 100% !important; max-height: none !important; min-height: 0 !important; }
 .wpf-window.is-maximized .wpf-status-row, .wpf-window.is-maximized .wpf-bottombar { flex-shrink: 0 !important; margin-top: 0 !important; }
+.wpf-window.is-minimized .wpf-body, .wpf-window.is-minimized .wpf-status-row, .wpf-window.is-minimized .wpf-bottombar { display: none !important; }
