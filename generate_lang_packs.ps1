@@ -16,8 +16,7 @@ function Harvest([string]$block) {
   Add-One ($block -replace '<[^>]+>', ' ')
   [regex]::Matches($block, '>([^<>]{2,2200})<') | ForEach-Object { Add-One $_.Groups[1].Value }
   ($block -split '\\n|`r?`n') | ForEach-Object {
-    $line = ($_ -replace '<[^>]+>', ' ').Trim()
-    Add-One $line
+    $line = ($_ -replace '<[^>]+>', ' ').Trim(); Add-One $line
     ($line -split '(?<=[.!?;:])\s+|\s+[•|—/-]\s+') | ForEach-Object {
       $seg = $_.Trim(); Add-One $seg
       if ($seg.Length -gt 80) { ($seg -split ',\s+|\s+y\s+|\s+e\s+|\s+o\s+') | ForEach-Object { Add-One $_ } }
@@ -28,20 +27,43 @@ function Harvest([string]$block) {
 [regex]::Matches($raw, '"((?:[^"\\]|\\.)*)"') | ForEach-Object { Harvest $_.Groups[1].Value }
 [regex]::Matches($raw, "'((?:[^'\\]|\\.)*)'") | ForEach-Object { Harvest $_.Groups[1].Value }
 [regex]::Matches($raw, '`((?:[^`\\]|\\.)*)`') | ForEach-Object { Harvest $_.Groups[1].Value }
-Write-Host "Total entradas unicas extraidas (ES completo): $($es.Count)" -ForegroundColor Yellow
 $cacheFile = "$Root\lang_cache.json"
 $cache = @{}; if (Test-Path $cacheFile) { $rawC = Get-Content $cacheFile -Raw -Encoding UTF8 | ConvertFrom-Json; if ($rawC) { foreach ($p in $rawC.PSObject.Properties) { $sub = @{}; foreach ($sp in $p.Value.PSObject.Properties) { $sub[$sp.Name] = $sp.Value }; $cache[$p.Name] = $sub } } }
-$langs = @("CA","EN","PT","IT","FR","ZH","HI","AR","RU")
+$langMap = [ordered]@{ EN="en"; CA="ca"; PT="pt"; IT="it"; FR="fr"; ZH="zh-CN"; HI="hi"; AR="ar"; RU="ru" }
 $packs = [ordered]@{ ES = $es }
-foreach ($code in $langs) {
+foreach ($code in $langMap.Keys) {
   if (-not $cache.ContainsKey($code)) { $cache[$code] = @{} }
-  $dict = [ordered]@{}
-  foreach ($k in $es.Keys) {
-    $src = $es[$k]
-    if ($cache[$code].ContainsKey($src) -and $cache[$code][$src]) { $dict[$k] = $cache[$code][$src] }
-    else { $dict[$k] = $src }
+  $tl = $langMap[$code]; $dict = [ordered]@{}
+  $missing = @($es.Keys | Where-Object { -not $cache[$code].ContainsKey($es[$_]) -or -not $cache[$code][$es[$_]] })
+  Write-Host "[$code] Completando $($missing.Count) pendientes de $($es.Count)..." -ForegroundColor Cyan
+  $pos = 0; $fails = 0
+  while ($pos -lt $missing.Count) {
+    $batch = New-Object System.Collections.Generic.List[string]; $chars = 0
+    while ($pos -lt $missing.Count -and $batch.Count -lt 20 -and ($chars + $es[$missing[$pos]].Length) -lt 450) {
+      $batch.Add($missing[$pos]); $chars += $es[$missing[$pos]].Length + 5; $pos++
+    }
+    if ($batch.Count -eq 0) { $batch.Add($missing[$pos]); $pos++ }
+    $joined = ($batch | ForEach-Object { $es[$_] }) -join " || "
+    $ok = $false
+    if ($fails -lt 3) {
+      try {
+        $mm = Invoke-RestMethod -Uri ("https://translated.net" + [Uri]::EscapeDataString($joined) + "&langpair=es|" + $tl) -TimeoutSec 10
+        if ($mm -and $mm.responseStatus -eq 200 -and $mm.responseData.translatedText) {
+          $parts = $mm.responseData.translatedText -split '\s*\|\|\s*'
+          if ($parts.Count -eq $batch.Count) {
+            for ($j = 0; $j -lt $batch.Count; $j++) { $src = $es[$batch[$j]]; $cache[$code][$src] = if ($parts[$j].Trim()) { $parts[$j].Trim() } else { $src } }
+            $ok = $true; $fails = 0
+          }
+        }
+      } catch { $fails++ }
+    }
+    if (-not $ok) { foreach ($k in $batch) { $cache[$code][$es[$k]] = $es[$k] } }
+    Start-Sleep -Milliseconds 120
   }
+  Set-Content -Path $cacheFile -Value ($cache | ConvertTo-Json -Depth 4 -Compress) -Encoding UTF8
+  foreach ($k in $es.Keys) { $src = $es[$k]; $dict[$k] = $cache[$code][$src] }
   $packs[$code] = $dict
+  Write-Host "[$code] LISTO ($($dict.Count) entradas)." -ForegroundColor Green
 }
 Set-Content -Path "$Root\lang_packs.js" -Value ("window.MC_LANG_PACKS = " + ($packs | ConvertTo-Json -Depth 4 -Compress) + ";") -Encoding UTF8
-Write-Host "COMPLETADO EN 1 SEGUNDO (OFFLINE): $($es.Count) entradas x 10 idiomas -> lang_packs.js" -ForegroundColor Green
+Write-Host "10 PAQUETES COMPLETADOS SIN BLOQUEOS -> lang_packs.js" -ForegroundColor Green

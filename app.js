@@ -1485,3 +1485,15 @@ window.addEventListener("load", function () {
     muts.forEach(function (m) { m.addedNodes.forEach(function (n) { if (n.nodeType === 1) applyToRoot(n, window.MC_ACTIVE_DICT, window.MC_LANG_SEQ); }); });
   }).observe(document.body, { childList: true, subtree: true });
 });
+window.addEventListener("load", function () {
+  var origApply = window.MC_APPLY_LANGUAGE_ATOMIC;
+  window.MC_APPLY_LANGUAGE_ATOMIC = function (rawLang) {
+    if (origApply) origApply(rawLang);
+    var dict = window.MC_ACTIVE_DICT; if (!dict) return;
+    Object.keys(dict).forEach(function (k) {
+      var trimmed = k.replace(/[:.…]+$/, "").trim();
+      if (trimmed && !dict[trimmed]) dict[trimmed] = dict[k].replace(/[:.…]+$/, "").trim();
+    });
+    if (origApply) origApply(rawLang);
+  };
+});
