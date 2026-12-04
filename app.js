@@ -1275,3 +1275,37 @@ window.addEventListener("load", function () {
     document.getElementById("sm-hud-btn").onclick = function (e) { e.stopPropagation(); window.MC_HUD_ON = !window.MC_HUD_ON; this.textContent = window.MC_HUD_ON ? "HUD" : "No HUD"; this.classList.toggle("active", window.MC_HUD_ON); var tel = document.querySelector(".wpf-telemetry-strip"); if (tel) tel.style.visibility = window.MC_HUD_ON ? "visible" : "hidden"; };
   }
 });
+window.addEventListener("load", function () {
+  var win = document.getElementById("wpf-sim-window"), vBtn = document.getElementById("sim-vesna-btn"), topV = document.getElementById("web-voice-toggle");
+  var syncBothVoice = function (on) {
+    window.MC_SIM_VOICE_ON = !!on;
+    if (vBtn) { vBtn.classList.toggle("active", !!on); vBtn.style.opacity = on ? "1" : "0.45"; vBtn.style.boxShadow = on ? "0 0 12px var(--sim-accent)" : "none"; vBtn.style.background = on ? "rgba(0,255,65,0.22)" : ""; }
+    if (topV) { topV.classList.toggle("active", !!on); topV.textContent = on ? "🔊 VOZ ON" : "🔇 VOZ OFF"; }
+  };
+  var sayNow = function (txt) {
+    if (!("speechSynthesis" in window)) return;
+    window.speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(txt); u.lang = "es-ES";
+    u.rate = window.MC_VESNA_RATE || 1.0; u.volume = Math.min(1, (window.MC_VESNA_VOL != null ? window.MC_VESNA_VOL : 100) / 100);
+    window.speechSynthesis.speak(u);
+  };
+  if (vBtn) {
+    var oldVm = document.getElementById("sim-vesna-menu"); if (oldVm) oldVm.remove();
+    vBtn.parentElement.style.position = "relative";
+    var vm = document.createElement("div"); vm.id = "sim-vesna-menu";
+    vm.style.cssText = "display:none;position:absolute;bottom:38px;left:0;background:#050B08;border:1px solid var(--sim-accent);padding:6px;flex-direction:column;gap:4px;z-index:90;min-width:185px;font-size:0.76rem;";
+    vm.innerHTML = '<div class="vesna-sub-item"><button type="button" class="skin-chip" style="width:100%;display:flex;justify-content:space-between;"><span>Velocidad</span><span>▸</span></button><div class="vesna-sub-fly"><div style="display:flex;justify-content:space-between;margin-bottom:4px;"><span>Velocidad</span><strong id="vm-rate-val">1.0x</strong></div><input type="range" id="vm-rate" min="0.5" max="2.0" step="0.1" value="1.0" style="width:100%;accent-color:var(--sim-accent);"></div></div><div class="vesna-sub-item"><button type="button" class="skin-chip" style="width:100%;display:flex;justify-content:space-between;"><span>Volumen</span><span>▸</span></button><div class="vesna-sub-fly"><div style="display:flex;justify-content:space-between;margin-bottom:4px;"><span>Volumen</span><strong id="vm-vol-val">100%</strong></div><input type="range" id="vm-vol" min="0" max="150" step="5" value="100" style="width:100%;accent-color:var(--sim-accent);"></div></div><button type="button" class="skin-chip" id="vm-test" style="text-align:left;">▶ Probar Voz</button>';
+    vBtn.parentElement.appendChild(vm);
+    vBtn.onclick = function (e) { e.stopPropagation(); vm.style.display = "none"; var next = !window.MC_SIM_VOICE_ON; syncBothVoice(next); if (next) sayNow("Asistente vocal Vesna activado."); else if ("speechSynthesis" in window) window.speechSynthesis.cancel(); };
+    vBtn.oncontextmenu = function (e) { e.preventDefault(); e.stopPropagation(); vm.style.display = vm.style.display === "flex" ? "none" : "flex"; };
+    vm.onclick = function (e) { e.stopPropagation(); };
+    document.addEventListener("click", function () { vm.style.display = "none"; });
+    document.getElementById("vm-rate").oninput = function (e) { window.MC_VESNA_RATE = parseFloat(e.target.value); document.getElementById("vm-rate-val").textContent = window.MC_VESNA_RATE.toFixed(1) + "x"; var tr = document.getElementById("voice-rate-range"); if (tr) tr.value = window.MC_VESNA_RATE; if (window.MC_SIM_VOICE_ON) sayNow("Velocidad " + window.MC_VESNA_RATE.toFixed(1)); };
+    document.getElementById("vm-vol").oninput = function (e) { window.MC_VESNA_VOL = parseInt(e.target.value, 10); document.getElementById("vm-vol-val").textContent = window.MC_VESNA_VOL + "%"; if (window.MC_SIM_VOICE_ON) sayNow("Volumen " + window.MC_VESNA_VOL + " por ciento"); };
+    document.getElementById("vm-test").onclick = function () { syncBothVoice(true); sayNow("Master Commander listo. Todos los módulos operativos."); };
+    if (topV) topV.addEventListener("click", function () { setTimeout(function () { syncBothVoice(topV.classList.contains("active")); }, 20); });
+    syncBothVoice(topV && topV.classList.contains("active"));
+  }
+  var hudBtn = document.getElementById("sm-hud-btn");
+  if (hudBtn) hudBtn.onclick = function (e) { e.stopPropagation(); window.MC_HUD_ON = !window.MC_HUD_ON; this.textContent = window.MC_HUD_ON ? "HUD" : "No HUD"; this.classList.toggle("active", window.MC_HUD_ON); document.querySelectorAll(".wpf-telemetry, .wpf-telemetry-strip").forEach(function (el) { el.style.display = window.MC_HUD_ON ? "" : "none"; }); };
+});
