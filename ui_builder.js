@@ -68,7 +68,7 @@
     encMount.innerHTML =
       '<div class="section-header"><span class="section-kicker">// AUDITORIA FORENSE DEL 100% DE LOS 52 ARCHIVOS</span><h2>Enciclopedia Tecnica, Codigo Fuente y Arquitectura</h2><p>Explora el arbol completo de los 3 proyectos, tesis, manual operativo, 4 diagramas de arquitectura y auditoria.</p></div>' +
       '<div class="encyclopedia-search-bar"><span class="search-icon">🔍</span><input type="search" id="global-search-input" placeholder="Buscar archivo, clase, metodo, comando Win32 o caracteristica..." /><span id="search-results-count">52 archivos indexados</span></div>' +
-      '<div class="enc-tabs"><button type="button" class="enc-tab active" data-tab="tab-tree">📁 52 Archivos y Sinopsis</button><button type="button" class="enc-tab" data-tab="tab-tesis">📘 Tesis y FODA</button><button type="button" class="enc-tab" data-tab="tab-manual">📖 Manual Integral</button><button type="button" class="enc-tab" data-tab="tab-diagrams">🔀 4 Diagramas Mermaid</button><button type="button" class="enc-tab" data-tab="tab-audit">🛡️ Auditoria Forense</button></div>' +
+      '<div class="enc-tabs"><button type="button" class="enc-tab active" data-tab="tab-tree">📁 52 Archivos y Sinopsis</button><button type="button" class="enc-tab" data-tab="tab-tesis">📘 Tesis y FODA</button><button type="button" class="enc-tab" data-tab="tab-manual">📖 Manual Integral</button><button type="button" class="enc-tab" data-tab="tab-diagrams">🔀 Diagramas de Arquitectura</button><button type="button" class="enc-tab" data-tab="tab-audit">🛡️ Auditoria Forense</button></div>' +
       '<div id="tab-tree" class="enc-panel active"><div class="code-explorer-layout"><div class="file-tree-pane"><div class="pane-header">SOLUCION COMPLETA (52 ARCHIVOS)</div><div id="project-file-tree" class="tree-list"></div></div><div class="file-detail-pane" id="file-detail-viewer"></div></div></div>' +
       '<div id="tab-tesis" class="enc-panel"><div id="tesis-content-container" class="doc-grid"></div></div>' +
       '<div id="tab-manual" class="enc-panel"><div id="manual-content-container" class="doc-grid"></div></div>' +
@@ -83,9 +83,11 @@
 
   var footMount = document.getElementById("footer-mount");
   if (footMount) {
-    footMount.innerHTML = '<div class="container footer-grid"><div class="footer-brand"><img src="assets/img/logo.png" alt="SNK" class="footer-snk-logo" /><div><strong>SNK Pro Developments © 2026</strong><p>Ingenieria de Software Nativo para Windows • Master Commander v1.0.0</p></div></div><div class="footer-links"><a href="' + ghBase + '" target="_blank">Repositorio GitHub</a><a href="' + ghBase + s + 'releases" target="_blank">Releases Oficiales</a><a href="' + ghBase + s + 'issues" target="_blank">Soporte e Issues</a><a href="https://git://hub.comnicolasgustavoramos/MasterCommander/discussions" target="_blank">Foro y Discussions</a></div></div>';
+    footMount.innerHTML = '<div class="container footer-grid"><div class="footer-brand"><img src="assets/img/logo.png" alt="SNK" class="footer-snk-logo" /><div><strong>SNK Pro Developments © 2026</strong><p>Ingenieria de Software Nativo para Windows • Master Commander v1.0.0</p></div></div><div class="footer-links"><a href="' + ghBase + '" target="_blank">Repositorio GitHub</a><a href="' + ghBase + s + 'releases" target="_blank">Releases Oficiales</a><a href="' + ghBase + s + 'issues" target="_blank">Soporte e Issues</a><a href="https://github.com/nicolasgustavoramos/MasterCommander/discussions" target="_blank">Foro y Discussions</a></div></div>';
   }
 };
+
+
 
 
 

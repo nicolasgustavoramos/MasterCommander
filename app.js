@@ -814,7 +814,7 @@ window.renderEncyclopedia = function () {
     var host = document.querySelector("#tab-diagrams .diagrams-grid");
     if (!host) return;
     var tabBtn = document.querySelector('[data-tab="tab-diagrams"]');
-    if (tabBtn) tabBtn.textContent = "🔀 6 Diagramas de Arquitectura";
+    if (tabBtn) tabBtn.textContent = "🔀 Diagramas de Arquitectura";
 
     function node(x, y, w, h, title, sub, border) {
       var stroke = border || "#00FF41";
@@ -1024,4 +1024,16 @@ window.addEventListener("load", function () {
   if (hs) hs.innerHTML = '<a href="' + gh + '" target="_blank" rel="noopener" class="hud-ctrl-btn" style="border-color:#D4FF00;color:#D4FF00;">⭐ DAR ESTRELLA (<span id="gh-stars-count">0</span>)</a><a href="' + gh + '/discussions" target="_blank" rel="noopener" class="hud-ctrl-btn">💬 FORO Y FEEDBACK</a><button type="button" onclick="window.shareMasterCommander()" class="hud-ctrl-btn">📤 COMPARTIR</button>';
   var sec = document.getElementById("apoyo");
   if (sec) { var ul = sec.querySelector(".cards-grid .hud-card:last-child ul"); if (ul) ul.innerHTML = '<li><strong>1. Estrella en GitHub (Gratis):</strong> <a href="' + gh + '" target="_blank" rel="noopener" style="color:#00FF41;font-weight:bold;">Dar ⭐ Star al repositorio oficial ↗</a></li><li><strong>2. Foro y Feedback:</strong> <a href="' + gh + '/discussions" target="_blank" rel="noopener" style="color:#00FF41;font-weight:bold;">Participar en GitHub Discussions ↗</a></li><li><strong>3. Compartir y Difundir:</strong> <a href="#" onclick="event.preventDefault();window.shareMasterCommander();" style="color:#00FF41;font-weight:bold;">Copiar o compartir enlace del portal ↗</a></li>'; }
+});
+
+window.addEventListener("load",function(){var b=document.getElementById("manual-pdf-bar");if(b)b.remove();});
+window.addEventListener("load", function () {
+  var s = String.fromCharCode(47);
+  var gh = "https:" + s + s + "github.com" + s + "nicolasgustavoramos" + s + "MasterCommander";
+  var web = "https:" + s + s + "nicolasgustavoramos.github.io" + s + "MasterCommander" + s;
+  window.shareMasterCommander = function () { if (navigator.share) { navigator.share({ title: "Master Commander v1.0.0", text: "Suite gratuita, inclusiva y forense para Windows 10/11 x64", url: web }); } else if (navigator.clipboard) { navigator.clipboard.writeText(web); alert("Enlace copiado al portapapeles: " + web); } };
+  var hs = document.getElementById("hero-social-slot");
+  if (hs) hs.innerHTML = '<a href="' + gh + '" target="_blank" rel="noopener" class="hud-ctrl-btn" style="border-color:#D4FF00;color:#D4FF00;">⭐ DAR ESTRELLA (<span id="gh-stars-count">0</span>)</a><a href="' + gh + s + 'discussions" target="_blank" rel="noopener" class="hud-ctrl-btn">💬 FORO Y FEEDBACK</a><button type="button" onclick="window.shareMasterCommander()" class="hud-ctrl-btn">📤 COMPARTIR</button>';
+  var sec = document.getElementById("apoyo");
+  if (sec) { var ul = sec.querySelector(".cards-grid .hud-card:last-child ul"); if (ul) ul.innerHTML = '<li><strong>1. Estrella en GitHub (Gratis):</strong> <a href="' + gh + '" target="_blank" rel="noopener" style="color:#00FF41;font-weight:bold;">Dar ⭐ Star al repositorio oficial ↗</a></li><li><strong>2. Foro y Feedback:</strong> Propón mejoras en <a href="' + gh + s + 'discussions" target="_blank" rel="noopener" style="color:#00FF41;font-weight:bold;">GitHub Discussions ↗</a> o mediante <a href="#" onclick="event.preventDefault();window.openSnkSupportModal();" style="color:#00FF41;font-weight:bold;">Soporte Técnico</a>.</li><li><strong>3. Aporte Directo / Patrocinio:</strong> <a href="' + gh + '" target="_blank" rel="noopener" style="color:#00FF41;font-weight:bold;">Apoyar el proyecto en GitHub ↗</a> • <a href="#" onclick="event.preventDefault();window.shareMasterCommander();" style="color:#00FF41;font-weight:bold;">Compartir ↗</a></li>'; }
 });
