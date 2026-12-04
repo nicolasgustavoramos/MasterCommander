@@ -1094,3 +1094,11 @@ window.addEventListener("load", function () {
   var vGear = document.getElementById("web-voice-settings-btn"); if (vGear) vGear.title = "Ajusta la velocidad de lectura, el volumen y prueba la síntesis vocal de Vesna.";
 });
 
+window.addEventListener("load", function () {
+  var c7 = Array.from(document.querySelectorAll("article")).find(function (a) { return a.textContent.indexOf("7. Automatización") !== -1; });
+  if (!c7 || !c7.parentElement || document.getElementById("arsenal-visual-banner")) return;
+  var box = document.createElement("article"); box.id = "arsenal-visual-banner"; box.className = c7.className;
+  box.style.cssText = "grid-column: span 2; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; height: 100%; overflow: hidden;";
+  box.innerHTML = '<img src="assets/img/banner_arsenal_mc.jpg" alt="Master Commander Software Suite — Arquitectura Visual HUD" style="width:100%;flex:1;min-height:220px;object-fit:cover;border-radius:6px;border:1px solid rgba(0,255,65,0.38);" /><div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:0.74rem;color:#8CB898;"><span>// ECOSISTEMA NATIVO X64 • 33 HERRAMIENTAS + TELEMETRÍA EN VIVO</span><strong style="color:#00FF41;">SNK PRO DEVELOPMENTS</strong></div>';
+  c7.parentElement.appendChild(box);
+});
