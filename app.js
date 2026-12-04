@@ -1497,3 +1497,14 @@ window.addEventListener("load", function () {
     if (origApply) origApply(rawLang);
   };
 });
+window.addEventListener("load", function () {
+  window.translateDomTree = function () {};
+  var prevApplyWeb = window.applyWebLanguage;
+  window.applyWebLanguage = function (code) {
+    if (prevApplyWeb) prevApplyWeb(code);
+    if (window.MC_APPLY_LANGUAGE_ATOMIC) window.MC_APPLY_LANGUAGE_ATOMIC(code);
+  };
+  var saved = null;
+  try { saved = localStorage.getItem("mc_web_lang"); } catch (e) {}
+  if (saved && saved !== "ES" && window.MC_APPLY_LANGUAGE_ATOMIC) window.MC_APPLY_LANGUAGE_ATOMIC(saved);
+});
