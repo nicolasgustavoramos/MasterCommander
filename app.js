@@ -1439,3 +1439,49 @@ window.addEventListener("load", function () {
     if (window.MC_LANG_PACKS && window.MC_LANG_PACKS[code]) setTimeout(function () { window.MC_APPLY_LANGUAGE_ATOMIC(code); }, 10);
   }, true);
 });
+window.addEventListener("load", function () {
+  var norm = function (s) { return (s || "").replace(/\s+/g, " ").trim(); };
+  var trSmart = function (orig, dict) {
+    if (!orig || !dict) return orig;
+    if (dict[orig]) return dict[orig];
+    var parts = orig.split(/([.!?;:]\s+|\s+[•|—]\s+|,\s+)/);
+    if (parts.length > 1) {
+      var changed = false;
+      var rebuilt = parts.map(function (p) { var k = norm(p); if (k && dict[k]) { changed = true; return dict[k]; } return p; }).join("");
+      if (changed) return rebuilt;
+    }
+    return orig;
+  };
+  var applyToRoot = function (root, dict, seq) {
+    if (!root || !dict) return;
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), node;
+    while ((node = walker.nextNode())) {
+      if (seq && seq !== window.MC_LANG_SEQ) return;
+      var p = node.parentElement;
+      if (!p || p.tagName === "SCRIPT" || p.tagName === "STYLE") continue;
+      if (!node._mcOrigEs) node._mcOrigEs = norm(node.nodeValue);
+      var k = node._mcOrigEs;
+      if (k) { var tr = trSmart(k, dict); var lead = (node.nodeValue.match(/^\s*/) || [""])[0], trail = (node.nodeValue.match(/\s*$/) || [""])[0]; node.nodeValue = lead + tr + trail; }
+    }
+    if (root.querySelectorAll) {
+      root.querySelectorAll("[title],[placeholder],[aria-label],[data-tooltip]").forEach(function (el) {
+        ["title", "placeholder", "aria-label", "data-tooltip"].forEach(function (a) {
+          var v = el.getAttribute(a); if (!v) return;
+          var oa = "data-orig-" + a;
+          if (!el.hasAttribute(oa)) el.setAttribute(oa, norm(v));
+          var k = el.getAttribute(oa);
+          if (k) el.setAttribute(a, trSmart(k, dict));
+        });
+      });
+    }
+  };
+  var origApply = window.MC_APPLY_LANGUAGE_ATOMIC;
+  window.MC_APPLY_LANGUAGE_ATOMIC = function (lang) {
+    if (origApply) origApply(lang);
+    if (window.MC_ACTIVE_DICT) applyToRoot(document.body, window.MC_ACTIVE_DICT, window.MC_LANG_SEQ);
+  };
+  new MutationObserver(function (muts) {
+    if (!window.MC_ACTIVE_DICT) return;
+    muts.forEach(function (m) { m.addedNodes.forEach(function (n) { if (n.nodeType === 1) applyToRoot(n, window.MC_ACTIVE_DICT, window.MC_LANG_SEQ); }); });
+  }).observe(document.body, { childList: true, subtree: true });
+});
