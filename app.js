@@ -1102,3 +1102,75 @@ window.addEventListener("load", function () {
   box.innerHTML = '<img src="assets/img/banner_arsenal_mc.jpg" alt="Master Commander Software Suite — Arquitectura Visual HUD" style="width:100%;flex:1;min-height:220px;object-fit:cover;border-radius:6px;border:1px solid rgba(0,255,65,0.38);" /><div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:0.74rem;color:#8CB898;"><span>// ECOSISTEMA NATIVO X64 • 33 HERRAMIENTAS + TELEMETRÍA EN VIVO</span><strong style="color:#00FF41;">SNK PRO DEVELOPMENTS</strong></div>';
   c7.parentElement.appendChild(box);
 });
+window.addEventListener("load", function () {
+  var win = document.getElementById("wpf-sim-window");
+  if (win && !document.getElementById("sim-full-matrix")) {
+    var cv = document.createElement("canvas"); cv.id = "sim-full-matrix"; win.insertBefore(cv, win.firstChild);
+    var ctx = cv.getContext("2d"), glyph = "アイウエオカキクケコサシスセソタチツテトナニヌネノ0123456789#$%&*", drops = [];
+    var fit = function () { cv.width = win.clientWidth || 960; cv.height = win.clientHeight || 620; drops = Array(Math.floor(cv.width / 16)).fill(1); };
+    fit(); window.addEventListener("resize", fit);
+    setInterval(function () { ctx.fillStyle = "rgba(4,8,6,0.12)"; ctx.fillRect(0, 0, cv.width, cv.height); ctx.fillStyle = getComputedStyle(win).getPropertyValue("--sim-accent") || "#00FF41"; ctx.font = "14px Consolas, monospace"; drops.forEach(function (y, i) { ctx.fillText(glyph[Math.floor(Math.random() * glyph.length)], i * 16, y * 16); if (y * 16 > cv.height && Math.random() > 0.96) drops[i] = 0; drops[i]++; }); }, 65);
+  }
+  var bar = document.querySelector(".wpf-bottombar");
+  if (bar) {
+    bar.innerHTML = '<div class="wpf-bottom-left" style="display:flex;align-items:center;gap:10px;"><button type="button" class="sim-tool-btn" id="sim-vesna-btn" style="padding:6px 9px;font-size:1.05rem;">🤖</button><span class="wpf-brand-foot">SNK PRO Developments 2026</span></div><div class="wpf-bottom-right" style="display:flex;flex-wrap:wrap;align-items:center;gap:5px;"><button type="button" class="sim-tool-btn" data-action="widgets">⊞</button><button type="button" class="sim-tool-btn" data-action="soporte">🔧</button><button type="button" class="sim-tool-btn" data-action="manual_pdf">📖</button><button type="button" class="sim-tool-btn" data-action="guia">🧭</button><button type="button" class="sim-tool-btn" data-action="idioma_sim">🌐 ES</button><button type="button" class="sim-tool-btn" data-action="leeme">ⓘ</button><button type="button" class="sim-tool-btn" data-action="update">⬇</button><button type="button" class="sim-tool-btn" data-action="config">⚙️</button><button type="button" class="sim-tool-btn" data-action="consolas">🖥️</button><div style="position:relative;display:inline-block;"><button type="button" class="sim-tool-btn" id="sim-skins-drop-btn">🎨 SKINS</button><div id="sim-skins-drop-menu" style="display:none;position:absolute;bottom:34px;right:0;background:#050B08;border:1px solid var(--sim-accent);padding:6px;flex-direction:column;gap:4px;z-index:60;min-width:120px;"><button type="button" class="skin-chip active" data-skin="cypher">Cypher</button><button type="button" class="skin-chip" data-skin="deepblue">DeepBlue</button><button type="button" class="skin-chip" data-skin="amber">Amber</button><button type="button" class="skin-chip" data-skin="fux">Fux</button><button type="button" class="skin-chip" data-skin="light">Light</button><button type="button" class="skin-chip" data-skin="ultra">Ultra</button></div></div><button type="button" class="sim-tool-btn" data-action="vesna_panel">🔊</button><button type="button" class="sim-tool-btn" data-action="tutorial">?</button><button type="button" class="sim-tool-btn" data-action="donaciones" style="font-weight:bold;letter-spacing:0.6px;">DONACIONES</button></div>';
+    var dBtn = document.getElementById("sim-skins-drop-btn"), dMenu = document.getElementById("sim-skins-drop-menu");
+    dBtn.onclick = function (e) { e.stopPropagation(); dMenu.style.display = dMenu.style.display === "flex" ? "none" : "flex"; };
+    dMenu.querySelectorAll(".skin-chip").forEach(function (ch) { ch.onclick = function () { dMenu.querySelectorAll(".skin-chip").forEach(function (x) { x.classList.remove("active"); }); ch.classList.add("active"); if (win) win.setAttribute("data-wpf-skin", ch.getAttribute("data-skin")); dMenu.style.display = "none"; }; });
+  }
+});
+window.addEventListener("load", function () {
+  var toolTips = {
+    autopiloto: "Auto-Piloto en 5 Fases: Ejecuta secuencialmente limpieza de Papelera, temporales, caché DNS, cachés multi-perfil de 6 navegadores y registros de eventos calculando el espacio exacto recuperado.",
+    diagnostico: "Diagnóstico Global del Sistema: Analiza salud de CPU, RAM, discos físicos SMART, red, Windows Update, seguridad y servicios críticos en un informe unificado.",
+    hardware: "Visor de Hardware Completo WMI: Inspecciona procesador, placa base, BIOS/UEFI, módulos RAM, GPU, discos NVMe/SSD/HDD, tarjetas de red y sensores térmicos en 8 categorías.",
+    red_ping: "Estado de Conexión y Ping: Verifica puerta de enlace, resolución DNS, latencia ICMP en milisegundos, pérdida de paquetes y conectividad real a Internet.",
+    speedtest: "Test de Velocidad de Red: Mide la velocidad real de descarga (Mbps), subida (Mbps) y ping sin abrir navegadores ni publicidad.",
+    bateria: "Reporte de Batería: Genera y analiza el informe energético oficial powercfg /batteryreport con capacidad de diseño vs. carga actual y ciclos de desgaste.",
+    vss: "Gestor de Restauraciones VSS: Crea y administra puntos de restauración instantáneos del sistema saltando el bloqueo nativo de Windows de 1 punto cada 24 horas.",
+    backup_reg: "Backup de Registros: Realiza copias de seguridad completas de los subárboles HKLM y HKCU en formato .reg antes de cualquier optimización profunda.",
+    carpeta_backups: "Abrir /Backups: Abre directamente la carpeta local donde se almacenan los respaldos del Registro, informes y copias de seguridad.",
+    recuperador: "Recuperador Forense de Archivos: Escanea en 3 niveles (Papelera $I, registros borrados MFT FILE0 y File Carving raw unsafe de +25 firmas mágicas) para rescatar datos eliminados.",
+    limpieza_profunda: "Limpieza Profunda: Purga archivos temporales de usuario y sistema, volcados de memoria, caché de Windows Update y residuos obsoletos con listas de exclusión protegida.",
+    caches_ocultas: "Limpiar Cachés Ocultas: Elimina cachés de miniaturas, iconos, DirectX Shader Cache, Delivery Optimization y paquetes residuales ocultos.",
+    navegadores: "Limpiar Navegadores: Limpia cachés y temporales de todos los perfiles de Chrome, Edge, Brave, Opera, Vivaldi y Firefox sin borrar contraseñas ni marcadores.",
+    duplicados: "Buscador de Duplicados MD5: Localiza archivos idénticos comparando tamaño exacto y huella criptográfica MD5, protegiendo siempre el archivo original.",
+    desinstalador: "Desinstalador de Programas: Lista aplicaciones Win32/UWP instaladas y ofrece Destrucción Forzada para eliminar software rebelde y sus restos en el Registro.",
+    bloatware: "Eliminador de Bloatware: Detecta y desinstala aplicaciones preinstaladas innecesarias de Windows (AppX/Provisioned) liberando RAM y procesos en segundo plano.",
+    procesos: "Gestor de Procesos: Monitoriza consumo de CPU/RAM/hilos en tiempo real y permite terminar procesos o árboles completos con escudo anti-BSOD integrado.",
+    servicios: "Gestor de Servicios Win32: Permite iniciar, detener, reiniciar y cambiar el tipo de inicio (Automático, Manual, Deshabilitado) protegiendo servicios vitales del kernel.",
+    inicio: "Gestor y Analizador de Inicio: Audita entradas Run/RunOnce, carpetas Startup, StartupApproved y tareas programadas que ralentizan el arranque de Windows.",
+    optimizar_disco: "Optimizador de Disco: Ejecuta TRIM inteligente en unidades NVMe/SSD, desfragmentación en HDD mecánicos y motor nativo para volúmenes FAT32/exFAT.",
+    reparar_red: "Reparar Red Total: Restablece pila Winsock, catálogo TCP/IP, renueva concesiones DHCP, vacía caché DNS y aplica perfiles DNS rápidos (Cloudflare, Google, Quad9).",
+    tracert: "Trazador de Rutas (Tracert): Muestra salto a salto cada nodo y latencia entre tu equipo y cualquier dominio o servidor remoto.",
+    puertos: "Gestor de Puertos y Firewall: Lista sockets TCP/UDP activos, identifica el proceso propietario, verifica su firma digital Authenticode y bloquea IPs maliciosas.",
+    seguridad: "Escaneo de Seguridad y Auditor: Evalúa el estado de Windows Defender, Firewall, UAC, BitLocker, RDP y políticas críticas asignando una puntuación de 0 a 100.",
+    reparar_sistema: "Reparar Sistema (SFC / DISM): Ejecuta comprobación y reparación automática de archivos protegidos de Windows e imagen del sistema (RestoreHealth).",
+    drivers: "Actualizador de Drivers: Inventaría controladores instalados mediante pnputil/WMI, detecta dispositivos con error y respalda drivers críticos.",
+    cazador: "Cazador de Archivos: Búsqueda ultrarrápida por nombre, extensión, tamaño mínimo o fecha de modificación en cualquier unidad.",
+    formateo: "Formateo Seguro de Unidades: Formatea unidades USB o particiones secundarias en NTFS, exFAT o FAT32 con bloqueo estricto sobre la unidad del sistema operativo.",
+    particiones: "Gestor de Particiones GPT/MBR: Visualiza discos y volúmenes mediante gráfico circular/proporcional con cola transaccional segura y doble confirmación.",
+    vesna: "Asistente de Voz Vesna (Sherpa-ONNX): Abre el panel de control vocal neuronal 100 % offline con ajuste de velocidad, ganancia (0 %–150 %) y modelos multilingües.",
+    programador: "Programador de Tareas (--silent): Configura ejecuciones automáticas periódicas en el Programador de Windows en modo silencioso sin ventanas.",
+    exportar_pdf: "Exportación Ejecutiva PDF (QuestPDF): Genera informes técnicos profesionales en PDF con métricas del sistema, resultados de auditoría y marca corporativa.",
+    masterlog: "MasterLog y Auditoría: Abre el visor de registros detallados de todas las operaciones, diagnósticos y simulaciones realizadas."
+  };
+  document.querySelectorAll(".wpf-sidebar [data-tool]").forEach(function (btn) { var k = btn.getAttribute("data-tool"); if (toolTips[k]) { btn.title = toolTips[k]; btn.setAttribute("aria-label", toolTips[k]); } });
+  var botTips = {
+    widgets: "Widgets HUD Flotantes: Abre el selector de los 3 monitores flotantes siempre visibles (Anillos Circulares, Barra Superior y Osciloscopio ECG).",
+    soporte: "Soporte Técnico Oficial: Abre la ventana de asistencia de SNK Pro Developments con verificación Captcha Visual y Audible.",
+    manual_pdf: "Manual Integral PDF: Abre o descarga la documentación completa oficial de Master Commander v1.0.0.",
+    guia: "Guía Interactiva de 24 Módulos: Inicia el recorrido guiado paso a paso por todas las capacidades de la suite.",
+    idioma_sim: "Selector de 10 Idiomas: Cambia el idioma de la interfaz en tiempo real (ES, CA, EN, PT, IT, FR, ZH, HI, AR con RTL y RU).",
+    leeme: "Visor Técnico LEEME: Muestra la ficha técnica rápida, arquitectura, modos de operación y atajos de teclado.",
+    update: "Actualizar OTA: Comprueba en GitHub Releases si existe una nueva versión oficial verificada mediante SHA-256.",
+    config: "Configuración General: Personaliza botones visibles, colores HUD, muestreo de sensores, tareas --silent y parámetros de voz.",
+    consolas: "Consolas Administrativas: Lanza terminales CMD o PowerShell con privilegios elevados de Administrador.",
+    vesna_panel: "Configuración de Voz Vesna: Ajusta volumen, velocidad de lectura y lectura automática de controles al navegar.",
+    tutorial: "Tutorial Interactivo: Inicia la visita guiada rápida sobre el uso seguro de la consola y el Modo Simulación.",
+    donaciones: "Apoyar el Proyecto / Donaciones: Abre la sección de Mecenazgo e Inclusión Digital para colaborar con el desarrollo gratuito."
+  };
+  document.querySelectorAll(".wpf-bottombar [data-action]").forEach(function (btn) { var k = btn.getAttribute("data-action"); if (botTips[k]) { btn.title = botTips[k]; btn.setAttribute("aria-label", botTips[k]); } });
+  var vBot = document.getElementById("sim-vesna-btn"); if (vBot) { vBot.title = "Asistente de Voz Neuronal Vesna (Sherpa-ONNX Offline): Haz clic para activar o silenciar la narración vocal de la consola y sus herramientas."; vBot.setAttribute("aria-label", vBot.title); }
+  var skBtn = document.getElementById("sim-skins-drop-btn"); if (skBtn) { skBtn.title = "Selector de 6 Skins Visuales HUD: Cambia en vivo entre Cypher, DeepBlue, Amber, Fux, Light y Ultra."; skBtn.setAttribute("aria-label", skBtn.title); }
+});

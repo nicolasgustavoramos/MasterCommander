@@ -37,7 +37,7 @@
         '<div class="wpf-hud-metrics"><span id="sim-cpu">CPU: 14%</span><span id="sim-ram">RAM: 42%</span><span id="sim-net">NET: ↓ 1.2 MB/s | ↑ 0.3 MB/s</span><span id="sim-temp">TEMP: 46°C</span><span id="sim-bat">BAT: 100%</span><span id="sim-fps">FPS: 60</span><span id="sim-clock">12:00:00</span></div>' +
         '<div class="wpf-win-controls"><button type="button">_</button><button type="button" id="sim-max-btn">□</button><button type="button">X</button></div></div>' +
         '<div class="wpf-body"><aside class="wpf-sidebar">' + sideHtml + '</aside>' +
-        '<div class="wpf-console-wrap"><div class="wpf-console-output" id="sim-console-output"><p class="c-accent"><strong>&gt; Master Commander v1.0.0.</strong></p><p class="c-muted">&gt; Desarrollado por SNK PRO Developments. 2026.</p><p class="c-muted">&gt; Haz clic en cualquiera de las 33 herramientas o botones inferiores...</p></div><button type="button" class="wpf-clear-btn" id="sim-clear-btn" title="Limpiar consola">🗑</button></div></div>' +
+        '<div class="wpf-console-wrap"><div class="wpf-console-output" id="sim-console-output"><p class="c-accent"><strong>&gt; Master Commander v1.0.0.</strong></p><p class="c-muted">&gt; Desarrollado por SNK PRO Developments. 2026.</p><p class="c-muted">&gt; Suite Profesional de Diagnóstico. Esperando...</p></div><button type="button" class="wpf-clear-btn" id="sim-clear-btn" title="Limpiar consola">🗑</button></div></div>' +
         '<div class="wpf-statusbar"><span id="sim-status-text">Estado: Listo</span><div class="wpf-progress-track"><div class="wpf-progress-fill" id="sim-progress-bar"></div></div></div>' +
         '<div class="wpf-bottombar"><div class="wpf-bottom-left">' +
           '<button type="button" class="sim-tool-btn" data-action="widgets" title="Widgets HUD">🎛️</button>' +
@@ -86,6 +86,7 @@
     footMount.innerHTML = '<div class="container footer-grid"><div class="footer-brand"><img src="assets/img/logo.png" alt="SNK" class="footer-snk-logo" /><div><strong>SNK Pro Developments © 2026</strong><p>Ingenieria de Software Nativo para Windows • Master Commander v1.0.0</p></div></div><div class="footer-links"><a href="' + ghBase + '" target="_blank">Repositorio GitHub</a><a href="' + ghBase + s + 'releases" target="_blank">Releases Oficiales</a><a href="' + ghBase + s + 'issues" target="_blank">Soporte e Issues</a><a href="https://github.com/nicolasgustavoramos/MasterCommander/discussions" target="_blank">Foro y Discussions</a></div></div>';
   }
 };
+
 
 
 

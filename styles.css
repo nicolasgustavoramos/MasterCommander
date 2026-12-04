@@ -2030,3 +2030,8 @@ html, body {
   .release-telemetry-box { margin-top: 6px !important; }
 }
 @media (max-width: 980px) { #arsenal-visual-banner { grid-column: 1 / -1 !important; } }
+.wpf-window { position: relative !important; overflow: hidden !important; background: #040806 !important; }
+.wpf-titlebar, .wpf-body, .wpf-status-row, .wpf-bottombar { position: relative !important; z-index: 2 !important; }
+.wpf-sidebar, .wpf-console-wrap { background: rgba(5, 11, 8, 0.74) !important; }
+#sim-inner-matrix { display: none !important; }
+#sim-full-matrix { position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; opacity: 0.24 !important; pointer-events: none !important; z-index: 1 !important; }
