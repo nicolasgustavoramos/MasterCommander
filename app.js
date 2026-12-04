@@ -1380,3 +1380,11 @@ window.addEventListener("load", function () {
   }
 });
 
+window.addEventListener("load", function () {
+  var win = document.getElementById("wpf-sim-window"); if (!win) return;
+  new MutationObserver(function () {
+    var big = /max|full/i.test(win.className) || win.style.position === "fixed";
+    if (big && !win.classList.contains("is-maximized")) win.classList.add("is-maximized");
+    else if (!big && win.classList.contains("is-maximized")) win.classList.remove("is-maximized");
+  }).observe(win, { attributes: true, attributeFilter: ["class", "style"] });
+});
