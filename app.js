@@ -1365,3 +1365,17 @@ window.addEventListener("load", function () {
     };
   }
 });
+window.addEventListener("load", function () {
+  var hudBtn = document.getElementById("sm-hud-btn");
+  if (hudBtn) {
+    hudBtn.onclick = function (e) {
+      e.stopPropagation();
+      window.MC_HUD_ON = !window.MC_HUD_ON;
+      this.textContent = window.MC_HUD_ON ? "HUD" : "No HUD";
+      this.classList.toggle("active", window.MC_HUD_ON);
+      var cpu = document.getElementById("sim-cpu");
+      var hudBox = cpu ? cpu.parentElement : null;
+      if (hudBox) hudBox.style.visibility = window.MC_HUD_ON ? "visible" : "hidden";
+    };
+  }
+});
