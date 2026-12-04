@@ -2060,3 +2060,4 @@ html, body {
 .wpf-window.is-maximized .wpf-status-row, .wpf-window.is-maximized .wpf-bottombar { flex-shrink: 0 !important; margin-top: 0 !important; }
 .wpf-window.is-minimized .wpf-body, .wpf-window.is-minimized .wpf-status-row, .wpf-window.is-minimized .wpf-bottombar { display: none !important; }
 .wpf-window { border: 1px solid var(--sim-accent, #00FF41) !important; box-shadow: 0 0 24px rgba(0,255,65,0.14) !important; } .wpf-window.is-minimized > :not(.wpf-titlebar):not(canvas) { display: none !important; }
+.wpf-window.maximized .wpf-body, .wpf-window.maximized .wpf-sidebar, .wpf-window.maximized .wpf-console-wrap { height: 100% !important; max-height: none !important; }
