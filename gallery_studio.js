@@ -264,7 +264,7 @@ stripWrap.appendChild(strip);
 studio.appendChild(stripWrap);
 grid.style.display = "none";
 var actTh = strip.querySelector(".mc-thumb.active");
-if (actTh && actTh.scrollIntoView) actTh.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+if (actTh) { strip.scrollLeft = actTh.offsetLeft - (strip.clientWidth / 2) + (actTh.clientWidth / 2); }
 } else {
 grid.style.display = "grid";
 grid.innerHTML = "";
@@ -395,5 +395,23 @@ window.renderMultimediaGallery();
     setTimeout(applyRichTooltips, 240);
     var st = document.getElementById("mc-visual-studio");
     if (st) new MutationObserver(applyRichTooltips).observe(st, { childList: true, subtree: true });
+  });
+})();
+
+(function fixLightboxViewport() {
+  var st = document.createElement("style");
+  st.textContent = [
+    "#lightbox-modal{position:fixed!important;inset:0!important;z-index:99999!important;background:rgba(2,6,4,0.92)!important;display:flex!important;align-items:center!important;justify-content:center!important;padding:16px!important;}",
+    "#lightbox-modal[hidden]{display:none!important;}",
+    "#lightbox-modal .lightbox-dialog{width:min(1040px,95vw)!important;max-height:92vh!important;display:flex!important;flex-direction:column!important;overflow:hidden!important;background:#060D08!important;border:1.5px solid #00FF41!important;border-radius:6px!important;}",
+    "#lightbox-modal .lightbox-topbar{flex:0 0 auto!important;display:flex!important;justify-content:space-between!important;align-items:center!important;padding:10px 16px!important;background:rgba(0,255,65,0.14)!important;border-bottom:1px solid rgba(0,255,65,0.35)!important;}",
+    "#lightbox-modal .lightbox-body{flex:1 1 auto!important;overflow-y:auto!important;padding:12px!important;display:flex!important;align-items:center!important;justify-content:center!important;}",
+    "#lightbox-modal .lightbox-body img{max-width:100%!important;max-height:56vh!important;width:auto!important;height:auto!important;object-fit:contain!important;}",
+    "#lightbox-modal .lightbox-caption{flex:0 0 auto!important;max-height:22vh!important;overflow-y:auto!important;padding:12px 16px!important;text-align:left!important;font-size:0.84rem!important;line-height:1.55!important;border-top:1px solid rgba(0,255,65,0.35)!important;}"
+  ].join("");
+  document.head.appendChild(st);
+  document.addEventListener("keydown", function (e) {
+    var m = document.getElementById("lightbox-modal");
+    if (e.key === "Escape" && m && !m.hidden) m.hidden = true;
   });
 })();
