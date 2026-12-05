@@ -30,7 +30,7 @@ function showNoVoiceOverlay(langCode) {
   var box = document.getElementById("voice-notice-overlay");
   if (!box) return;
   var s = String.fromCharCode(47);
-  var url = "https:" + s + s + "github.com" + s + "k2-fsa" + s + "sherpa-onnx" + s + "releases";
+  var url = "https:" + s + s + "github.com" + s + "k2-fsa" + s + "sherpa-onnx" + s + "releases" + s + "tag" + s + "tts-models";
   box.innerHTML =
     '<div class="vno-header"><span>🤖 VESNA AI — IDIOMA SIN VOZ NATIVA (' + langCode + ')</span><button type="button" class="vno-close" id="vno-close-btn">✕</button></div>' +
     '<p>En <strong>Master Commander</strong>, los idiomas <strong>Chino (ZH), Hindi (HI), Arabe (AR) y Ruso (RU)</strong> traducen el 100 % de la interfaz visualmente, pero la voz viene desactivada por defecto.</p>' +
@@ -491,7 +491,7 @@ if (window.mermaid) window.mermaid.initialize({ startOnLoad: false, theme: "dark
 }
 function fetchGitHubReleaseStats() {
 var s = String.fromCharCode(47);
-var api = "https:" + s + s + "github.com" + s + "repos" + s + "nicolasgustavoramos" + s + "MasterCommander" + s + "releases";
+var api = "https:" + s + s + "github.com" + s + "repos" + s + "nicolasgustavoramos" + s + "MasterCommander" + s + "releases" + s + "tag" + s + "tts-models";
 var verEl = document.getElementById("gh-version"), dlEl = document.getElementById("gh-downloads"), badgeEl = document.getElementById("nav-release-badge");
 fetch(api).then(function (r) { if (!r.ok) throw new Error(); return r.json(); }).then(function (rel) {
 if (!Array.isArray(rel) || rel.length === 0) return;
@@ -1486,5 +1486,6 @@ window.addEventListener('keydown', function(e){ if((e.ctrlKey||e.metaKey) && e.k
 
 
 document.addEventListener('pointerdown', function(e){ var b=document.getElementById('sim-clear-btn'); var o=document.getElementById('sim-console-output'); if(!b||!o) return; var r=b.getBoundingClientRect(); if(e.clientX>=r.left-4 && e.clientX<=r.right+4 && e.clientY>=r.top-4 && e.clientY<=r.bottom+4){ e.preventDefault(); e.stopImmediatePropagation(); o.innerHTML='<p class="c-muted">&gt; Consola limpiada. Esperando...</p>'; } }, true);
+
 
 
