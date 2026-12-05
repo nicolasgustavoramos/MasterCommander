@@ -83,9 +83,10 @@
 
   var footMount = document.getElementById("footer-mount");
   if (footMount) {
-    footMount.innerHTML = '<div class="container footer-grid"><div class="footer-brand"><img src="assets/img/logo.png" alt="SNK" class="footer-snk-logo" /><div><strong>SNK Pro Developments © 2026</strong><p>Ingenieria de Software Nativo para Windows • Master Commander v1.0.0</p></div></div><div class="footer-links"><a href="' + ghBase + '" target="_blank">Repositorio GitHub</a><a href="' + ghBase + s + 'releases" target="_blank">Releases Oficiales</a><a href="' + ghBase + s + 'issues" target="_blank">Soporte e Issues</a><a href="https://github.com/nicolasgustavoramos/MasterCommander/discussions" target="_blank">Foro y Discussions</a></div></div>';
+    footMount.innerHTML = '<div class="container footer-grid"><div class="footer-brand"><img src="assets/img/logo.png" alt="SNK" class="footer-snk-logo" /><div><strong>SNK Pro Developments © 2026</strong><p>Ingeniería de Software Nativo para Windows • Master Commander v1.0.0</p></div></div><div class="footer-links"><a href="' + ghBase + '" target="_blank">Repositorio GitHub</a><a href="' + ghBase + s + 'releases" target="_blank">Lanzamientos Oficiales</a><a href="' + ghBase + s + 'issues" target="_blank">Soporte e Incidencias</a><a href="https://github.com/nicolasgustavoramos/MasterCommander/discussions" target="_blank">Foro y Debates</a></div></div>';
   }
 };
+
 
 
 

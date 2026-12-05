@@ -1489,3 +1489,25 @@ document.addEventListener('pointerdown', function(e){ var b=document.getElementB
 
 
 
+
+window.addEventListener("load", function () {
+  var mountBackTopButtons = function () {
+    var secs = Array.from(document.querySelectorAll("main > section, #simulador, #arsenal, #multimedia, #enciclopedia, #apoyo"));
+    var seen = new Set();
+    secs.forEach(function (sec, idx) {
+      if (!sec || seen.has(sec) || idx === 0 || sec.classList.contains("hero-section") || sec.querySelector(".sec-back-top-row")) return;
+      seen.add(sec);
+      var box = sec.querySelector(".container") || sec;
+      var row = document.createElement("div"); row.className = "sec-back-top-row";
+      var btn = document.createElement("button"); btn.type = "button"; btn.className = "sec-back-top-btn";
+      btn.textContent = "⬆ Volver arriba";
+      btn.setAttribute("title", "Regresar inmediatamente al inicio superior de la página.");
+      btn.setAttribute("aria-label", "Regresar inmediatamente al inicio superior de la página.");
+      btn.onclick = function () { window.scrollTo({ top: 0, behavior: "smooth" }); };
+      row.appendChild(btn);
+      box.appendChild(row);
+    });
+  };
+  mountBackTopButtons();
+  setTimeout(mountBackTopButtons, 500);
+});
