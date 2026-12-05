@@ -994,7 +994,401 @@ document.querySelectorAll('[data-action="soporte"]').forEach(function(el){ el.ad
   foot.parentNode.insertBefore(sec, foot);
 })();
 
+window.addEventListener("load", function () {
+  var gh = ("https:" + String.fromCharCode(47,47) + "github.com" + String.fromCharCode(47) + "nicolasgustavoramos" + String.fromCharCode(47) + "MasterCommander");
+  var api = ("https:" + String.fromCharCode(47,47) + "https://github.com" + String.fromCharCode(47) + "repos" + String.fromCharCode(47) + "nicolasgustavoramos" + String.fromCharCode(47) + "MasterCommander");
+  fetch(api).then(function(r){return r.json();}).then(function(d){var s=document.getElementById("gh-stars-count");if(s&&typeof d.stargazers_count==="number")s.textContent=d.stargazers_count;}).catch(function(){});
+  var man = document.getElementById("tab-manual");
+  if (man && !document.getElementById("manual-pdf-bar")) { var b = document.createElement("div"); b.id = "manual-pdf-bar"; b.style.cssText = "display:flex;flex-wrap:wrap;gap:12px;margin-bottom:18px;"; b.innerHTML = '<a href="assets/docs/Manual_MasterCommander_v1.0.0.pdf" download class="btn-cyber btn-primary" style="padding:10px 18px;"><span>📖</span><span class="btn-meta"><strong>Descargar Manual Integral Completo (.PDF)</strong><small>Documentación oficial completa de Master Commander v1.0.0</small></span></a><button type="button" onclick="window.print()" class="btn-cyber btn-secondary" style="padding:10px 18px;"><span>🖨️</span><span class="btn-meta"><strong>Imprimir / Guardar Guía en PDF</strong><small>Generar copia PDF instantánea desde el navegador</small></span></button>'; man.insertBefore(b, man.firstChild); }
+});
+window.addEventListener("load", function () {
+  var gh = ("https:" + String.fromCharCode(47,47) + "github.com" + String.fromCharCode(47) + "nicolasgustavoramos" + String.fromCharCode(47) + "MasterCommander");
+  var man = document.getElementById("tab-manual");
+  if (man && !document.getElementById("manual-faq-box")) { var w = document.createElement("div"); w.id = "manual-faq-box"; w.style.marginTop = "22px"; w.innerHTML = '<div class="encyclopedia-search-bar"><span>❓</span><input type="search" id="faq-search-input" placeholder="Filtrar Preguntas Frecuentes (410 FAQ) por palabra clave..." /><span>12 destacadas de 410 FAQ</span></div><div id="faq-cards-grid" class="doc-grid"></div>'; man.appendChild(w); var inp = document.getElementById("faq-search-input"), gr = document.getElementById("faq-cards-grid"); var drawF = function(q){ var s=(q||"").trim().toLowerCase(), l=(window.MC_FAQ_SAMPLES||[]).filter(function(x){return !s||x.q.toLowerCase().indexOf(s)!==-1||x.a.toLowerCase().indexOf(s)!==-1;}); if(gr) gr.innerHTML=l.map(function(x){return '<article class="doc-card"><h3>'+x.q+'</h3><ul><li>'+x.a+'</li></ul></article>';}).join(""); }; drawF(""); if(inp) inp.addEventListener("input",function(){drawF(inp.value);}); }
+  var foot = document.getElementById("footer-mount");
+  if (foot && !document.getElementById("apoyo")) { var sec = document.createElement("section"); sec.id = "apoyo"; sec.className = "section-block"; sec.innerHTML = '<div class="container"><div class="section-header"><span class="section-kicker">// SOFTWARE 100 % GRATUITO, SIN ANUNCIOS Y SIN TELEMETRÍA</span><h2>Impulsa Master Commander: Mecenazgo e Inclusión Digital</h2><p>Desarrollado de forma independiente por <strong>SNK Pro Developments</strong>. Tu apoyo mantiene la suite libre, accesible y en constante evolución.</p></div><div class="cards-grid"><article class="hud-card"><span class="hud-card-tag">TRANSPARENCIA TOTAL</span><h3>¿A qué se destina tu apoyo?</h3><ul><li><strong>Sostenibilidad del desarrollador:</strong> Dedicación continua de ingeniería y soporte técnico gratuito.</li><li><strong>Mantenimiento y mejoras:</strong> Nuevas funciones en los 33 módulos, guías y compatibilidad Windows 10/11.</li><li><strong>Firma digital Authenticode:</strong> Certificación oficial de binarios para evitar falsos positivos.</li></ul></article><article class="hud-card"><span class="hud-card-tag">IMPACTO SOCIAL Y EDUCACIÓN</span><h3>Accesibilidad y Alfabetización</h3><ul><li><strong>Autonomía sin barreras:</strong> Mantenimiento gratuito de herramientas accesibles para personas con discapacidad visual.</li><li><strong>Formación sin riesgos:</strong> Modo Simulación seguro y Guía de 24 Módulos abierta para estudiantes y docentes.</li></ul></article><article class="hud-card"><span class="hud-card-tag">CÓMO APOYAR HOY</span><h3>Únete como Mecenas o Colaborador</h3><ul><li><strong>1. Estrella en GitHub (Gratis):</strong> <a href="' + gh + '" target="_blank" style="color:#00FF41;font-weight:bold;">Dar ⭐ Star al repositorio oficial ↗</a></li><li><strong>2. Foro y Feedback:</strong> <a href="' + gh + '/discussions" target="_blank" style="color:#00FF41;font-weight:bold;">Participar en GitHub Discussions ↗</a></li><li><strong>3. Soporte Directo:</strong> <a href="#" onclick="event.preventDefault();window.openSnkSupportModal();" style="color:#00FF41;font-weight:bold;">Abrir Ventana de Soporte Técnico</a></li></ul></article></div></div>'; foot.parentNode.insertBefore(sec, foot); }
+});
+window.addEventListener("load", function () {
+  var gh = ("https:" + String.fromCharCode(47,47) + "github.com" + String.fromCharCode(47) + "nicolasgustavoramos" + String.fromCharCode(47) + "MasterCommander");
+  var wrap = document.querySelector(".wpf-console-wrap"), bRight = document.querySelector(".wpf-bottom-right");
+  if (wrap && !document.getElementById("sim-inner-matrix")) { var c = document.createElement("canvas"); c.id = "sim-inner-matrix"; c.style.cssText = "position:absolute;inset:0;width:100%;height:100%;opacity:0.16;pointer-events:none;z-index:0;"; wrap.insertBefore(c, wrap.firstChild); var out = document.getElementById("sim-console-output"); if (out) { out.style.position = "relative"; out.style.zIndex = "1"; } var ctx = c.getContext("2d"), drops = []; function rs(){ c.width = wrap.clientWidth || 600; c.height = wrap.clientHeight || 480; drops = Array(Math.floor(c.width/14)).fill(1); } rs(); setInterval(function(){ ctx.fillStyle="rgba(5,5,5,0.1)"; ctx.fillRect(0,0,c.width,c.height); ctx.fillStyle=getComputedStyle(document.getElementById("wpf-sim-window")).getPropertyValue("--sim-accent")||"#00FF41"; ctx.font="13px Consolas"; drops.forEach(function(y,i){ ctx.fillText("01MC"[Math.floor(Math.random()*4)],i*14,y*14); if(y*14>c.height&&Math.random()>0.96)drops[i]=0; drops[i]++; }); }, 65); }
+  if (bRight && !document.getElementById("sim-skins-drop-btn")) { bRight.innerHTML = '<div style="position:relative;display:inline-block;"><button type="button" class="sim-tool-btn" id="sim-skins-drop-btn">🎨 SKINS ▾</button><div id="sim-skins-drop-menu" style="display:none;position:absolute;bottom:32px;right:0;background:#060B08;border:1px solid var(--sim-accent);padding:6px;flex-direction:column;gap:4px;z-index:50;min-width:120px;"><button type="button" class="skin-chip active" data-skin="cypher">Cypher</button><button type="button" class="skin-chip" data-skin="deepblue">DeepBlue</button><button type="button" class="skin-chip" data-skin="amber">Amber</button><button type="button" class="skin-chip" data-skin="fux">Fux</button><button type="button" class="skin-chip" data-skin="light">Light</button><button type="button" class="skin-chip" data-skin="ultra">Ultra</button></div></div><button type="button" class="sim-tool-btn" id="sim-vesna-btn">🤖</button><button type="button" class="sim-tool-btn" data-action="tutorial">?</button><button type="button" class="sim-tool-btn danger" data-action="donaciones">DONACIONES</button>'; var dBtn = document.getElementById("sim-skins-drop-btn"), dMenu = document.getElementById("sim-skins-drop-menu"), win = document.getElementById("wpf-sim-window"); dBtn.onclick = function(e){ e.stopPropagation(); dMenu.style.display = dMenu.style.display === "flex" ? "none" : "flex"; }; dMenu.querySelectorAll(".skin-chip").forEach(function(ch){ ch.onclick = function(){ dMenu.querySelectorAll(".skin-chip").forEach(function(x){x.classList.remove("active");}); ch.classList.add("active"); if(win) win.setAttribute("data-wpf-skin", ch.getAttribute("data-skin")); dMenu.style.display = "none"; }; }); }
+  ["open-support-hero","open-support-nav"].forEach(function(id){ var el = document.getElementById(id); if (el) el.onclick = function(e){ e.preventDefault(); window.openSnkSupportModal(); }; });
+  document.querySelectorAll('[data-action="soporte"]').forEach(function(el){ el.onclick = function(){ window.openSnkSupportModal(); }; });
+  document.querySelectorAll('[data-action="donaciones"]').forEach(function(el){ el.onclick = function(){ var s = document.getElementById("apoyo"); if (s) s.scrollIntoView({behavior:"smooth"}); }; });
+});
+window.addEventListener("load", function () {
+  var gh = ("https:" + String.fromCharCode(47,47) + "github.com" + String.fromCharCode(47) + "nicolasgustavoramos" + String.fromCharCode(47) + "MasterCommander");
+  var web = "https://" + "nicolasgustavoramos." + "git" + "hub.io/MasterCommander/";
+  window.shareMasterCommander = function () { if (navigator.share) { navigator.share({ title: "Master Commander v1.0.0", text: "Suite gratuita, inclusiva y forense para Windows 10/11 x64", url: web }); } else if (navigator.clipboard) { navigator.clipboard.writeText(web); alert("Enlace copiado al portapapeles: " + web); } };
+  var hs = document.getElementById("hero-social-slot");
+  if (hs) hs.innerHTML = '<a href="' + gh + '" target="_blank" rel="noopener" class="hud-ctrl-btn" style="text-decoration:none;" style="border-color:#D4FF00;color:#D4FF00;">⭐ DAR ESTRELLA (<span id="gh-stars-count">0</span>)</a><a href="' + gh + '/discussions" target="_blank" rel="noopener" class="hud-ctrl-btn" style="text-decoration:none;">💬 FORO Y FEEDBACK</a><button type="button" onclick="window.shareMasterCommander()" class="hud-ctrl-btn" style="text-decoration:none;">📤 COMPARTIR</button>';
+  var sec = document.getElementById("apoyo");
+  if (sec) { var ul = sec.querySelector(".cards-grid .hud-card:last-child ul"); if (ul) ul.innerHTML = '<li><strong>1. Estrella en GitHub (Gratis):</strong> <a href="' + gh + '" target="_blank" rel="noopener" style="color:#00FF41;font-weight:bold;">Dar ⭐ Star al repositorio oficial ↗</a></li><li><strong>2. Foro y Feedback:</strong> <a href="' + gh + '/discussions" target="_blank" rel="noopener" style="color:#00FF41;font-weight:bold;">Participar en GitHub Discussions ↗</a></li><li><strong>3. Compartir y Difundir:</strong> <a href="#" onclick="event.preventDefault();window.shareMasterCommander();" style="color:#00FF41;font-weight:bold;">Copiar o compartir enlace del portal ↗</a></li>'; }
+});
 
+window.addEventListener("load",function(){var b=document.getElementById("manual-pdf-bar");if(b)b.remove();});
+window.addEventListener("load", function () {
+  var s = String.fromCharCode(47);
+  var gh = "https:" + s + s + "github.com" + s + "nicolasgustavoramos" + s + "MasterCommander";
+  var web = "https:" + s + s + "nicolasgustavoramos.github.io" + s + "MasterCommander" + s;
+  window.shareMasterCommander = function () { if (navigator.share) { navigator.share({ title: "Master Commander v1.0.0", text: "Suite gratuita, inclusiva y forense para Windows 10/11 x64", url: web }); } else if (navigator.clipboard) { navigator.clipboard.writeText(web); alert("Enlace copiado al portapapeles: " + web); } };
+  var hs = document.getElementById("hero-social-slot");
+  if (hs) hs.innerHTML = '<a href="' + gh + '" target="_blank" rel="noopener" class="hud-ctrl-btn" style="text-decoration:none;" style="border-color:#D4FF00;color:#D4FF00;">⭐ DAR ESTRELLA (<span id="gh-stars-count">0</span>)</a><a href="' + gh + s + 'discussions" target="_blank" rel="noopener" class="hud-ctrl-btn" style="text-decoration:none;">💬 FORO Y FEEDBACK</a><button type="button" onclick="window.shareMasterCommander()" class="hud-ctrl-btn" style="text-decoration:none;">📤 COMPARTIR</button>';
+  var sec = document.getElementById("apoyo");
+  if (sec) { var ul = sec.querySelector(".cards-grid .hud-card:last-child ul"); if (ul) ul.innerHTML = '<li><strong>1. Estrella en GitHub (Gratis):</strong> <a href="' + gh + '" target="_blank" rel="noopener" style="color:#00FF41;font-weight:bold;">Dar ⭐ Star al repositorio oficial ↗</a></li><li><strong>2. Foro y Feedback:</strong> Propón mejoras en <a href="' + gh + s + 'discussions" target="_blank" rel="noopener" style="color:#00FF41;font-weight:bold;">GitHub Discussions ↗</a> o mediante <a href="#" onclick="event.preventDefault();window.openSnkSupportModal();" style="color:#00FF41;font-weight:bold;">Soporte Técnico</a>.</li><li><strong>3. Aporte Directo / Patrocinio:</strong> <a href="' + gh + '" target="_blank" rel="noopener" style="color:#00FF41;font-weight:bold;">Apoyar el proyecto en GitHub ↗</a> • <a href="#" onclick="event.preventDefault();window.shareMasterCommander();" style="color:#00FF41;font-weight:bold;">Compartir ↗</a></li>'; }
+});
+window.addEventListener("load", function () {
+  var map = {
+    "sim-cpu": "Uso total del procesador (CPU) muestreado en tiempo real cada segundo mediante Win32 GetSystemTimes.",
+    "sim-ram": "Porcentaje de memoria física (RAM) en uso frente al total instalado mediante GlobalMemoryStatusEx.",
+    "sim-net": "Tráfico de red instantáneo de bajada (↓) y subida (↑) en MB/s en todas las interfaces activas.",
+    "sim-temp": "Temperatura térmica actual del procesador y sensores de placa base monitorizados por WMI.",
+    "sim-bat": "Nivel de carga y salud energética de la batería del portátil (o alimentación AC en escritorio).",
+    "sim-fps": "Tasa de refresco de la animación Matrix y la interfaz DirectX WPF (60 FPS fluidos).",
+    "sim-clock": "Reloj del sistema sincronizado en tiempo real en formato 24 horas.",
+    "sim-max-btn": "Maximizar o restaurar el Simulador Interactivo a pantalla completa dentro del navegador.",
+    "sim-clear-btn": "Limpiar todo el historial de mensajes de la consola central (equivale al atajo Ctrl + L).",
+    "sim-skins-drop-btn": "Desplegar el selector de los 6 Skins visuales HUD cambiables en caliente sin reiniciar.",
+    "sim-vesna-btn": "Activar o silenciar la síntesis vocal neuronal offline Vesna (Sherpa-ONNX) dentro de la consola."
+  };
+  Object.keys(map).forEach(function (id) { var el = document.getElementById(id); if (el) { el.title = map[id]; el.setAttribute("aria-label", map[id]); } });
+  var safeLbl = document.querySelector(".sim-safe-check");
+  if (safeLbl) safeLbl.title = "Modo Simulación (Seguro): Activado de fábrica para previsualizar operaciones sin modificar archivos, discos ni el Registro de Windows.";
+  document.querySelectorAll(".sim-sec-title").forEach(function (h) { h.title = "Haz clic para expandir o contraer las herramientas de " + h.textContent.replace(/[▾▸]/g, "").trim(); });
+});
+window.addEventListener("load", function () {
+  var skins = {
+    cypher: "Skin Cypher (Por defecto): Verde fósforo Matrix neón (#00FF41) sobre fondo obsidiana (#050505).",
+    deepblue: "Skin DeepBlue: Cian táctico de alta visibilidad (#00FFFF) sobre azul abisal (#000414).",
+    amber: "Skin Amber: Fósforo ámbar retro de terminal clásica (#FFBF00) ideal para descanso visual nocturno.",
+    fux: "Skin Fux: Neón magenta ciberpunk (#FF00FF) de alto contraste sobre fondo oscuro.",
+    light: "Skin Light: Modo claro diurno (#0078D7 sobre blanco) pensado para entornos con mucha luz solar.",
+    ultra: "Skin Ultra: Blanco puro (#FFFFFF) sobre negro OLED (#000000) con máximo contraste de accesibilidad."
+  };
+  document.querySelectorAll(".skin-chip").forEach(function (c) { var k = c.getAttribute("data-skin"); if (skins[k]) { c.title = skins[k]; c.setAttribute("aria-label", skins[k]); } });
+  var tabs = {
+    "tab-tree": "Explora los 52 archivos fuente de los 3 proyectos (.sln, .csproj, .xaml, .cs, .json y .ps1) con su sinopsis y anatomía forense.",
+    "tab-tesis": "Consulta la Tesis Técnica, Impacto Social, Matriz FODA completa y el Estudio de Mercado (573 € – 1.328 €/año vs. 0 €).",
+    "tab-manual": "Lee el Manual Integral, el visor técnico LEEME, la Guía Interactiva de 24 Módulos y el buscador de Preguntas Frecuentes.",
+    "tab-diagrams": "Visualiza los 6 Diagramas Vectoriales de Arquitectura del ecosistema, seguridad, MFT/Carving, i18n y telemetría HUD.",
+    "tab-audit": "Revisa la Auditoría Forense de seguridad Win32/Base64, firmas mágicas de File Carving, motor Sherpa-ONNX y ciclo de despliegue."
+  };
+  document.querySelectorAll(".enc-tab").forEach(function (t) { var k = t.getAttribute("data-tab"); if (tabs[k]) { t.title = tabs[k]; t.setAttribute("aria-label", tabs[k]); } });
+  var sIn = document.getElementById("global-search-input"); if (sIn) sIn.title = "Filtra al instante entre los 52 archivos por nombre, clase C#, API Win32, comando o característica técnica.";
+  var fIn = document.getElementById("faq-search-input"); if (fIn) fIn.title = "Busca preguntas y respuestas frecuentes sobre el funcionamiento de Master Commander y Windows.";
+  document.querySelectorAll(".footer-links a").forEach(function (a) { a.title = "Abrir en nueva pestaña: " + a.textContent.trim() + " oficial de Master Commander."; });
+});
+window.addEventListener("load", function () {
+  var mcTip = "Master Commander v1.0.0 — Suite integral nativa (.NET 9 WPF / Win32 / Unsafe) de diagnóstico profundo, limpieza, seguridad, forense, inclusión digital y telemetría HUD para Windows 10 y 11 x64.";
+  var snkTip = "SNK Pro Developments © 2026 — Ingeniería de Software Nativo para Windows • Desarrollo independiente, gratuito, sin anuncios y sin telemetría.";
+  document.querySelectorAll(".brand-link, .brand-icon, .hero-logo-mc, .wpf-win-icon").forEach(function (el) { el.title = mcTip; el.setAttribute("aria-label", mcTip); });
+  document.querySelectorAll(".snk-mini-logo, .footer-snk-logo, .emblem-caption").forEach(function (el) { el.title = snkTip; el.setAttribute("aria-label", snkTip); });
+  var dlTips = ["Descarga el Instalador Oficial x64 (Setup.exe) con auto-elevación UAC, creación de accesos directos, asistente vocal Vesna y desinstalador integrado.", "Descarga la Versión Portable (.zip) autocontenida x64 lista para descomprimir y ejecutar sin instalación ni cambios en el Registro.", "Descarga el binario principal MasterCommander.exe x64 ofuscado (requiere las librerías del paquete portable o instalación previa).", "Descarga el Manual Integral Oficial en formato PDF con la guía completa de los 33 módulos, atajos de teclado y referencia técnica."];
+  document.querySelectorAll(".download-actions a").forEach(function (a, i) { if (dlTips[i]) { a.title = dlTips[i]; a.setAttribute("aria-label", dlTips[i]); } });
+  var hs = document.getElementById("hero-social-slot");
+  if (hs) { var b = hs.querySelectorAll("a, button"); if (b[0]) b[0].title = "Abre el repositorio oficial en GitHub para apoyar el proyecto con una estrella (⭐ Star) gratuita."; if (b[1]) b[1].title = "Accede al foro oficial de GitHub Discussions para proponer ideas, resolver dudas y compartir feedback de accesibilidad."; if (b[2]) b[2].title = "Copia o comparte el enlace oficial del portal web de Master Commander v1.0.0."; }
+  var bTips = { widgets: "Abre el selector de los 3 Widgets HUD Flotantes (Anillos Circulares, Barra Superior y Osciloscopio ECG en tiempo real).", soporte: "Abre la ventana oficial de Soporte Técnico de SNK Pro Developments con verificación Captcha Visual y Audible.", manual_pdf: "Genera y abre el Manual Integral de usuario de Master Commander en formato PDF.", guia: "Inicia la Guía Interactiva paso a paso de los 24 módulos operativos de la suite.", idioma_sim: "Abre el selector instantáneo de los 10 idiomas disponibles en vivo (incluido Árabe RTL).", leeme: "Muestra el manual técnico rápido LEEME con arquitectura, modos de uso y atajos de teclado.", update: "Comprueba en GitHub Releases si existe una nueva versión oficial disponible para actualizar.", config: "Abre el panel de Configuración General para personalizar interfaz, sensores, tareas --silent y voz Vesna.", consolas: "Lanza terminales administrativas CMD o PowerShell con privilegios elevados.", tutorial: "Inicia el recorrido tutorial interactivo de la consola central y el Modo Simulación.", donaciones: "Lleva a la sección de Mecenazgo e Inclusión Digital para conocer cómo apoyar el proyecto." };
+  document.querySelectorAll(".wpf-bottombar [data-action]").forEach(function (el) { var k = el.getAttribute("data-action"); if (bTips[k]) { el.title = bTips[k]; el.setAttribute("aria-label", bTips[k]); } });
+  var langB = document.getElementById("web-lang-btn"); if (langB) langB.title = "Cambia al instante el idioma de toda la interfaz web entre 10 idiomas (incluyendo soporte RTL en Árabe).";
+  var vTog = document.getElementById("web-voice-toggle"); if (vTog) vTog.title = "Activa o desactiva la narración vocal neuronal Vesna para escuchar cada sección, botón y diagnóstico al pasar el ratón.";
+  var vGear = document.getElementById("web-voice-settings-btn"); if (vGear) vGear.title = "Ajusta la velocidad de lectura, el volumen y prueba la síntesis vocal de Vesna.";
+});
+
+window.addEventListener("load", function () {
+  var c7 = Array.from(document.querySelectorAll("article")).find(function (a) { return a.textContent.indexOf("7. Automatización") !== -1; });
+  if (!c7 || !c7.parentElement || document.getElementById("arsenal-visual-banner")) return;
+  var box = document.createElement("article"); box.id = "arsenal-visual-banner"; box.className = c7.className;
+  box.style.cssText = "grid-column: span 2; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; height: 100%; overflow: hidden;";
+  box.innerHTML = '<img src="assets/img/banner_arsenal_mc.jpg" alt="Master Commander Software Suite — Arquitectura Visual HUD" style="width:100%;flex:1;min-height:220px;object-fit:cover;border-radius:6px;border:1px solid rgba(0,255,65,0.38);" /><div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:0.74rem;color:#8CB898;"><span>// ECOSISTEMA NATIVO X64 • 33 HERRAMIENTAS + TELEMETRÍA EN VIVO</span><strong style="color:#00FF41;">SNK PRO DEVELOPMENTS</strong></div>';
+  c7.parentElement.appendChild(box);
+});
+window.addEventListener("load", function () {
+  var win = document.getElementById("wpf-sim-window");
+  if (win && !document.getElementById("sim-full-matrix")) {
+    var cv = document.createElement("canvas"); cv.id = "sim-full-matrix"; win.insertBefore(cv, win.firstChild);
+    var ctx = cv.getContext("2d"), glyph = "アイウエオカキクケコサシスセソタチツテトナニヌネノ0123456789#$%&*", drops = [];
+    var fit = function () { cv.width = win.clientWidth || 960; cv.height = win.clientHeight || 620; drops = Array(Math.floor(cv.width / 16)).fill(1); };
+    fit(); window.addEventListener("resize", fit);
+    setInterval(function () { ctx.fillStyle = "rgba(4,8,6,0.12)"; ctx.fillRect(0, 0, cv.width, cv.height); ctx.fillStyle = getComputedStyle(win).getPropertyValue("--sim-accent") || "#00FF41"; ctx.font = "14px Consolas, monospace"; drops.forEach(function (y, i) { ctx.fillText(glyph[Math.floor(Math.random() * glyph.length)], i * 16, y * 16); if (y * 16 > cv.height && Math.random() > 0.96) drops[i] = 0; drops[i]++; }); }, 65);
+  }
+  var bar = document.querySelector(".wpf-bottombar");
+  if (bar) {
+    bar.innerHTML = '<div class="wpf-bottom-left" style="display:flex;align-items:center;gap:10px;"><button type="button" class="sim-tool-btn" id="sim-vesna-btn" style="padding:6px 9px;font-size:1.05rem;">🤖</button><span class="wpf-brand-foot">SNK PRO Developments 2026</span></div><div class="wpf-bottom-right" style="display:flex;flex-wrap:wrap;align-items:center;gap:5px;"><button type="button" class="sim-tool-btn" data-action="widgets">⊞</button><button type="button" class="sim-tool-btn" data-action="soporte">🔧</button><button type="button" class="sim-tool-btn" data-action="manual_pdf">📖</button><button type="button" class="sim-tool-btn" data-action="guia">🧭</button><button type="button" class="sim-tool-btn" data-action="idioma_sim">🌐 ES</button><button type="button" class="sim-tool-btn" data-action="leeme">ⓘ</button><button type="button" class="sim-tool-btn" data-action="update">⬇</button><button type="button" class="sim-tool-btn" data-action="config">⚙️</button><button type="button" class="sim-tool-btn" data-action="consolas">🖥️</button><div style="position:relative;display:inline-block;"><button type="button" class="sim-tool-btn" id="sim-skins-drop-btn">🎨 SKINS</button><div id="sim-skins-drop-menu" style="display:none;position:absolute;bottom:34px;right:0;background:#050B08;border:1px solid var(--sim-accent);padding:6px;flex-direction:column;gap:4px;z-index:60;min-width:120px;"><button type="button" class="skin-chip active" data-skin="cypher">Cypher</button><button type="button" class="skin-chip" data-skin="deepblue">DeepBlue</button><button type="button" class="skin-chip" data-skin="amber">Amber</button><button type="button" class="skin-chip" data-skin="fux">Fux</button><button type="button" class="skin-chip" data-skin="light">Light</button><button type="button" class="skin-chip" data-skin="ultra">Ultra</button></div></div><button type="button" class="sim-tool-btn" data-action="vesna_panel">🔊</button><button type="button" class="sim-tool-btn" data-action="tutorial">?</button><button type="button" class="sim-tool-btn" data-action="donaciones" style="font-weight:bold;letter-spacing:0.6px;">DONACIONES</button></div>';
+    var dBtn = document.getElementById("sim-skins-drop-btn"), dMenu = document.getElementById("sim-skins-drop-menu");
+    dBtn.onclick = function (e) { e.stopPropagation(); dMenu.style.display = dMenu.style.display === "flex" ? "none" : "flex"; };
+    dMenu.querySelectorAll(".skin-chip").forEach(function (ch) { ch.onclick = function () { dMenu.querySelectorAll(".skin-chip").forEach(function (x) { x.classList.remove("active"); }); ch.classList.add("active"); if (win) win.setAttribute("data-wpf-skin", ch.getAttribute("data-skin")); dMenu.style.display = "none"; }; });
+  }
+});
+window.addEventListener("load", function () {
+  var toolTips = {
+    autopiloto: "Auto-Piloto en 5 Fases: Ejecuta secuencialmente limpieza de Papelera, temporales, caché DNS, cachés multi-perfil de 6 navegadores y registros de eventos calculando el espacio exacto recuperado.",
+    diagnostico: "Diagnóstico Global del Sistema: Analiza salud de CPU, RAM, discos físicos SMART, red, Windows Update, seguridad y servicios críticos en un informe unificado.",
+    hardware: "Visor de Hardware Completo WMI: Inspecciona procesador, placa base, BIOS/UEFI, módulos RAM, GPU, discos NVMe/SSD/HDD, tarjetas de red y sensores térmicos en 8 categorías.",
+    red_ping: "Estado de Conexión y Ping: Verifica puerta de enlace, resolución DNS, latencia ICMP en milisegundos, pérdida de paquetes y conectividad real a Internet.",
+    speedtest: "Test de Velocidad de Red: Mide la velocidad real de descarga (Mbps), subida (Mbps) y ping sin abrir navegadores ni publicidad.",
+    bateria: "Reporte de Batería: Genera y analiza el informe energético oficial powercfg /batteryreport con capacidad de diseño vs. carga actual y ciclos de desgaste.",
+    vss: "Gestor de Restauraciones VSS: Crea y administra puntos de restauración instantáneos del sistema saltando el bloqueo nativo de Windows de 1 punto cada 24 horas.",
+    backup_reg: "Backup de Registros: Realiza copias de seguridad completas de los subárboles HKLM y HKCU en formato .reg antes de cualquier optimización profunda.",
+    carpeta_backups: "Abrir /Backups: Abre directamente la carpeta local donde se almacenan los respaldos del Registro, informes y copias de seguridad.",
+    recuperador: "Recuperador Forense de Archivos: Escanea en 3 niveles (Papelera $I, registros borrados MFT FILE0 y File Carving raw unsafe de +25 firmas mágicas) para rescatar datos eliminados.",
+    limpieza_profunda: "Limpieza Profunda: Purga archivos temporales de usuario y sistema, volcados de memoria, caché de Windows Update y residuos obsoletos con listas de exclusión protegida.",
+    caches_ocultas: "Limpiar Cachés Ocultas: Elimina cachés de miniaturas, iconos, DirectX Shader Cache, Delivery Optimization y paquetes residuales ocultos.",
+    navegadores: "Limpiar Navegadores: Limpia cachés y temporales de todos los perfiles de Chrome, Edge, Brave, Opera, Vivaldi y Firefox sin borrar contraseñas ni marcadores.",
+    duplicados: "Buscador de Duplicados MD5: Localiza archivos idénticos comparando tamaño exacto y huella criptográfica MD5, protegiendo siempre el archivo original.",
+    desinstalador: "Desinstalador de Programas: Lista aplicaciones Win32/UWP instaladas y ofrece Destrucción Forzada para eliminar software rebelde y sus restos en el Registro.",
+    bloatware: "Eliminador de Bloatware: Detecta y desinstala aplicaciones preinstaladas innecesarias de Windows (AppX/Provisioned) liberando RAM y procesos en segundo plano.",
+    procesos: "Gestor de Procesos: Monitoriza consumo de CPU/RAM/hilos en tiempo real y permite terminar procesos o árboles completos con escudo anti-BSOD integrado.",
+    servicios: "Gestor de Servicios Win32: Permite iniciar, detener, reiniciar y cambiar el tipo de inicio (Automático, Manual, Deshabilitado) protegiendo servicios vitales del kernel.",
+    inicio: "Gestor y Analizador de Inicio: Audita entradas Run/RunOnce, carpetas Startup, StartupApproved y tareas programadas que ralentizan el arranque de Windows.",
+    optimizar_disco: "Optimizador de Disco: Ejecuta TRIM inteligente en unidades NVMe/SSD, desfragmentación en HDD mecánicos y motor nativo para volúmenes FAT32/exFAT.",
+    reparar_red: "Reparar Red Total: Restablece pila Winsock, catálogo TCP/IP, renueva concesiones DHCP, vacía caché DNS y aplica perfiles DNS rápidos (Cloudflare, Google, Quad9).",
+    tracert: "Trazador de Rutas (Tracert): Muestra salto a salto cada nodo y latencia entre tu equipo y cualquier dominio o servidor remoto.",
+    puertos: "Gestor de Puertos y Firewall: Lista sockets TCP/UDP activos, identifica el proceso propietario, verifica su firma digital Authenticode y bloquea IPs maliciosas.",
+    seguridad: "Escaneo de Seguridad y Auditor: Evalúa el estado de Windows Defender, Firewall, UAC, BitLocker, RDP y políticas críticas asignando una puntuación de 0 a 100.",
+    reparar_sistema: "Reparar Sistema (SFC / DISM): Ejecuta comprobación y reparación automática de archivos protegidos de Windows e imagen del sistema (RestoreHealth).",
+    drivers: "Actualizador de Drivers: Inventaría controladores instalados mediante pnputil/WMI, detecta dispositivos con error y respalda drivers críticos.",
+    cazador: "Cazador de Archivos: Búsqueda ultrarrápida por nombre, extensión, tamaño mínimo o fecha de modificación en cualquier unidad.",
+    formateo: "Formateo Seguro de Unidades: Formatea unidades USB o particiones secundarias en NTFS, exFAT o FAT32 con bloqueo estricto sobre la unidad del sistema operativo.",
+    particiones: "Gestor de Particiones GPT/MBR: Visualiza discos y volúmenes mediante gráfico circular/proporcional con cola transaccional segura y doble confirmación.",
+    vesna: "Asistente de Voz Vesna (Sherpa-ONNX): Abre el panel de control vocal neuronal 100 % offline con ajuste de velocidad, ganancia (0 %–150 %) y modelos multilingües.",
+    programador: "Programador de Tareas (--silent): Configura ejecuciones automáticas periódicas en el Programador de Windows en modo silencioso sin ventanas.",
+    exportar_pdf: "Exportación Ejecutiva PDF (QuestPDF): Genera informes técnicos profesionales en PDF con métricas del sistema, resultados de auditoría y marca corporativa.",
+    masterlog: "MasterLog y Auditoría: Abre el visor de registros detallados de todas las operaciones, diagnósticos y simulaciones realizadas."
+  };
+  document.querySelectorAll(".wpf-sidebar [data-tool]").forEach(function (btn) { var k = btn.getAttribute("data-tool"); if (toolTips[k]) { btn.title = toolTips[k]; btn.setAttribute("aria-label", toolTips[k]); } });
+  var botTips = {
+    widgets: "Widgets HUD Flotantes: Abre el selector de los 3 monitores flotantes siempre visibles (Anillos Circulares, Barra Superior y Osciloscopio ECG).",
+    soporte: "Soporte Técnico Oficial: Abre la ventana de asistencia de SNK Pro Developments con verificación Captcha Visual y Audible.",
+    manual_pdf: "Manual Integral PDF: Abre o descarga la documentación completa oficial de Master Commander v1.0.0.",
+    guia: "Guía Interactiva de 24 Módulos: Inicia el recorrido guiado paso a paso por todas las capacidades de la suite.",
+    idioma_sim: "Selector de 10 Idiomas: Cambia el idioma de la interfaz en tiempo real (ES, CA, EN, PT, IT, FR, ZH, HI, AR con RTL y RU).",
+    leeme: "Visor Técnico LEEME: Muestra la ficha técnica rápida, arquitectura, modos de operación y atajos de teclado.",
+    update: "Actualizar OTA: Comprueba en GitHub Releases si existe una nueva versión oficial verificada mediante SHA-256.",
+    config: "Configuración General: Personaliza botones visibles, colores HUD, muestreo de sensores, tareas --silent y parámetros de voz.",
+    consolas: "Consolas Administrativas: Lanza terminales CMD o PowerShell con privilegios elevados de Administrador.",
+    vesna_panel: "Configuración de Voz Vesna: Ajusta volumen, velocidad de lectura y lectura automática de controles al navegar.",
+    tutorial: "Tutorial Interactivo: Inicia la visita guiada rápida sobre el uso seguro de la consola y el Modo Simulación.",
+    donaciones: "Apoyar el Proyecto / Donaciones: Abre la sección de Mecenazgo e Inclusión Digital para colaborar con el desarrollo gratuito."
+  };
+  document.querySelectorAll(".wpf-bottombar [data-action]").forEach(function (btn) { var k = btn.getAttribute("data-action"); if (botTips[k]) { btn.title = botTips[k]; btn.setAttribute("aria-label", botTips[k]); } });
+  var vBot = document.getElementById("sim-vesna-btn"); if (vBot) { vBot.title = "Asistente de Voz Neuronal Vesna (Sherpa-ONNX Offline): Haz clic para activar o silenciar la narración vocal de la consola y sus herramientas."; vBot.setAttribute("aria-label", vBot.title); }
+  var skBtn = document.getElementById("sim-skins-drop-btn"); if (skBtn) { skBtn.title = "Selector de 6 Skins Visuales HUD: Cambia en vivo entre Cypher, DeepBlue, Amber, Fux, Light y Ultra."; skBtn.setAttribute("aria-label", skBtn.title); }
+});
+window.addEventListener("load", function () {
+  var bar = document.querySelector(".wpf-bottombar");
+  var modal = document.getElementById("lightbox-modal"), mTitle = document.getElementById("lightbox-title"), mSlot = document.getElementById("lightbox-media-slot"), mDesc = document.getElementById("lightbox-desc");
+  var speak = function (txt) { if (!window.MC_SIM_VOICE_ON || !("speechSynthesis" in window)) return; window.speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(txt); u.lang = "es-ES"; u.rate = 1.02; window.speechSynthesis.speak(u); };
+  var openBox = function (t, html, d) { if (!modal) return; mTitle.textContent = t; mSlot.innerHTML = html; mDesc.textContent = d; modal.hidden = false; speak(t); };
+  if (bar) {
+    bar.addEventListener("click", function (e) {
+      var btn = e.target.closest("button"); if (!btn) return;
+      if (btn.id === "sim-vesna-btn") { window.MC_SIM_VOICE_ON = !window.MC_SIM_VOICE_ON; btn.style.boxShadow = window.MC_SIM_VOICE_ON ? "0 0 12px var(--sim-accent)" : "none"; btn.style.background = window.MC_SIM_VOICE_ON ? "rgba(0,255,65,0.22)" : ""; var out = document.getElementById("sim-console-output"); if (out) { var p = document.createElement("p"); p.style.color = "#00FF41"; p.textContent = window.MC_SIM_VOICE_ON ? "> [VESNA AI] Síntesis vocal neuronal activada." : "> [VESNA AI] Síntesis vocal silenciada."; out.appendChild(p); out.scrollTop = out.scrollHeight; } if (window.MC_SIM_VOICE_ON) speak("Asistente vocal Vesna activado."); return; }
+      var act = btn.getAttribute("data-action"); if (!act) return;
+      if (act === "soporte" && window.openSnkSupportModal) { window.openSnkSupportModal(); return; }
+      if (act === "donaciones") { var ap = document.getElementById("apoyo"); if (ap) ap.scrollIntoView({ behavior: "smooth" }); return; }
+      if (act === "manual_pdf") { window.open("assets/docs/Manual_MasterCommander_v1.0.0.pdf", "_blank"); return; }
+      var views = {
+        widgets: ["⊞ WIDGETS HUD FLOTANTES", "<div style='padding:18px;' class='doc-grid'><div class='doc-card'><h3>1. Monitor Anillos HUD</h3><ul><li>Arcos circulares CPU y RAM arrastrables en escritorio.</li></ul></div><div class='doc-card'><h3>2. Barra HUD Superior</h3><ul><li>Barra compacta acoplable con CPU, RAM, NET, TEMP, BAT y FPS.</li></ul></div><div class='doc-card'><h3>3. Osciloscopio ECG</h3><ul><li>Gráfica vectorial en tiempo real estilo electrocardiograma.</li></ul></div></div>", "Tres monitores flotantes independientes sincronizados con el skin activo."],
+        guia: ["🧭 GUÍA INTERACTIVA DE 24 MÓDULOS", "<div style='padding:18px;' class='doc-card'><h3>Recorrido Completo Paso a Paso</h3><ul><li>Consulta el desglose completo de los 24 módulos en la sección Enciclopedia -> Manual Integral.</li></ul></div>", "Guía pedagógica integrada en Master Commander v1.0.0."],
+        idioma_sim: ["🌐 SELECTOR DE 10 IDIOMAS EN VIVO", "<div style='padding:18px;' class='doc-card'><h3>10 Idiomas con Paridad Completa (6,403 líneas c/u)</h3><ul><li>Español, Català, English, Português, Italiano, Français, 中文, हिन्दी, العربية (RTL) y Русский.</li></ul></div>", "Traducción instantánea sin reiniciar la aplicación."],
+        leeme: ["ⓘ MANUAL TÉCNICO LEEME", "<div style='padding:18px;' class='doc-card'><h3>Master Commander v1.0.0 x64</h3><ul><li>33 herramientas nativas (.NET 9 WPF / Win32 / Unsafe) • Modo Simulación seguro • Cero telemetría • Atajos: F1 Guía, F5 Diagnóstico, Ctrl+L Limpiar.</li></ul></div>", "Documentación rápida incluida en el paquete oficial."],
+        update: ["⬇ ACTUALIZACIONES OTA (GITHUB RELEASES)", "<div style='padding:18px;' class='doc-card'><h3>Estado: Actualizado (v1.0.0 Oficial)</h3><ul><li>Tu instalación está al día con la última compilación verificada mediante SHA256SUMS.txt.</li></ul></div>", "Comprobación segura contra el repositorio oficial."],
+        config: ["⚙️ CONFIGURACIÓN GENERAL", "<div style='padding:18px;' class='doc-grid'><div class='doc-card'><h3>Interfaz y Sensores</h3><ul><li>Personalización de botones laterales, frecuencia de muestreo y colores HUD.</li></ul></div><div class='doc-card'><h3>Automatización y Voz</h3><ul><li>Tareas silenciosas (--silent), limpieza de /Logs y parámetros de Vesna AI.</li></ul></div></div>", "Panel de control integral de Master Commander."],
+        consolas: ["🖥️ CONSOLAS ADMINISTRATIVAS", "<div style='padding:18px;' class='doc-card'><h3>Terminales con Privilegios Elevados</h3><ul><li>Permite lanzar CMD.exe o PowerShell.exe como Administrador directamente en la ruta del sistema.</li></ul></div>", "Acceso rápido a consolas de sistema."],
+        vesna_panel: ["🔊 PANEL DE CONFIGURACIÓN DE VOZ VESNA", "<div style='padding:18px;' class='doc-card'><h3>Motor Neuronal Sherpa-ONNX (VITS-Piper Offline)</h3><ul><li>Control de volumen (0 %–150 %), velocidad de locución y lectura automática de botones al navegar con Tab o ratón.</li></ul></div>", "Accesibilidad universal 100 % sin conexión a Internet."],
+        tutorial: ["? TUTORIAL INTERACTIVO DE CONSOLA", "<div style='padding:18px;' class='doc-card'><h3>Cómo usar Master Commander de forma segura</h3><ul><li>1. Selecciona cualquiera de los 33 módulos en el panel izquierdo. 2. Observa la salida detallada en la consola central. 3. Cambia entre los 6 Skins o activa la voz Vesna en la barra inferior.</li></ul></div>", "Introducción rápida a la interfaz Cypher HUD."]
+      };
+      if (views[act]) openBox(views[act][0], views[act][1], views[act][2]);
+    });
+  }
+});
+window.addEventListener("load", function () {
+  var byText = [
+    ["AUTO PILOTO", "Auto-Piloto en 5 Fases: Ejecuta secuencialmente limpieza de Papelera, temporales de usuario/sistema, caché DNS, cachés multi-perfil de 6 navegadores y registros de eventos calculando el espacio exacto recuperado."],
+    ["DIAGNÓSTICO GLOBAL", "Diagnóstico Global del Sistema: Analiza salud de CPU, RAM, discos físicos SMART, red, Windows Update, seguridad y servicios críticos en un informe unificado."],
+    ["VISOR DE HARDWARE", "Visor de Hardware Completo WMI: Inspecciona procesador, placa base, BIOS/UEFI, módulos RAM, GPU, discos NVMe/SSD/HDD, tarjetas de red y sensores térmicos en 8 categorías."],
+    ["CONEXIÓN Y PING", "Estado de Conexión y Ping: Verifica puerta de enlace, resolución DNS, latencia ICMP en milisegundos, pérdida de paquetes y conectividad real a Internet."],
+    ["TEST DE VELOCIDAD", "Test de Velocidad de Red: Mide la velocidad real de descarga (Mbps), subida (Mbps) y ping sin abrir navegadores ni publicidad."],
+    ["REPORTE DE BATERÍA", "Reporte de Batería: Genera y analiza el informe energético oficial powercfg /batteryreport con capacidad de diseño vs. carga actual y ciclos de desgaste."],
+    ["RESTAURACIONES", "Gestor de Restauraciones VSS: Crea y administra puntos de restauración instantáneos del sistema saltando el bloqueo nativo de Windows de 1 punto cada 24 horas."],
+    ["BACKUP DE REGISTROS", "Backup de Registros: Realiza copias de seguridad completas de los subárboles HKLM y HKCU en formato .reg antes de cualquier optimización profunda."],
+    ["/BACKUPS", "Abrir /Backups: Abre directamente la carpeta local donde se almacenan los respaldos del Registro, informes y copias de seguridad."],
+    ["RECUPERADOR DE ARCHIVOS", "Recuperador Forense de Archivos: Escanea en 3 niveles (Papelera $I, registros borrados MFT FILE0 y File Carving raw unsafe de +25 firmas mágicas) para rescatar datos eliminados."],
+    ["LIMPIEZA PROFUNDA", "Limpieza Profunda: Purga archivos temporales de usuario y sistema, volcados de memoria, caché de Windows Update y residuos obsoletos con listas de exclusión protegida."],
+    ["CACHÉS OCULTAS", "Limpiar Cachés Ocultas: Elimina cachés de miniaturas, iconos, DirectX Shader Cache, Delivery Optimization y paquetes residuales ocultos."],
+    ["LIMPIAR NAVEGADORES", "Limpiar Navegadores: Limpia cachés y temporales de todos los perfiles de Chrome, Edge, Brave, Opera, Vivaldi y Firefox sin borrar contraseñas ni marcadores."],
+    ["BUSCADOR DE DUPLICADOS", "Buscador de Duplicados MD5: Localiza archivos idénticos comparando tamaño exacto y huella criptográfica MD5, protegiendo siempre el archivo original."],
+    ["DESINSTALADOR", "Desinstalador de Programas: Lista aplicaciones Win32/UWP instaladas y ofrece Destrucción Forzada para eliminar software rebelde y sus restos en el Registro."],
+    ["BLOATWARE", "Eliminador de Bloatware: Detecta y desinstala aplicaciones preinstaladas innecesarias de Windows (AppX/Provisioned) liberando RAM y procesos en segundo plano."],
+    ["GESTOR DE PROCESOS", "Gestor de Procesos: Monitoriza consumo de CPU/RAM/hilos en tiempo real y permite terminar procesos o árboles completos con escudo anti-BSOD integrado."],
+    ["GESTOR DE SERVICIOS", "Gestor de Servicios Win32: Permite iniciar, detener, reiniciar y cambiar el tipo de inicio (Automático, Manual, Deshabilitado) protegiendo servicios vitales del kernel."],
+    ["INICIO", "Gestor y Analizador de Inicio: Audita entradas Run/RunOnce, carpetas Startup, StartupApproved y tareas programadas que ralentizan el arranque de Windows."],
+    ["OPTIMIZAR DISCO", "Optimizador de Disco: Ejecuta TRIM inteligente en unidades NVMe/SSD, desfragmentación en HDD mecánicos y motor nativo para volúmenes FAT32/exFAT."],
+    ["REPARAR RED", "Reparar Red Total: Restablece pila Winsock, catálogo TCP/IP, renueva concesiones DHCP, vacía caché DNS y aplica perfiles DNS rápidos (Cloudflare, Google, Quad9)."],
+    ["TRAZADOR DE RUTAS", "Trazador de Rutas (Tracert): Muestra salto a salto cada nodo y latencia entre tu equipo y cualquier dominio o servidor remoto."],
+    ["GESTOR DE PUERTOS", "Gestor de Puertos y Firewall: Lista sockets TCP/UDP activos, identifica el proceso propietario, verifica su firma digital Authenticode y bloquea IPs maliciosas."],
+    ["ESCANEO DE SEGURIDAD", "Escaneo de Seguridad y Auditor: Evalúa el estado de Windows Defender, Firewall, UAC, BitLocker, RDP y políticas críticas asignando una puntuación de 0 a 100."],
+    ["REPARAR SISTEMA", "Reparar Sistema (SFC / DISM): Ejecuta comprobación y reparación automática de archivos protegidos de Windows e imagen del sistema (RestoreHealth)."],
+    ["DRIVERS", "Actualizador de Drivers: Inventaría controladores instalados mediante pnputil/WMI, detecta dispositivos con error y respalda drivers críticos."],
+    ["CAZADOR DE ARCHIVOS", "Cazador de Archivos: Búsqueda ultrarrápida por nombre, extensión, tamaño mínimo o fecha de modificación en cualquier unidad."],
+    ["FORMATEO SEGURO", "Formateo Seguro de Unidades: Formatea unidades USB o particiones secundarias en NTFS, exFAT o FAT32 con bloqueo estricto sobre la unidad del sistema operativo."],
+    ["PARTICIONES", "Gestor de Particiones GPT/MBR: Visualiza discos y volúmenes mediante gráfico circular/proporcional con cola transaccional segura y doble confirmación."],
+    ["ASISTENTE DE VOZ", "Asistente de Voz Vesna (Sherpa-ONNX): Abre el panel de control vocal neuronal 100 % offline con ajuste de velocidad, ganancia (0 %–150 %) y modelos multilingües."],
+    ["PROGRAMADOR DE TAREAS", "Programador de Tareas (--silent): Configura ejecuciones automáticas periódicas en el Programador de Windows en modo silencioso sin ventanas."],
+    ["EXPORTACIÓN", "Exportación Ejecutiva PDF (QuestPDF): Genera informes técnicos profesionales en PDF con métricas del sistema, resultados de auditoría y marca corporativa."],
+    ["MASTERLOG", "MasterLog y Auditoría: Abre el visor de registros detallados de todas las operaciones, diagnósticos y simulaciones realizadas."]
+  ];
+  document.querySelectorAll(".wpf-sidebar button").forEach(function (btn) { var t = btn.textContent.toUpperCase(); for (var i = 0; i < byText.length; i++) { if (t.indexOf(byText[i][0]) !== -1) { btn.title = byText[i][1]; btn.setAttribute("aria-label", byText[i][1]); break; } } });
+  var botMap = { widgets: "Widgets HUD Flotantes: Abre el selector de los 3 monitores flotantes siempre visibles (Anillos Circulares, Barra Superior y Osciloscopio ECG).", soporte: "Soporte Técnico Oficial: Abre la ventana de asistencia de SNK Pro Developments con verificación Captcha Visual y Audible.", manual_pdf: "Manual Integral PDF: Abre o descarga la documentación completa oficial de Master Commander v1.0.0.", guia: "Guía Interactiva de 24 Módulos: Inicia el recorrido guiado paso a paso por todas las capacidades de la suite.", idioma_sim: "Selector de 10 Idiomas: Cambia el idioma de la interfaz en tiempo real (ES, CA, EN, PT, IT, FR, ZH, HI, AR con RTL y RU).", leeme: "Visor Técnico LEEME: Muestra la ficha técnica rápida, arquitectura, modos de operación y atajos de teclado.", update: "Actualizar OTA: Comprueba en GitHub Releases si existe una nueva versión oficial verificada mediante SHA-256.", config: "Configuración General: Personaliza botones visibles, colores HUD, muestreo de sensores, tareas --silent y parámetros de voz.", consolas: "Consolas Administrativas: Lanza terminales CMD o PowerShell con privilegios elevados de Administrador.", vesna_panel: "Configuración de Voz Vesna: Ajusta volumen, velocidad de lectura y lectura automática de controles al navegar.", tutorial: "Tutorial Interactivo: Inicia la visita guiada rápida sobre el uso seguro de la consola y el Modo Simulación.", donaciones: "Apoyar el Proyecto / Donaciones: Abre la sección de Mecenazgo e Inclusión Digital para colaborar con el desarrollo gratuito." };
+  document.querySelectorAll(".wpf-bottombar [data-action]").forEach(function (b) { var k = b.getAttribute("data-action"); if (botMap[k]) { b.title = botMap[k]; b.setAttribute("aria-label", botMap[k]); } });
+  var vb = document.getElementById("sim-vesna-btn"); if (vb) { vb.title = "Asistente de Voz Neuronal Vesna (Sherpa-ONNX Offline): Haz clic para activar o silenciar la narración vocal de la consola y sus herramientas."; vb.setAttribute("aria-label", vb.title); }
+});
+window.addEventListener("load", function () {
+  var oldMx = document.getElementById("sim-full-matrix"); if (oldMx) oldMx.remove();
+  var win = document.getElementById("wpf-sim-window");
+  var clr = document.getElementById("sim-clear-btn");
+  if (clr) clr.onclick = function () { var out = document.getElementById("sim-console-output"); if (out) out.innerHTML = "<p>&gt; Consola limpiada. Esperando...</p>"; };
+  window.MC_VESNA_RATE = 1.0; window.MC_VESNA_VOL = 100; window.MC_FX_ON = true; window.MC_HUD_ON = true;
+  var say = function (t) { if (!window.MC_SIM_VOICE_ON || !("speechSynthesis" in window)) return; window.speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(t); u.lang = "es-ES"; u.rate = window.MC_VESNA_RATE; u.volume = Math.min(1, window.MC_VESNA_VOL / 100); window.speechSynthesis.speak(u); };
+  var vBtn = document.getElementById("sim-vesna-btn");
+  if (vBtn) {
+    var oldVm = document.getElementById("sim-vesna-menu"); if (oldVm) oldVm.remove();
+    vBtn.parentElement.style.position = "relative";
+    var vm = document.createElement("div"); vm.id = "sim-vesna-menu";
+    vm.style.cssText = "display:none;position:absolute;bottom:38px;left:0;background:#050B08;border:1px solid var(--sim-accent);padding:6px;flex-direction:column;gap:4px;z-index:90;min-width:195px;font-size:0.76rem;";
+    vm.innerHTML = '<button type="button" class="skin-chip" id="vm-toggle" style="text-align:left;">🔊 Voz Vesna: OFF</button><div class="vesna-sub-item"><button type="button" class="skin-chip" style="width:100%;display:flex;justify-content:space-between;"><span>Velocidad</span><span>▸</span></button><div class="vesna-sub-fly"><div style="display:flex;justify-content:space-between;margin-bottom:4px;"><span>Velocidad</span><strong id="vm-rate-val">1.0x</strong></div><input type="range" id="vm-rate" min="0.5" max="2.0" step="0.1" value="1.0" style="width:100%;accent-color:var(--sim-accent);"></div></div><div class="vesna-sub-item"><button type="button" class="skin-chip" style="width:100%;display:flex;justify-content:space-between;"><span>Volumen</span><span>▸</span></button><div class="vesna-sub-fly"><div style="display:flex;justify-content:space-between;margin-bottom:4px;"><span>Volumen</span><strong id="vm-vol-val">100%</strong></div><input type="range" id="vm-vol" min="0" max="150" step="5" value="100" style="width:100%;accent-color:var(--sim-accent);"></div></div><button type="button" class="skin-chip" id="vm-test" style="text-align:left;">▶ Probar Voz</button>';
+    vBtn.parentElement.appendChild(vm);
+    vBtn.onclick = function (e) { e.stopPropagation(); vm.style.display = vm.style.display === "flex" ? "none" : "flex"; };
+    vm.onclick = function (e) { e.stopPropagation(); };
+    document.addEventListener("click", function () { vm.style.display = "none"; });
+    var syncV = function () { var t = document.getElementById("vm-toggle"); if (t) { t.textContent = window.MC_SIM_VOICE_ON ? "🔊 Voz Vesna: ON" : "🔇 Voz Vesna: OFF"; t.classList.toggle("active", !!window.MC_SIM_VOICE_ON); } vBtn.classList.toggle("active", !!window.MC_SIM_VOICE_ON); vBtn.style.boxShadow = window.MC_SIM_VOICE_ON ? "0 0 12px var(--sim-accent)" : "none"; vBtn.style.background = window.MC_SIM_VOICE_ON ? "rgba(0,255,65,0.22)" : ""; };
+    document.getElementById("vm-toggle").onclick = function () { window.MC_SIM_VOICE_ON = !window.MC_SIM_VOICE_ON; syncV(); if (window.MC_SIM_VOICE_ON) say("Asistente vocal Vesna activado."); else if ("speechSynthesis" in window) window.speechSynthesis.cancel(); };
+    document.getElementById("vm-rate").oninput = function (e) { window.MC_VESNA_RATE = parseFloat(e.target.value); document.getElementById("vm-rate-val").textContent = window.MC_VESNA_RATE.toFixed(1) + "x"; };
+    document.getElementById("vm-vol").oninput = function (e) { window.MC_VESNA_VOL = parseInt(e.target.value, 10); document.getElementById("vm-vol-val").textContent = window.MC_VESNA_VOL + "%"; };
+    document.getElementById("vm-test").onclick = function () { window.MC_SIM_VOICE_ON = true; syncV(); say("Master Commander listo. Todos los módulos operativos."); };
+  }
+  var sm = document.getElementById("sim-skins-drop-menu");
+  if (sm) {
+    sm.innerHTML = '<button type="button" class="skin-chip active" data-skin="cypher">Cypher</button><button type="button" class="skin-chip" data-skin="deepblue">DeepBlue</button><button type="button" class="skin-chip" data-skin="amber">Amber</button><button type="button" class="skin-chip" data-skin="fux">Fux</button><button type="button" class="skin-chip" data-skin="light">Light</button><button type="button" class="skin-chip" data-skin="ultra">Ultra</button><hr style="border:0;border-top:1px solid rgba(0,255,65,0.25);margin:3px 0;"><button type="button" class="skin-chip active" id="sm-fx-btn">FX</button><button type="button" class="skin-chip active" id="sm-hud-btn">HUD</button>';
+    sm.querySelectorAll("[data-skin]").forEach(function (ch) { ch.onclick = function (e) { e.stopPropagation(); sm.querySelectorAll("[data-skin]").forEach(function (x) { x.classList.remove("active"); }); ch.classList.add("active"); if (win) win.setAttribute("data-wpf-skin", ch.getAttribute("data-skin")); sm.style.display = "none"; }; });
+    document.getElementById("sm-fx-btn").onclick = function (e) { e.stopPropagation(); window.MC_FX_ON = !window.MC_FX_ON; this.textContent = window.MC_FX_ON ? "FX" : "No FX"; this.classList.toggle("active", window.MC_FX_ON); var mx = document.getElementById("sim-inner-matrix"); if (mx) mx.style.visibility = window.MC_FX_ON ? "visible" : "hidden"; };
+    document.getElementById("sm-hud-btn").onclick = function (e) { e.stopPropagation(); window.MC_HUD_ON = !window.MC_HUD_ON; this.textContent = window.MC_HUD_ON ? "HUD" : "No HUD"; this.classList.toggle("active", window.MC_HUD_ON); var tel = document.querySelector(".wpf-telemetry-strip"); if (tel) tel.style.visibility = window.MC_HUD_ON ? "visible" : "hidden"; };
+  }
+});
+window.addEventListener("load", function () {
+  var win = document.getElementById("wpf-sim-window"), vBtn = document.getElementById("sim-vesna-btn"), topV = document.getElementById("web-voice-toggle");
+  var syncBothVoice = function (on) {
+    window.MC_SIM_VOICE_ON = !!on;
+    if (vBtn) { vBtn.classList.toggle("active", !!on); vBtn.style.opacity = on ? "1" : "0.45"; vBtn.style.boxShadow = on ? "0 0 12px var(--sim-accent)" : "none"; vBtn.style.background = on ? "rgba(0,255,65,0.22)" : ""; }
+    if (topV) { topV.classList.toggle("active", !!on); topV.textContent = on ? "🔊 VOZ ON" : "🔇 VOZ OFF"; }
+  };
+  var sayNow = function (txt) {
+    if (!("speechSynthesis" in window)) return;
+    window.speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(txt); u.lang = "es-ES";
+    u.rate = window.MC_VESNA_RATE || 1.0; u.volume = Math.min(1, (window.MC_VESNA_VOL != null ? window.MC_VESNA_VOL : 100) / 100);
+    window.speechSynthesis.speak(u);
+  };
+  if (vBtn) {
+    var oldVm = document.getElementById("sim-vesna-menu"); if (oldVm) oldVm.remove();
+    vBtn.parentElement.style.position = "relative";
+    var vm = document.createElement("div"); vm.id = "sim-vesna-menu";
+    vm.style.cssText = "display:none;position:absolute;bottom:38px;left:0;background:#050B08;border:1px solid var(--sim-accent);padding:6px;flex-direction:column;gap:4px;z-index:90;min-width:185px;font-size:0.76rem;";
+    vm.innerHTML = '<div class="vesna-sub-item"><button type="button" class="skin-chip" style="width:100%;display:flex;justify-content:space-between;"><span>Velocidad</span><span>▸</span></button><div class="vesna-sub-fly"><div style="display:flex;justify-content:space-between;margin-bottom:4px;"><span>Velocidad</span><strong id="vm-rate-val">1.0x</strong></div><input type="range" id="vm-rate" min="0.5" max="2.0" step="0.1" value="1.0" style="width:100%;accent-color:var(--sim-accent);"></div></div><div class="vesna-sub-item"><button type="button" class="skin-chip" style="width:100%;display:flex;justify-content:space-between;"><span>Volumen</span><span>▸</span></button><div class="vesna-sub-fly"><div style="display:flex;justify-content:space-between;margin-bottom:4px;"><span>Volumen</span><strong id="vm-vol-val">100%</strong></div><input type="range" id="vm-vol" min="0" max="150" step="5" value="100" style="width:100%;accent-color:var(--sim-accent);"></div></div><button type="button" class="skin-chip" id="vm-test" style="text-align:left;">▶ Probar Voz</button>';
+    vBtn.parentElement.appendChild(vm);
+    vBtn.onclick = function (e) { e.stopPropagation(); vm.style.display = "none"; var next = !window.MC_SIM_VOICE_ON; syncBothVoice(next); if (next) sayNow("Asistente vocal Vesna activado."); else if ("speechSynthesis" in window) window.speechSynthesis.cancel(); };
+    vBtn.oncontextmenu = function (e) { e.preventDefault(); e.stopPropagation(); vm.style.display = vm.style.display === "flex" ? "none" : "flex"; };
+    vm.onclick = function (e) { e.stopPropagation(); };
+    document.addEventListener("click", function () { vm.style.display = "none"; });
+    document.getElementById("vm-rate").oninput = function (e) { window.MC_VESNA_RATE = parseFloat(e.target.value); document.getElementById("vm-rate-val").textContent = window.MC_VESNA_RATE.toFixed(1) + "x"; var tr = document.getElementById("voice-rate-range"); if (tr) tr.value = window.MC_VESNA_RATE; if (window.MC_SIM_VOICE_ON) sayNow("Velocidad " + window.MC_VESNA_RATE.toFixed(1)); };
+    document.getElementById("vm-vol").oninput = function (e) { window.MC_VESNA_VOL = parseInt(e.target.value, 10); document.getElementById("vm-vol-val").textContent = window.MC_VESNA_VOL + "%"; if (window.MC_SIM_VOICE_ON) sayNow("Volumen " + window.MC_VESNA_VOL + " por ciento"); };
+    document.getElementById("vm-test").onclick = function () { syncBothVoice(true); sayNow("Master Commander listo. Todos los módulos operativos."); };
+    if (topV) topV.addEventListener("click", function () { setTimeout(function () { syncBothVoice(topV.classList.contains("active")); }, 20); });
+    syncBothVoice(topV && topV.classList.contains("active"));
+  }
+  var hudBtn = document.getElementById("sm-hud-btn");
+  if (hudBtn) hudBtn.onclick = function (e) { e.stopPropagation(); window.MC_HUD_ON = !window.MC_HUD_ON; this.textContent = window.MC_HUD_ON ? "HUD" : "No HUD"; this.classList.toggle("active", window.MC_HUD_ON); document.querySelectorAll(".wpf-telemetry, .wpf-telemetry-strip").forEach(function (el) { el.style.display = window.MC_HUD_ON ? "" : "none"; }); };
+});
+window.addEventListener("load", function () {
+  var hudBtn = document.getElementById("sm-hud-btn");
+  if (hudBtn) {
+    hudBtn.onclick = function (e) {
+      e.stopPropagation();
+      window.MC_HUD_ON = !window.MC_HUD_ON;
+      this.textContent = window.MC_HUD_ON ? "HUD" : "No HUD";
+      this.classList.toggle("active", window.MC_HUD_ON);
+      document.querySelectorAll(".wpf-tel-strip, .wpf-telemetry, .wpf-telemetry-strip").forEach(function (el) {
+        if (window.MC_HUD_ON) el.style.removeProperty("display");
+        else el.style.setProperty("display", "none", "important");
+      });
+    };
+  }
+  var autoCloseOnLeave = function (wrap, menu) {
+    if (!wrap || !menu) return;
+    var timer = null;
+    var enter = function () { if (timer) { clearTimeout(timer); timer = null; } };
+    var leave = function () { timer = setTimeout(function () { menu.style.display = "none"; }, 220); };
+    wrap.addEventListener("mouseenter", enter); menu.addEventListener("mouseenter", enter);
+    wrap.addEventListener("mouseleave", leave); menu.addEventListener("mouseleave", leave);
+  };
+  var vBtn = document.getElementById("sim-vesna-btn"), vMenu = document.getElementById("sim-vesna-menu");
+  if (vBtn && vMenu) autoCloseOnLeave(vBtn.parentElement, vMenu);
+  var sBtn = document.getElementById("sim-skins-drop-btn"), sMenu = document.getElementById("sim-skins-drop-menu");
+  if (sBtn && sMenu) autoCloseOnLeave(sBtn.parentElement, sMenu);
+});
+window.addEventListener("load", function () {
+  var win = document.getElementById("wpf-sim-window");
+  var maxBtn = document.getElementById("sim-max-btn");
+  if (win && maxBtn) {
+    maxBtn.onclick = function (e) {
+      e.stopPropagation();
+      var on = !win.classList.contains("is-maximized");
+      win.classList.toggle("is-maximized", on);
+      win.setAttribute("data-maximized", on ? "true" : "false");
+      maxBtn.textContent = on ? "❐" : "□";
+    };
+  }
+  var hudBtn = document.getElementById("sm-hud-btn");
+  if (hudBtn) {
+    hudBtn.onclick = function (e) {
+      e.stopPropagation();
+      window.MC_HUD_ON = !window.MC_HUD_ON;
+      this.textContent = window.MC_HUD_ON ? "HUD" : "No HUD";
+      this.classList.toggle("active", window.MC_HUD_ON);
+      var cpu = document.getElementById("sim-cpu");
+      var strip = cpu ? cpu.parentElement : null;
+      if (strip && strip.parentElement && strip.parentElement.textContent.indexOf("RAM") !== -1 && strip.parentElement.textContent.indexOf("FPS") !== -1) strip = strip.parentElement;
+      if (strip) {
+        if (window.MC_HUD_ON) strip.style.removeProperty("display");
+        else strip.style.setProperty("display", "none", "important");
+      }
+    };
+  }
+});
+window.addEventListener("load", function () {
+  var hudBtn = document.getElementById("sm-hud-btn");
+  if (hudBtn) {
+    hudBtn.onclick = function (e) {
+      e.stopPropagation();
+      window.MC_HUD_ON = !window.MC_HUD_ON;
+      this.textContent = window.MC_HUD_ON ? "HUD" : "No HUD";
+      this.classList.toggle("active", window.MC_HUD_ON);
+      var cpu = document.getElementById("sim-cpu");
+      var hudBox = cpu ? cpu.parentElement : null;
+      if (hudBox) hudBox.style.visibility = window.MC_HUD_ON ? "visible" : "hidden";
+    };
+  }
+});
+
+window.addEventListener("load", function () {
+  var win = document.getElementById("wpf-sim-window"); if (!win) return;
+  new MutationObserver(function () {
+    var big = /max|full/i.test(win.className) || win.style.position === "fixed";
+    if (big && !win.classList.contains("is-maximized")) win.classList.add("is-maximized");
+    else if (!big && win.classList.contains("is-maximized")) win.classList.remove("is-maximized");
+  }).observe(win, { attributes: true, attributeFilter: ["class", "style"] });
+});
 
 window.addEventListener("load", function () {
   var _langGen = 0, _activeDict = null, _bgCache = {}, _inFlight = {}, _semCount = 0;
@@ -1134,5 +1528,6 @@ window.addEventListener("load", function () {
   var savedL = ""; try { savedL = (localStorage.getItem("mc_web_lang") || "").toUpperCase(); } catch (e) {}
   if (savedL && savedL !== "ES") window.applyWebLanguage(savedL);
 });
+
 
 
