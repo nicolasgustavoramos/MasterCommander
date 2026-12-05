@@ -1532,3 +1532,60 @@ window.addEventListener("load", function () {
 
 
 
+  var applyToDom = function (dict, isEs, gen) {
+    var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null), n;
+    while ((n = w.nextNode())) {
+      if (gen && gen !== _langGen) return;
+      if (isExcluded(n.parentElement)) continue;
+      if (!n._mcOrigSaved) { n._mcRawEs = n.nodeValue; n._mcOrigEs = norm(n.nodeValue); n._mcOrigSaved = true; }
+      if (isEs) { if (n.nodeValue !== n._mcRawEs) n.nodeValue = n._mcRawEs; continue; }
+      var k = n._mcOrigEs; if (!k || !dict) continue;
+      var tr = lookup(k, dict); if (tr) { var l = (n._mcRawEs.match(/^\s*/) || [""])[0], r = (n._mcRawEs.match(/\s*$/) || [""])[0]; n.nodeValue = l + tr + r; }
+    }
+    document.querySelectorAll("[title],[placeholder],[aria-label],[data-tooltip]").forEach(function (el) {
+      if (isExcluded(el)) return;
+      ["title","placeholder","aria-label","data-tooltip"].forEach(function (a) {
+        var v = el.getAttribute(a); if (!v) return;
+        var ba = "data-mc-orig-" + a; if (!el.hasAttribute(ba)) el.setAttribute(ba, norm(v));
+        var orig = el.getAttribute(ba); if (isEs) { el.setAttribute(a, orig); return; }
+        var trA = dict && lookup(orig, dict); if (trA) el.setAttribute(a, trA);
+      });
+    });
+  };
+  applyToDom(null, true, 0);
+  window.applyWebLanguage = function (raw) {
+    var lang = (raw || "ES").toUpperCase(); var gen = ++_langGen;
+    _activeDict = null; window.MC_ACTIVE_PACK = null; showLoadingHud(lang, true);
+    var oldSc = document.getElementById("mc-active-lang-script"); if (oldSc) oldSc.remove();
+    try { localStorage.setItem("mc_web_lang", lang); } catch (e) {}
+    WEB_STATE.lang = lang; document.documentElement.lang = lang.toLowerCase(); document.documentElement.dir = lang === "AR" ? "rtl" : "ltr";
+    var lBtn = document.getElementById("web-lang-btn"); if (lBtn) lBtn.innerHTML = '<img src="assets/flags/flag_' + lang.toLowerCase() + '.png" alt="' + lang + '" class="flag-img" />' + lang + ' ▾';
+    var vTog = document.getElementById("web-voice-toggle"), ov = document.getElementById("voice-notice-overlay"), pr = window.MC_DATA_UI && window.MC_DATA_UI.i18nPresets && window.MC_DATA_UI.i18nPresets[lang];
+    if (NO_VOICE_LANGS[lang]) { WEB_STATE.voiceEnabled = false; if (vTog && pr) { vTog.textContent = pr.voiceOff; vTog.classList.remove("active"); } showNoVoiceOverlay(lang); }
+    else { if (ov) ov.hidden = true; if (vTog && pr) vTog.textContent = WEB_STATE.voiceEnabled ? pr.voiceOn : pr.voiceOff; }
+    var sc = document.createElement("script"); sc.id = "mc-active-lang-script"; sc.src = "languages/" + lang.toLowerCase() + ".js?v=" + Date.now();
+    sc.onload = function () {
+      if (gen !== _langGen || !window.MC_ACTIVE_PACK) { showLoadingHud(lang, false); return; }
+      if (lang === "ES") { window.MC_ACTIVE_PACK = null; applyToDom(null, true, gen); setTimeout(function () { showLoadingHud(lang, false); }, 180); return; }
+      var rawE = window.MC_ACTIVE_PACK.entries || {}, map = Object.create(null);
+      Object.keys(rawE).forEach(function (k) { var v = rawE[k]; if (v && v !== k) { map[k] = v; map[k.toLowerCase()] = v; } });
+      _activeDict = map; window.MC_ACTIVE_PACK = null; applyToDom(map, false, gen); setTimeout(function () { showLoadingHud(lang, false); }, 180);
+    };
+    sc.onerror = function () { showLoadingHud(lang, false); };
+    document.head.appendChild(sc);
+  };
+  document.addEventListener("click", function (e) {
+    var clrB = e.target.closest("#sim-clear-btn, .wpf-clear-btn, .wpf-console-wrap button");
+    if (clrB && (clrB.id === "sim-clear-btn" || clrB.classList.contains("wpf-clear-btn") || /🗑|limpiar/i.test(clrB.textContent + clrB.title))) {
+      e.preventDefault(); e.stopImmediatePropagation();
+      var out = document.getElementById("sim-console-output"); if (out) out.innerHTML = "<p>&gt; Consola limpiada. Esperando...</p>";
+      return;
+    }
+    var btn = e.target.closest("[data-lang]"); if (!btn) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    var code = (btn.getAttribute("data-lang") || "").toUpperCase(); if (!code) return;
+    var menu = document.getElementById("web-lang-menu"); if (menu) menu.hidden = true;
+    window.applyWebLanguage(code);
+  }, true);
+  new MutationObserver(function (muts) { muts.forEach(function (m) { m.addedNodes.forEach(function (nd) { if (nd.nodeType === 1 && !isExcluded(nd)) applyToDom(_activeDict, !_activeDict, _langGen); }); }); }).observe(document.body, { childList: true, subtree: true });
+});
