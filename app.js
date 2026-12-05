@@ -1119,6 +1119,7 @@ window.addEventListener("load", function () {
   document.addEventListener("click", function (e) {
     var btn = e.target.closest("[data-lang]");
     if (!btn) return;
+    e.preventDefault(); e.stopImmediatePropagation();
     var code = (btn.getAttribute("data-lang") || "").toUpperCase();
     if (!code) return;
     var menu = document.getElementById("web-lang-menu"); if (menu) menu.hidden = true;
@@ -1127,4 +1128,7 @@ window.addEventListener("load", function () {
   new MutationObserver(function (muts) {
     muts.forEach(function (m) { m.addedNodes.forEach(function (nd) { if (nd.nodeType === 1) applyToDom(_activeDict, !_activeDict, _langGen); }); });
   }).observe(document.body, { childList: true, subtree: true });
+  var savedL = ""; try { savedL = (localStorage.getItem("mc_web_lang") || "").toUpperCase(); } catch (e) {}
+  if (savedL && savedL !== "ES") window.applyWebLanguage(savedL);
 });
+
