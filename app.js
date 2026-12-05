@@ -1470,3 +1470,6 @@ window.addEventListener("load", function () {
   }, true);
   new MutationObserver(function (muts) { muts.forEach(function (m) { m.addedNodes.forEach(function (nd) { if (nd.nodeType === 1 && !isExcluded(nd)) applyToDom(_activeDict, !_activeDict, _langGen); }); }); }).observe(document.body, { childList: true, subtree: true });
 });
+
+window.addEventListener('keydown', function(e){ if((e.ctrlKey||e.metaKey) && e.key.toLowerCase()==='l'){ var o=document.getElementById('sim-console-output'); if(o){ e.preventDefault(); o.innerHTML='<p>&gt; Consola limpiada. Esperando...</p>'; } } });
+

@@ -2080,3 +2080,6 @@ html, body {
 [class*="max"] .wpf-body, [class*="full"] .wpf-body, .wpf-window[class*="max"] .wpf-body, .wpf-window[class*="full"] .wpf-body { max-height: calc(100dvh - 148px) !important; height: calc(100dvh - 148px) !important; }
 [class*="max"] .wpf-window, [class*="full"] .wpf-window, .wpf-window[class*="max"], .wpf-window[class*="full"] { padding-bottom: 10px !important; }
 [class*="max"] .wpf-body, [class*="full"] .wpf-body, .wpf-window[class*="max"] .wpf-body, .wpf-window[class*="full"] .wpf-body { max-height: calc(100dvh - 158px) !important; height: calc(100dvh - 158px) !important; }
+
+#sim-clear-btn, .wpf-clear-btn { z-index: 25 !important; pointer-events: auto !important; cursor: pointer !important; }
+
