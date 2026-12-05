@@ -1455,13 +1455,13 @@ window.addEventListener("load", function () {
       if (ov && vi) { var ps = ov.querySelectorAll("p"), sp = ov.querySelector(".vno-header span"), lk = ov.querySelector(".vno-link"); if (sp) sp.textContent = vi.h; if (ps[0]) ps[0].innerHTML = vi.p1; if (ps[1]) ps[1].innerHTML = vi.p2; if (lk) lk.textContent = vi.b; }
     }
     else { if (ov) ov.hidden = true; if (vTog && pr) vTog.textContent = WEB_STATE.voiceEnabled ? pr.voiceOn : pr.voiceOff; }
-    var sc = document.createElement("script"); sc.id = "mc-active-lang-script"; sc.src = "languages/" + lang.toLowerCase() + ".js?v=" + Date.now();
+    var sc = document.createElement("script"); sc.id = "mc-active-lang-script"; sc.src = "languages/" + lang.toLowerCase() + ".js?v=20261208";
     sc.onload = function () {
       if (gen !== _langGen || !window.MC_ACTIVE_PACK) { showLoadingHud(lang, false); return; }
-      if (lang === "ES") { window.MC_ACTIVE_PACK = null; applyToDom(null, true, gen); setTimeout(function () { showLoadingHud(lang, false); }, 180); return; }
+      if (lang === "ES") { window.MC_ACTIVE_PACK = null; applyToDom(null, true, gen); showLoadingHud(lang, false); return; }
       var rawE = window.MC_ACTIVE_PACK.entries || {}, map = Object.create(null);
       Object.keys(rawE).forEach(function (k) { var v = rawE[k]; if (v && v !== k) { map[k] = v; map[k.toLowerCase()] = v; } });
-      _activeDict = map; window.MC_ACTIVE_PACK = null; applyToDom(map, false, gen); setTimeout(function () { showLoadingHud(lang, false); }, 180);
+      _activeDict = map; window.MC_ACTIVE_PACK = null; applyToDom(map, false, gen); showLoadingHud(lang, false);
     };
     sc.onerror = function () { showLoadingHud(lang, false); };
     document.head.appendChild(sc);
@@ -1479,7 +1479,7 @@ window.addEventListener("load", function () {
     var menu = document.getElementById("web-lang-menu"); if (menu) menu.hidden = true;
     window.applyWebLanguage(code);
   }, true);
-  new MutationObserver(function (muts) { muts.forEach(function (m) { m.addedNodes.forEach(function (nd) { if (nd.nodeType === 1 && !isExcluded(nd)) applyToDom(_activeDict, !_activeDict, _langGen); }); }); }).observe(document.body, { childList: true, subtree: true });
+  var _mcObsTimer = null; new MutationObserver(function (muts) { var hasEl = muts.some(function (m) { return m.addedNodes && m.addedNodes.length > 0; }); if (!hasEl) return; clearTimeout(_mcObsTimer); _mcObsTimer = setTimeout(function () { applyToDom(_activeDict, !_activeDict, _langGen); }, 60); }).observe(document.body, { childList: true, subtree: true });
 });
 
 window.addEventListener('keydown', function(e){ if((e.ctrlKey||e.metaKey) && e.key.toLowerCase()==='l'){ var o=document.getElementById('sim-console-output'); if(o){ e.preventDefault(); o.innerHTML='<p>&gt; Consola limpiada. Esperando...</p>'; } } });
@@ -1511,3 +1511,4 @@ window.addEventListener("load", function () {
   mountBackTopButtons();
   setTimeout(mountBackTopButtons, 500);
 });
+
