@@ -70,6 +70,7 @@ Reunir por separado las 33 herramientas equivalentes a **Master Commander v1.0.0
 <div align="right"><a href="#indice-cypher-matrix"><img src="assets/img/btn_top.png" alt="Volver al Indice" title="Regresar inmediatamente al Índice Interactivo Cypher Matrix" /></a></div>
 
 ---
+<a id="descargas-oficiales-v100--windows-10--11-x64"></a>
 ## Descargas Oficiales (v1.0.0 — Windows 10 / 11 x64)
 
 | Paquete Oficial | Descripción | Descarga Directa |
@@ -111,6 +112,7 @@ Get-FileHash .\MasterCommander_Setup_v1.0.0_x64.exe -Algorithm SHA256
 <div align="right"><a href="#indice-cypher-matrix"><img src="assets/img/btn_top.png" alt="Volver al Indice" title="Regresar inmediatamente al Índice Interactivo Cypher Matrix" /></a></div>
 
 ---
+<a id="galeria-visual-de-la-aplicación"></a>
 ## Galería Visual de la Aplicación
 
 > *(Espacios preparados para las capturas oficiales de Master Commander v1.0.0 en alta definición).*
@@ -330,6 +332,7 @@ flowchart TD
 *Ingeniería de Software Nativo para Windows • Master Commander v1.0.0*
 
 </div>
+
 
 
 
