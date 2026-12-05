@@ -1,133 +1,152 @@
-﻿<div align="center">
 
-<img src="assets/img/logo_mc.png" alt="Emblema oficial de Master Commander v1.0.0" title="Master Commander v1.0.0 — Suite integral nativa para Windows 10 y 11 x64" width="190" />
+## Galería Visual y Audiodescriptiva de la Aplicación (65 Capturas Oficiales)
 
-# MASTER COMMANDER v1.0.0
-### Suite Integral Nativa (.NET 9 WPF / C# / Win32 / Unsafe I/O) de Diagnóstico Profundo, Limpieza, Seguridad, Redes, Forense y Telemetría HUD
+> Accesibilidad Visual Universal (NVDA / Narrador / Vesna AI): Cada una de las 65 capturas sanitizadas cuenta con una audiodescripción estructurada en 6 dimensiones (forma, paleta cromática, estructura espacial, contenido textual real, controles y propósito técnico) para que personas con discapacidad visual puedan imaginar cada pantalla con total autonomía.
 
-> **Pionera en Inclusión Social, Accesibilidad Universal y Alfabetización Digital:** Primera suite nativa para Windows diseñada para que **personas con discapacidad visual** y usuarios de cualquier nivel operen con total autonomía **33 herramientas técnicas** en **10 idiomas en vivo**, guiados por síntesis vocal neuronal 100 % offline (**Vesna / Sherpa-ONNX**).
+### Escaparate Principal (Vistas Clave)
 
-<img src="assets/flags/flag_es.png" width="26" /> <img src="assets/flags/flag_ca.png" width="26" /> <img src="assets/flags/flag_en.png" width="26" /> <img src="assets/flags/flag_pt.png" width="26" /> <img src="assets/flags/flag_it.png" width="26" /> <img src="assets/flags/flag_fr.png" width="26" /> <img src="assets/flags/flag_zh.png" width="26" /> <img src="assets/flags/flag_hi.png" width="26" /> <img src="assets/flags/flag_ar.png" width="26" /> <img src="assets/flags/flag_ru.png" width="26" />
-
-> **Accesibilidad Inmediata para Lectores de Pantalla (`NVDA / Narrador Win + Ctrl + Enter`):** Este documento está estructurado con etiquetas semánticas y texto alternativo completo. Para escuchar la narración neuronal **Vesna** sin instalar lector de pantalla, abre el **Portal Web Interactivo** inferior.
-
-<img src="assets/img/badge_platform.png" alt="Compatible con Windows 10 y Windows 11 de 64 bits" title="Plataforma soportada: Windows 10 (1809+) y Windows 11 x64" />
-<img src="assets/img/badge_framework.png" alt="Motor nativo .NET 9.0 WPF" title="Arquitectura nativa .NET 9.0 WPF en C# con acceso Win32, WMI y Unsafe I/O" />
-<img src="assets/img/badge_release.png" alt="Lanzamiento oficial versión 1.0.0" title="Versión oficial estable v1.0.0 verificada con SHA-256" />
-<img src="assets/img/badge_voice.png" alt="Asistente vocal neuronal Vesna Sherpa-ONNX 100% offline" title="Voz neuronal offline Vesna (Sherpa-ONNX) para accesibilidad total sin internet" />
-<img src="assets/img/badge_offline.png" alt="Privacidad absoluta 100% local sin nube ni telemetría" title="Garantía Zero-Telemetry: ejecución 100 % local en tu equipo" />
-
-<a href="https://nicolasgustavoramos.github.io/MasterCommander/"><img src="assets/img/btn_portal.png" alt="Portal Web Oficial" title="Abrir el Portal Web Oficial con Simulador Interactivo de 33 Herramientas, Voz Vesna y 10 Idiomas" /></a>
-
-</div>
-
----
-
-<a id="indice-cypher-matrix"></a>
-## 🧭 Índice Interactivo Cypher Matrix
-
-- **[01. Accesibilidad Universal, Inclusión Social y Comparativa (573 € – 1.328 €/año vs 0 €)](#pionera-en-accesibilidad-universal-inclusión-social-y-alfabetización-digital)**
-- **[02. Descargas Oficiales v1.0.0, Verificación SHA-256, Zero-Telemetry y Atajos](#descargas-oficiales-v100--windows-10--11-x64)**
-- **[03. Galería Visual de la Aplicación (8 Capturas Oficiales)](#galeria-visual-de-la-aplicación)**
-- **[04. Internacionalización (10 Idiomas) y Voz Neuronal Vesna AI (Sherpa-ONNX)](#internacionalización-10-idiomas-y-voz-neuronal-vesna-ai-sherpa-onnx)**
-- **[05. Arsenal Completo de 33 Herramientas (7 Secciones)](#arsenal-completo-de-33-herramientas-7-secciones)**
-- **[06. Ecosistema Visual: 6 Skins HUD, 3 Widgets y 13 Controles Inferiores](#ecosistema-visual-6-skins-hud-y-3-widgets-flotantes)**
-- **[07. Estructura de la Solución (52 Archivos), Seguridad y Arquitectura Mermaid](#estructura-de-la-solución-3-proyectos-nativo-x64--52-archivos)**
-- **[08. Casos de Uso por Perfil, Glosario Técnico e Instalación CLI (--silent)](#casos-de-uso-reales-por-perfil-de-usuario)**
----
-## Pionera en Accesibilidad Universal, Inclusión Social y Alfabetización Digital
-
-**Master Commander v1.0.0** redefine el estándar de las utilidades de sistema al unir ingeniería de bajo nivel con un propósito humano y pedagógico claro:
-
-- **Autonomía Total para Personas con Discapacidad Visual:** Es la primera suite integral de mantenimiento, diagnóstico y forense para Windows con **síntesis vocal neuronal 100 % offline integrada de serie (`Vesna / Sherpa-ONNX`)**. Cada botón, estado, alerta, diagnóstico y guía se narra en tiempo real, eliminando barreras de accesibilidad sin depender de internet ni de lectores externos.
-- **Puente contra la Brecha Digital (De Usuario Básico a Ingeniero):**
-  - *Para usuarios principiantes y alfabetización digital:* Cada herramienta incluye explicaciones pedagógicas claras, lectura vocal guiada, **Guía Interactiva de 24 módulos**, **410 preguntas frecuentes** y **Modo Simulación (Seguro)** activado por defecto para aprender sin riesgo alguno.
-  - *Para técnicos avanzados, administradores IT y peritos forenses:* Acceso nativo `Win32 / WMI / CIM`, escaneo físico `raw` (`unsafe`) de sectores con análisis MFT y *File Carving*, verificación de firmas *Authenticode*, particionado transaccional GPT/MBR, reportes ejecutivos PDF y automatización CLI desatendida (`--silent`).
-- **Alcance Global en 10 Idiomas en Vivo (incluido RTL):** Traducción instantánea sin reiniciar en **Español, Català, English, Português, Italiano, Français, 中文, हिन्दी, العربية (RTL) y Русский**.
-
-### Comparativa Técnica y Económica frente a Suites Tradicionales (Estudio de Mercado)
-
-Reunir por separado las 33 herramientas equivalentes a **Master Commander v1.0.0** supone un gasto anual auditado de **573 € a 1.328 €/año** en múltiples suscripciones. **Master Commander** lo unifica todo en una consola nativa **100 % gratuita**:
-
-| # | Capacidad Técnica / Funcional | Alternativas Comerciales (Coste Anual) | Master Commander v1.0.0 (`0 €`) |
-| :-: | :--- | :--- | :--- |
-| **1** | **Voz Neuronal Offline (Discapacidad Visual)** | Lectores de pantalla comerciales (**95 € – 400 €/año**) | **Motor `Vesna (Sherpa-ONNX)` 100 % offline integrado** que narra cada botón, alerta y diagnóstico |
-| **2** | **10 Idiomas en Vivo sin Reiniciar (+ RTL)** | Parcial (`0 €` — exige reiniciar o paquetes externos) | **Traducción instantánea en caliente** a 10 idiomas (`ES, CA, EN, PT, IT, FR, ZH, HI, AR RTL, RU`) |
-| **3** | **Modo Simulación Seguro (Aprendizaje)** | Inexistente (aplica cambios destructivos al instante) | **Vista previa protegida activada de fábrica** para aprender y auditar sin alterar archivos ni registro |
-| **4** | **Recuperación Forense (`MFT + Carving`)** | Software forense aparte (**89 € – 249 €/año**) | **Escaneo raw en memoria** de Papelera (`$I`), registros eliminados `MFT NTFS` y +25 firmas mágicas |
-| **5** | **Gestor Particiones `GPT/MBR` + Cola Segura** | Gestor de discos aparte (**49 € – 119 €/año**) | **Gráfico circular vectorial**, mapa arrastrable y **cola transaccional** con doble confirmación |
-| **6** | **Visor Hardware Completo (`8 Categorías WMI`)** | Diagnóstico hardware (**49 € – 79 €/año**) | **Auditoría nativa WMI/CIM** de CPU, zócalos RAM, GPU, placa, SMART, red, TPM 2.0 y BIOS |
-| **7** | **Limpieza Profunda + Cachés + Navegadores** | Suite limpiadora Pro (**39 € – 69 €/año**) | **Purga multi-perfil en 6 navegadores**, `thumbcache`, DNS e hibernación sin anuncios ni rastreo |
-| **8** | **Duplicados `MD5` + Destrucción Forzada** | Desinstalador Pro (**29 € – 49 €/año**) | **Huella criptográfica `MD5`** preservando originales + **eliminación forzada** + escudo 21 apps UWP |
-| **9** | **Actualizador de Drivers + Backup `pnputil`** | Gestor de drivers (**35 € – 59 €/año**) | **Auditoría Plug & Play** con detección de errores y respaldo completo mediante `pnputil` nativo |
-| **10** | **Gestor Puertos + `Authenticode` + Firewall** | Monitor de red Pro (**59 € – 99 €/año**) | **Topología visual de 4 nodos**, firmas digitales `Authenticode`, bloqueo IP y **Test Velocidad** |
-| **11** | **Optimización `TRIM` NVMe/SSD + HDD + `FAT32`** | Desfragmentador Pro (**29 € – 49 €/año**) | **`TRIM` nativo en SSD**, desfragmentación HDD y **motor propio** para unidades `FAT32 / exFAT` |
-| **12** | **Reparación `SFC / DISM` + `VSS` + Registro** | Utilidad de rescate (**39 € – 59 €/año**) | **Puntos `VSS` sin límite de 24h**, respaldo de ramas `HKLM/HKCU/HKCR/HKU` y reparación `SFC/DISM` |
-| **13** | **Auto-Piloto 5 Fases + `--silent` + `QuestPDF`** | Suite Enterprise (**39 € – 59 €/año**) | **Mantenimiento automático en 5 fases**, tareas silenciosas `--silent` e **informes ejecutivos PDF** |
-| **14** | **3 Widgets HUD (`ECG`) + 6 Skins + `410 FAQ`** | Monitores escritorio (**22 € – 38 €/año**) | **Anillos HUD, Barra y Osciloscopio `ECG`** en vivo + **6 temas** + **Guía 24 Módulos y 410 FAQ** |
-| **TOTAL** | **Suite Integral Completa (33 Herramientas)** | **💸 `573 € – 1.328 €/año` (en 11+ licencias)** | **🟢 `0 €` (100 % Gratuito, Sin Suscripciones, Sin Anuncios y Sin Telemetría)** |
-
-<div align="right"><a href="#indice-cypher-matrix"><img src="assets/img/btn_top.png" alt="Volver al Indice" title="Regresar inmediatamente al Índice Interactivo Cypher Matrix" /></a></div>
-
----
-<a id="descargas-oficiales-v100--windows-10--11-x64"></a>
-## Descargas Oficiales (v1.0.0 — Windows 10 / 11 x64)
-
-| Paquete Oficial | Descripción | Descarga Directa |
-| :--- | :--- | :--- |
-| **Instalador Oficial (Setup.exe)** | Instalador nativo WPF con auto-elevación UAC, creación de accesos directos y desinstalador integrado. | <a href="https://github.com/nicolasgustavoramos/MasterCommander/releases/latest/download/MasterCommander_Setup_v1.0.0_x64.exe"><img src="assets/img/btn_dl_setup.png" alt="Descargar Setup" title="Descargar Instalador Oficial x64 con auto-elevación UAC y desinstalador integrado" /></a> |
-| **Versión Portable (.zip)** | Paquete autocontenido x64 listo para descomprimir y ejecutar sin instalación ni cambios en el sistema. | <a href="https://github.com/nicolasgustavoramos/MasterCommander/releases/latest/download/MasterCommander_v1.0.0_Portable_x64.zip"><img src="assets/img/btn_dl_zip.png" alt="Descargar Portable" title="Descargar Versión Portable x64 autocontenida sin necesidad de instalación" /></a> |
-| **Ejecutable Principal (.exe)** | Binario principal ofuscado x64 (requiere las librerías del paquete portable o instalación previa). | <a href="https://github.com/nicolasgustavoramos/MasterCommander/releases/latest/download/MasterCommander.exe"><img src="assets/img/btn_dl_exe.png" alt="Descargar Ejecutable" title="Descargar binario principal MasterCommander.exe x64 ofuscado" /></a> |
-| **Verificación de Integridad** | Huellas criptográficas SHA-256 oficiales de todos los binarios publicados. | <a href="https://github.com/nicolasgustavoramos/MasterCommander/releases/latest/download/SHA256SUMS.txt"><img src="assets/img/btn_dl_sha.png" alt="Verificar SHA256" title="Descargar archivo oficial SHA256SUMS.txt para verificar la integridad criptográfica" /></a> |
-
-> **Nota sobre GitHub Releases:** Puedes consultar todas las versiones, notas de lanzamiento y activos adjuntos en **[Releases Oficiales](https://github.com/nicolasgustavoramos/MasterCommander/releases)**.
-
-<div align="right"><a href="#indice-cypher-matrix"><img src="assets/img/btn_top.png" alt="Volver al Indice" title="Regresar inmediatamente al Índice Interactivo Cypher Matrix" /></a></div>
-
----
-### Verificación Criptográfica `SHA-256` en 1 Comando
-
-Para auditar la autenticidad e integridad exacta del instalador descargado en Windows PowerShell:
-
-```powershell
-Get-FileHash .\MasterCommander_Setup_v1.0.0_x64.exe -Algorithm SHA256
-```
-
-### Garantía de Privacidad Absoluta (`Zero-Telemetry`)
-
-- **Cero Rastreo y Cero Nube:** Master Commander no recopila métricas de uso, direcciones IP, identificadores de hardware ni registros de diagnóstico hacia servidores externos.
-- **Procesamiento 100 % Local:** Tanto los análisis forenses en disco como la síntesis vocal neuronal **Vesna (`Sherpa-ONNX`)** se ejecutan íntegramente en la memoria RAM de tu equipo.
-
-### Atajos de Teclado y Navegación Accesible (`Keyboard-First`)
-
-| Atajo / Tecla | Acción en Consola Principal |
-| :--- | :--- |
-| **`Tab` / `Shift + Tab`** | Desplazamiento secuencial por botones y controles con lectura vocal automática de **Vesna**. |
-| **`Enter` / `Espacio`** | Ejecuta la herramienta o activa el control seleccionado en ese instante. |
-| **`F1`** | Abre la **Guía Interactiva de 24 Módulos** y el asistente de ayuda contextual. |
-| **`F5`** | Lanza el **Diagnóstico Global** rápido del sistema. |
-| **`Ctrl + L`** | Limpia la salida de texto de la consola central. |
-| **`Esc`** | Cierra ventanas modales, paneles desplegables o vistas previas activas. |
-
-<div align="right"><a href="#indice-cypher-matrix"><img src="assets/img/btn_top.png" alt="Volver al Indice" title="Regresar inmediatamente al Índice Interactivo Cypher Matrix" /></a></div>
-
----
-<a id="galeria-visual-de-la-aplicación"></a>
-## Galería Visual de la Aplicación
-
-> *(Espacios preparados para las capturas oficiales de Master Commander v1.0.0 en alta definición).*
-
-| Consola Principal Cypher HUD (`Auto-Piloto`) | Pantalla de Bienvenida y Términos Legales |
+| Consola Principal Cypher HUD (#04) | Pantalla de Bienvenida Multimedia (#01) |
 | :---: | :---: |
-| <img src="assets/img/cap_01_consola_principal.png" alt="Consola Principal Cypher HUD ejecutando Auto-Piloto en 5 fases" title="Vista principal con telemetría en vivo, 33 herramientas y Modo Simulación seguro" width="420" /> | <img src="assets/img/cap_02_bienvenida.png" alt="Pantalla de Bienvenida Multimedia y Términos Legales con narración vocal Vesna" title="Asistente inicial con vídeo en bucle, lluvia Matrix y lectura legal por voz" width="420" /> |
-| **Recuperador Forense (`MFT + File Carving`)** | **Gestor de Particiones (`GPT/MBR + Cola Segura`)** |
-| <img src="assets/img/cap_03_recuperador_forense.png" alt="Recuperador Forense de Archivos mediante MFT NTFS y File Carving raw" title="Escaneo profundo de Papelera, registros MFT y más de 25 firmas mágicas" width="420" /> | <img src="assets/img/cap_04_gestor_particiones.png" alt="Gestor de Particiones GPT y MBR con gráfico circular y cola transaccional segura" title="Administración visual de discos con doble confirmación y protección de unidad de sistema" width="420" /> |
-| **Gestor de Puertos y Topología de Red** | **Visor de Hardware Completo (`8 Categorías WMI`)** |
-| <img src="assets/img/cap_05_gestor_puertos.png" alt="Gestor de Puertos TCP/UDP, firmas Authenticode y Topología de Red" title="Inspección de sockets activos, verificación de firmas digitales y bloqueo en Firewall" width="420" /> | <img src="assets/img/cap_06_visor_hardware.png" alt="Visor de Hardware Completo en 8 categorías WMI y CIM" title="Diagnóstico detallado de CPU, zócalos RAM, GPU, placa base, SMART, TPM 2.0 y BIOS" width="420" /> |
-| **Ecosistema de 3 Widgets HUD Flotantes** | **6 Skins Visuales y Selector de 10 Idiomas** |
-| <img src="assets/img/cap_07_widgets_hud.png" alt="Ecosistema de 3 Widgets HUD flotantes en escritorio" title="Monitores flotantes siempre visibles: Anillos circulares, Barra HUD y Osciloscopio ECG" width="420" /> | <img src="assets/img/cap_08_skins_idiomas.png" alt="Selector de 6 Skins visuales HUD y 10 idiomas en tiempo real" title="Cambio instantáneo entre 6 temas visuales y 10 idiomas incluido Árabe RTL" width="420" /> |
+|  |  |
+| Recuperador Forense MFT + Carving (#13) | Gestor de Particiones GPT/MBR (#35) |
+|  |  |
+| Gestor de Puertos y Topología (#28) | Visor de Hardware Completo WMI (#07) |
+|  |  |
 
-<div align="right"><a href="#indice-cypher-matrix"><img src="assets/img/btn_top.png" alt="Volver al Indice" title="Regresar inmediatamente al Índice Interactivo Cypher Matrix" /></a></div>
+### Recorrido Completo Secuencial de las 65 Capturas (8 Bóvedas Temáticas)
+
+▸ Bóveda 01 — Onboarding & Legal (1 capturas con audiodescripción)
+
+| Captura en Alta Definición | Audiodescripción Visual en 6 Dimensiones y Ficha Técnica |
+| :---: | :--- |
+|  | #39 — Términos Legales y Disclaimer — Visor EULA con Lectura Vocal
+
+1. FORMA Y ARQUITECTURA: Ventana modal rectangular de consulta legal accesible desde la séptima sección del menú lateral, dividida en cabecera, barra de instrucción vocal, caja de lectura desplazable y barra inferior de tres acciones. 2. PALETA CROMÁTICA: Fondo negro (#050505) con doble perímetro luminoso en verde neón (#00FF41) y texto jurídico en blanco y verde claro sobre fondo oscuro. 3. ESTRUCTURA ESPACIAL: Arriba figura el título y el aviso de lectura al pasar el cursor; en el centro se extiende el documento legal con barra de desplazamiento lateral; en el borde inferior se alinean tres botones rectangulares. 4. CONTENIDO REAL: Titulada TÉRMINOS LEGALES / DISCLAIMER // ACUERDO DE RESPONSABILIDAD, indica Pasa el cursor sobre cada cláusula para escucharla en voz alta o pulsa LEER abajo. Presenta el texto completo del Acuerdo de Licencia de Usuario Final (EULA), Términos de Servicio y Exención Total de Responsabilidad Civil y Penal estructurado en cláusulas numeradas: 1. Objeto y Naturaleza del Software, 2. Descargo de Responsabilidad y Garantía AS IS y 3. Asunción del Riesgo por parte del Usuario. 5. CONTROLES Y BOTONES: Tres botones inferiores: LEER COMPLETAMENTE (inicia la narración integral con Vesna AI), COPIAR TÉRMINOS y ACEPTAR Y CERRAR. 6. ACCIÓN Y PROPÓSITO: Permite consultar y escuchar en cualquier momento las condiciones legales y recomendaciones de seguridad de Master Commander.
+
+[🔍 Abrir captura #39 a tamaño completo ↗](assets/img/gallery/mc_35.png) |
+
+
+
+▸ Bóveda 02 — Consola & Diagnóstico (0 capturas con audiodescripción)
+
+| Captura en Alta Definición | Audiodescripción Visual en 6 Dimensiones y Ficha Técnica |
+| :---: | :--- |
+
+
+
+▸ Bóveda 03 — Forense & Respaldo (0 capturas con audiodescripción)
+
+| Captura en Alta Definición | Audiodescripción Visual en 6 Dimensiones y Ficha Técnica |
+| :---: | :--- |
+
+
+
+▸ Bóveda 04 — Limpieza & Saneamiento (0 capturas con audiodescripción)
+
+| Captura en Alta Definición | Audiodescripción Visual en 6 Dimensiones y Ficha Técnica |
+| :---: | :--- |
+
+
+
+▸ Bóveda 05 — Control & Procesos (0 capturas con audiodescripción)
+
+| Captura en Alta Definición | Audiodescripción Visual en 6 Dimensiones y Ficha Técnica |
+| :---: | :--- |
+
+
+
+▸ Bóveda 06 — Red, Seguridad & Discos (5 capturas con audiodescripción)
+
+| Captura en Alta Definición | Audiodescripción Visual en 6 Dimensiones y Ficha Técnica |
+| :---: | :--- |
+|  | #31 — Reparar Sistema (SFC & DISM) — Integridad de Archivos de Windows
+
+1. FORMA Y ARQUITECTURA: Ventana modal rectangular sin bordes nativos, dividida en cabecera, panel explicativo superior con tres viñetas, desplegable selector de modo de reparación, consola central de ejecución y fila inferior de cinco botones. 2. PALETA CROMÁTICA: Lienzo negro obsidiana (#050505) con doble marco fino en verde fósforo neón (#00FF41) y mensajes de confirmación de integridad iluminados en verde brillante. 3. ESTRUCTURA ESPACIAL: De arriba abajo presenta el título, la guía técnica de SFC y DISM, el selector de modo, el área de salida de progreso y cinco botones horizontales en el pie. 4. CONTENIDO REAL: Titulada REPARAR SISTEMA // INTEGRIDAD DE WINDOWS (SFC & DISM), explica tres modos: SFC (/scannow) para escanear y reemplazar archivos dañados desde la caché local WinSxS en 5-15 min sin Internet; DISM (CheckHealth, ScanHealth, RestoreHealth) para reparar el almacén de componentes; y Reparación Integral (DISM + SFC) encadenada. Debajo muestra Tipo de reparación: SFC - Verificar y reparar archivos del sistema (sfc /scannow), seguido en la consola por Proceso completado correctamente en 185,9 segundos. Reparación completada con éxito. 5. CONTROLES Y BOTONES: Desplegable Tipo de reparación y cinco botones inferiores: INICIAR REPARACIÓN, LEER, COPIAR, EXPORTAR y CERRAR. 6. ACCIÓN Y PROPÓSITO: Verifica y restaura archivos protegidos del sistema operativo Windows y su imagen de componentes sin necesidad de reinstalar el sistema.
+
+[🔍 Abrir captura #31 a tamaño completo ↗](assets/img/gallery/mc_27.png) |
+|  | #32 — Actualizador de Drivers — Auditoría Plug & Play y Backup pnputil
+
+1. FORMA Y ARQUITECTURA: Ventana modal panorámica de inventario de controladores de dispositivo, organizada en cabecera, panel explicativo superior, barra de búsqueda con filtro y contadores de estado, tabla central de ocho columnas y botonera inferior de seis controles. 2. PALETA CROMÁTICA: Fondo negro (#050505) con marcos en verde neón (#00FF41), estados OK (Funcionando) y Al Día resaltados en verde luminoso y controladores veteranos etiquetados como Recomendable (Antiguo). 3. ESTRUCTURA ESPACIAL: Arriba figuran el título, la guía de búsqueda oficial y respaldo, el campo de filtrado y los contadores; el centro lo ocupa una cuadrícula tabular desplazable; en el borde inferior se alinean seis botones rectangulares. 4. CONTENIDO REAL: Titulada ACTUALIZADOR DE DRIVERS // AUDITORÍA, BACKUP Y BÚSQUEDA OFICIAL, explica Driver Oficial (portal del fabricante o búsqueda por Hardware ID en Microsoft WHQL), Windows Update y Backup completo en /Backups. Muestra Buscar, Vista: Todos los controladores y contador Mostrando 244 de 244 | Errores: 0 | Antiguos: 195. La tabla tiene columnas Dispositivo, Función, Fabricante, Estado, Versión, Fecha, Estado Salud y Device ID parcialmente sanitizado. 5. CONTROLES Y BOTONES: Campo Buscar, desplegable Vista y seis botones inferiores: BACKUP DRIVERS, ESCANEAR SISTEMA, DRIVER OFICIAL, WINDOWS UPDATE, EXPORTAR y CERRAR. 6. ACCIÓN Y PROPÓSITO: Audita los doscientos cuarenta y cuatro controladores Plug & Play instalados, localiza controladores oficiales por Hardware ID y crea respaldos completos mediante pnputil.
+
+[🔍 Abrir captura #32 a tamaño completo ↗](assets/img/gallery/mc_28.png) |
+|  | #33 — Cazador de Archivos — Localizador Ultrarrápido de Archivos Pesados
+
+1. FORMA Y ARQUITECTURA: Ventana modal panorámica diseñada para localizar archivos voluminosos, dividida en cabecera, guía superior, dos filas de filtros de búsqueda, tabla central de seis columnas y barra inferior de cinco botones. 2. PALETA CROMÁTICA: Lienzo negro obsidiana (#050505) con bordes en verde fósforo neón (#00FF41), casillas de selección iluminadas y tamaños ordenados descendentemente en verde brillante. 3. ESTRUCTURA ESPACIAL: Arriba corre el título y las viñetas de uso; debajo se sitúan los filtros de unidad, tamaño mínimo, categoría y carpeta; en la zona media se despliega la tabla de resultados; abajo se alinean cinco botones horizontales. 4. CONTENIDO REAL: Titulada CAZADOR DE ARCHIVOS // LOCALIZADOR ULTRARRÁPIDO DE ARCHIVOS PESADOS, incluye Unidad: C: [Windows - Local], Tamaño Mín.: 10 MB, Tipo: Todos los tipos (Vídeos, Juegos, ISO, Comprimidos, Imágenes), casilla Excluir sistema (recomendado), Carpeta y botón DETENER o ESCANEAR. La tabla muestra columnas Sel., Tamaño (226,97 MB, 63,55 MB, 27,59 MB, 23,92 MB y 22,45 MB), Categoría (Vídeo, Juego / ISO, Documento / Otro), Fecha, Nombre parcialmente sanitizado y Ruta del Archivo. 5. CONTROLES Y BOTONES: Filtros superiores, botón DETENER / ESCANEAR y botones inferiores MARCAR TODO, DESMARCAR TODO, ELIMINAR, EXPORTAR y CERRAR. 6. ACCIÓN Y PROPÓSITO: Escanea a alta velocidad unidades internas o memorias USB para identificar los archivos que consumen más espacio y liberarlo de forma selectiva.
+
+[🔍 Abrir captura #33 a tamaño completo ↗](assets/img/gallery/mc_29.png) |
+|  | #34 — Formateo de Unidades — Gestor Seguro NTFS, exFAT y FAT32
+
+1. FORMA Y ARQUITECTURA: Ventana modal rectangular de administración de volúmenes, estructurada en cabecera, guía comparativa superior de tres sistemas de archivos, tabla central de unidades detectadas, barra de parámetros de formato y botonera inferior. 2. PALETA CROMÁTICA: Fondo negro (#050505) con bordes en verde neón (#00FF41), alerta roja (#FF5555) bloqueando la unidad del sistema operativo y etiqueta verde brillante en las unidades externas disponibles. 3. ESTRUCTURA ESPACIAL: De arriba abajo presenta el título, la comparación entre NTFS, exFAT y FAT32, la tabla de volúmenes de seis columnas, los selectores de sistema de archivos, clúster y etiqueta, y tres botones inferiores. 4. CONTENIDO REAL: Titulada FORMATEO DE UNIDADES // GESTOR SEGURO DE VOLÚMENES, explica NTFS (archivos mayores de 4 GB y permisos), exFAT (memorias USB mayores de 32 GB sin límite de 4 GB) y FAT32 (máxima compatibilidad con consolas, TV y coches). La tabla muestra C: Windows Disco Interno (NVMe) NTFS de 231,72 GB (44,90 GB libres) con estado PROTEGIDA (Sistema / En uso), y dos unidades externas USB Expansion de 931,51 GB y 931,48 GB marcadas como Disponible para formatear. Abajo muestra Sistema Archivos: NTFS, Clúster: Predeterminado y Etiqueta: MASTER DRIVE. 5. CONTROLES Y BOTONES: Desplegables Sistema Archivos y Clúster, campo Etiqueta y tres botones inferiores: REFRESCAR, FORMATEAR UNIDAD y CERRAR. 6. ACCIÓN Y PROPÓSITO: Formatea memorias USB y discos secundarios en NTFS, exFAT o FAT32 con bloqueo estricto que impide formatear la unidad del sistema operativo.
+
+[🔍 Abrir captura #34 a tamaño completo ↗](assets/img/gallery/mc_30.png) |
+|  | #35 — Gestor de Particiones GPT/MBR — Gráfico Circular y Cola Segura
+
+1. FORMA Y ARQUITECTURA: Ventana panorámica de ingeniería de almacenamiento dividida en cabecera, guía superior, selector de disco físico, zona media partida (gráfico circular vectorial a la izquierda y mapa horizontal más tabla de particiones a la derecha), panel de cola transaccional inferior y fila final de botones. 2. PALETA CROMÁTICA: Lienzo negro obsidiana (#050505) con marcos en verde neón (#00FF41), gráfico circular multicolor diferenciando particiones EFI, MSR, Windows NTFS y Recuperación, y etiquetas PROTEGIDA (Sistema / Arranque) resaltadas. 3. ESTRUCTURA ESPACIAL: Arriba corre el título y la selección de disco; en la zona media izquierda se sitúa el gráfico circular y cuatro botones de operación; a la derecha el mapa de bloques y la tabla detallada; abajo la cola de acciones pendientes. 4. CONTENIDO REAL: Titulada GESTOR DE PARTICIONES // TABLAS GPT/MBR, REDIMENSIONADO Y COLA SEGURA, muestra Disco: Disco 0 (232,9 GB, NVMe) junto a los botones ESCANEAR y VOLVER A DISCOS. Lista las cuatro particiones del disco: SYSTEM (EFI, FAT32, 100 MB), Reservado (MSR, 128 MB), Windows C: (Básica Datos, NTFS, 237282,0 MB / 231,72 GB, 44,90 GB libres) y Recuperación (964,0 MB), todas marcadas como PROTEGIDA (Sistema / Arranque). Abajo figura el panel Acciones en cola (usa para ordenar o X para quitar): Sin acciones pendientes. 5. CONTROLES Y BOTONES: Desplegable Disco, botones ESCANEAR, VOLVER A DISCOS, CREAR, REDIMENSIONAR, FORMATEAR, RENOMBRAR, EJECUTAR ACCIONES EN ORDEN y CERRAR. 6. ACCIÓN Y PROPÓSITO: Permite planificar, ordenar y revisar visualmente operaciones de particionado GPT/MBR en una cola segura antes de aplicar cualquier cambio real en el disco.
+
+[🔍 Abrir captura #35 a tamaño completo ↗](assets/img/gallery/mc_31.png) |
+
+
+
+▸ Bóveda 07 — Widgets, Reportes & Config (9 capturas con audiodescripción)
+
+| Captura en Alta Definición | Audiodescripción Visual en 6 Dimensiones y Ficha Técnica |
+| :---: | :--- |
+|  | #36 — Programador de Tareas — Automatización Desatendida (--silent)
+
+1. FORMA Y ARQUITECTURA: Ventana modal panorámica dividida horizontalmente en dos grandes bloques funcionales: sección superior de creación de tareas automatizadas y sección inferior de administración de tareas programadas en Windows. 2. PALETA CROMÁTICA: Lienzo negro obsidiana (#050505) con marcos en verde fósforo neón (#00FF41), casillas marcadas iluminadas en verde brillante y estado Activa destacado en la tabla inferior. 3. ESTRUCTURA ESPACIAL: Arriba se extiende el título y la guía; en la mitad superior se disponen los parámetros de programación a la izquierda y tres columnas de casillas de acciones a la derecha; en la mitad inferior corre la tabla de tareas registradas y cinco botones de gestión. 4. CONTENIDO REAL: Titulada PROGRAMADOR DE TAREAS // AUTOMATIZACIÓN DESATENDIDA DE WINDOWS, muestra en 1. Configurar Nueva Tarea Automática los campos Frecuencia: Diaria, Fecha inicio: 5/12/2026, Hora (24h): 10:30 y casillas agrupadas en Limpieza y Mantenimiento (Auto Piloto vaciar papelera, temporales, caché DNS, cachés ocultas, navegadores, Windows Update, Limpieza Profunda, eventos, Prefetch, WinSxS), Optimización y Red (Optimizar Disco, Reparar Red Total, Escaneo de Seguridad) y Reportes (Diagnóstico Global, Visor de Hardware), junto al botón CREAR TAREA. En 2. Tareas Programadas en Windows muestra 1 tarea de Master Commander encontrada: MasterCommanderTask en estado Activa, Inicio / Frecuencia 05/12/2026 10:00 (Diaria) y acciones programadas. 5. CONTROLES Y BOTONES: Desplegables, casillas, botón CREAR TAREA y botones inferiores ELIMINAR SELECCIONADA, ELIMINAR TODAS, REFRESCAR, PAUSAR / ACTIVAR y CERRAR. 6. ACCIÓN Y PROPÓSITO: Crea y administra tareas programadas nativas en el Programador de Tareas de Windows para ejecutar mantenimientos silenciosos sin ventanas.
+
+[🔍 Abrir captura #36 a tamaño completo ↗](assets/img/gallery/mc_32.png) |
+|  | #37 — Historial de Reportes — Archivo de Diagnósticos PDF y TXT
+
+1. FORMA Y ARQUITECTURA: Ventana panorámica dividida verticalmente en dos paneles asimétricos dentro de un marco luminoso: tabla cronológica de informes a la izquierda y visor integrado de vista previa a la derecha, flanqueados arriba por filtros y abajo por seis botones. 2. PALETA CROMÁTICA: Fondo negro (#050505) con bordes en verde neón (#00FF41), etiquetas de formato PDF y TXT resaltadas y texto monoespaciado nítido en el panel derecho. 3. ESTRUCTURA ESPACIAL: Arriba corren el título, la barra de búsqueda y el selector de formato; el centro se reparte entre la lista izquierda de archivos (cincuenta y cinco por ciento) y el visor derecho de detalles (cuarenta y cinco por ciento); abajo se alinean seis botones horizontales. 4. CONTENIDO REAL: Titulada HISTORIAL DE REPORTES // ARCHIVO DE DIAGNÓSTICOS Y AUDITORÍAS, incluye Buscar, Formato: Todos (PDF / TXT) y contador Mostrando 4 de 4 reportes. La tabla izquierda tiene columnas Sel., Fecha, Hora, Categoría, Nombre del Archivo y Tamaño, listando Reporte Ejecutivo Consola (.pdf y .txt), Registro Continuo (master.txt) y Manual de Usuario (Manual_MasterCommander.pdf de 375,3 KB). El panel derecho muestra los metadatos del informe seleccionado (45,96 KB, 2 páginas, ubicación en Program Files) y el botón ABRIR REPORTE. 5. CONTROLES Y BOTONES: Buscador, desplegable Formato, botón ABRIR REPORTE y barra inferior con LEER, CARPETA, REFRESCAR, MARCAR TODO, ELIMINAR y CERRAR. 6. ACCIÓN Y PROPÓSITO: Centraliza, previsualiza y lee en voz alta todos los reportes ejecutivos PDF y registros TXT almacenados en la carpeta /Logs.
+
+[🔍 Abrir captura #37 a tamaño completo ↗](assets/img/gallery/mc_33.png) |
+|  | #38 — Preguntas Frecuentes (410 FAQ) — Centro de Ayuda Interactivo
+
+1. FORMA Y ARQUITECTURA: Ventana modal de gran formato estructurada en cabecera, barra de búsqueda instantánea superior, documento desplazable dividido en secciones y preguntas numeradas, y barra inferior de tres botones. 2. PALETA CROMÁTICA: Lienzo negro obsidiana (#050505) con bordes en verde fósforo neón (#00FF41), encabezados de sección en verde brillante y respuestas en blanco y verde claro de máxima legibilidad. 3. ESTRUCTURA ESPACIAL: De arriba abajo presenta el título, las instrucciones de lectura vocal, el campo de filtrado en tiempo real, el cuerpo enciclopédico con barra de desplazamiento vertical a la derecha y tres botones en el pie. 4. CONTENIDO REAL: Titulada PREGUNTAS FRECUENTES // CENTRO DE AYUDA INTERACTIVO, muestra el buscador Buscar pregunta y el documento MASTER COMMANDER v1.0 — ENCICLOPEDIA DE PREGUNTAS FRECUENTES (410 PREGUNTAS). En la Sección 1: Arquitectura, Portabilidad, Gratuidad y Donaciones (Preguntas 1 a 25) despliega las preguntas 1 a 4: ¿Qué es Master Commander v1.0?, ¿Master Commander es realmente gratuito o tiene funciones de pago?, ¿Por qué no existen versiones Pro, licencias de prueba ni publicidad? y ¿Cómo puedo apoyar el desarrollo continuo de Master Commander? (detallando PayPal, Binance Pay y Mercado Pago). 5. CONTROLES Y BOTONES: Campo Buscar pregunta y tres botones inferiores: LEER COMPLETAMENTE, COPIAR FAQ y CERRAR. 6. ACCIÓN Y PROPÓSITO: Ofrece una base de conocimiento interna de cuatrocientas diez preguntas y respuestas técnicas con filtrado instantáneo y locución vocal accesible.
+
+[🔍 Abrir captura #38 a tamaño completo ↗](assets/img/gallery/mc_34.png) |
+|  | #40 — Widget HUD Flotante 1 — Monitor Circular de Anillos CPU/RAM
+
+1. FORMA Y ARQUITECTURA: Monitor flotante compacto de escritorio con proporción vertical casi cuadrada, sin barra de título ni bordes estándar de Windows, enmarcado por un contorno luminoso fino y dotado de un botón discreto de cierre en su esquina superior derecha. 2. PALETA CROMÁTICA: Lienzo negro profundo semitransparente con perímetro, arcos vectoriales y tipografía digital iluminados en verde fósforo neón (#00FF41). 3. ESTRUCTURA ESPACIAL: En la mitad superior sitúa lado a lado dos indicadores circulares de anillos; debajo alinea en bloques compactos las métricas térmicas, de red, batería y reloj digital. 4. CONTENIDO REAL: El anillo izquierdo muestra el porcentaje de procesador CPU (13%) y el anillo derecho el porcentaje de memoria física RAM (62%); en la zona inferior presenta la temperatura térmica (55 °C), el tráfico de red (17,2), el nivel de carga de batería (100%) y el reloj digital (15:13). 5. CONTROLES Y BOTONES: Botón de cierre X en la esquina superior derecha y superficie arrastrable libremente sobre cualquier ventana del escritorio (modo Topmost). 6. ACCIÓN Y PROPÓSITO: Mantiene visibles de forma permanente los indicadores clave de rendimiento del equipo en un formato circular minimalista sincronizado con el skin activo.
+
+[🔍 Abrir captura #40 a tamaño completo ↗](assets/img/gallery/mc_36.png) |
+|  | #41 — Widget HUD Flotante 2 — Barra Telemétrica Horizontal Superior
+
+1. FORMA Y ARQUITECTURA: Franja flotante horizontal ultradelgada sin bordes de ventana estándar, diseñada para acoplarse en el borde superior del escritorio sin restar área útil de trabajo. 2. PALETA CROMÁTICA: Fondo negro obsidiana (#050505) delimitado por un contorno luminoso continuo en verde fósforo neón (#00FF41) con tipografía monoespaciada brillante. 3. ESTRUCTURA ESPACIAL: Disposición lineal única de izquierda a derecha donde todos los sensores telemétricos se alinean horizontalmente con separación uniforme, rematada por el botón de cierre en el extremo derecho. 4. CONTENIDO REAL: De izquierda a derecha muestra CPU, RAM, NET con lectura instantánea de descarga (10,3 MB/s) y subida (309,2 KB/s), TEMP: 55 °C, BAT: 100%, FPS: 188 y el reloj digital exacto 15:13:43. 5. CONTROLES Y BOTONES: Botón de cierre X en la esquina derecha y barra arrastrable en modo siempre visible (Topmost). 6. ACCIÓN Y PROPÓSITO: Proporciona una barra telemétrica compacta siempre visible con todos los sensores en vivo mientras se utilizan otras aplicaciones.
+
+[🔍 Abrir captura #41 a tamaño completo ↗](assets/img/gallery/mc_37.png) |
+|  | #42 — Widget HUD Flotante 3 — Osciloscopio Electrocardiograma (ECG)
+
+1. FORMA Y ARQUITECTURA: Monitor flotante rectangular de escritorio con estética de osciloscopio médico digital, sin barra de título nativa y enmarcado por un fino borde luminoso. 2. PALETA CROMÁTICA: Lienzo negro profundo sobre cuadrícula técnica oscura con trazados vectoriales luminosos en verde fósforo neón (#00FF41) y cian eléctrico. 3. ESTRUCTURA ESPACIAL: En la zona superior y lateral exhibe los valores numéricos instantáneos, mientras el cuerpo principal lo ocupa una gráfica lineal en movimiento continuo de derecha a izquierda. 4. CONTENIDO REAL: Muestra dos ondas poligonales en tiempo real trazando el historial de actividad de CPU (8%) y memoria RAM (62%), acompañadas por la temperatura (55 °C), el tráfico de red (17,4) y el reloj (15:14). 5. CONTROLES Y BOTONES: Botón de cierre X en la esquina superior derecha y superficie arrastrable libremente por el escritorio. 6. ACCIÓN Y PROPÓSITO: Permite observar de un vistazo picos repentinos de consumo de procesador o memoria mediante una gráfica continua tipo electrocardiograma.
+
+[🔍 Abrir captura #42 a tamaño completo ↗](assets/img/gallery/mc_38.png) |
+|  | #43 — Soporte Técnico Oficial — Centro de Asistencia SNK Pro
+
+1. FORMA Y ARQUITECTURA: Ventana modal rectangular de contacto y soporte técnico, estructurada en cabecera con indicador vocal, bloque de canales oficiales, formulario de tres campos, módulo de verificación de seguridad visual y sonora, y fila inferior de dos botones. 2. PALETA CROMÁTICA: Fondo negro obsidiana (#050505) con bordes en verde fósforo neón (#00FF41), campos de entrada oscuros con contorno iluminado y enlaces resaltados. 3. ESTRUCTURA ESPACIAL: De arriba abajo presenta el título, los datos directos de contacto, tres cajas de texto apiladas verticalmente, la verificación Captcha con botón de audio y dos botones en el pie. 4. CONTENIDO REAL: Titulada SOPORTE TÉCNICO // SNK PRO, muestra el indicador VESNA, el subtítulo Centro de Soporte y Asistencia, el correo electrónico snkprodevelopments@gmail.com y el enlace Canal Oficial de YouTube. Debajo despliega los campos obligatorios marcados con asterisco: Asunto: *, Email: * y Mensaje: *, seguidos por el recuadro Verificación de Seguridad y el botón ESCUCHAR CÓDIGO. 5. CONTROLES Y BOTONES: Tres cuadros de texto, botón ESCUCHAR CÓDIGO (lee el código de seguridad en voz alta para personas con discapacidad visual) y botones inferiores ENVIAR SOLICITUD y CANCELAR. 6. ACCIÓN Y PROPÓSITO: Canaliza consultas técnicas, reportes de incidencias y sugerencias hacia SNK Pro Developments con verificación accesible visual y auditiva.
+
+[🔍 Abrir captura #43 a tamaño completo ↗](assets/img/gallery/mc_39.png) |
+|  | #44 — Información LEEME — Documentación Técnica Oficial v1.0.0
+
+1. FORMA Y ARQUITECTURA: Ventana modal desplazable de documentación técnica de gran formato, dividida en cabecera, documento estructurado con barra de desplazamiento vertical y fila inferior de tres botones. 2. PALETA CROMÁTICA: Lienzo negro (#050505) con marcos en verde neón (#00FF41), títulos de sección iluminados y texto técnico en blanco y verde claro. 3. ESTRUCTURA ESPACIAL: Arriba figura el título de ventana; en el centro se extiende el manual técnico organizado en secciones numeradas; en el borde inferior se alinean tres botones rectangulares. 4. CONTENIDO REAL: Titulada INFORMACIÓN LEEME, lleva el encabezado MASTER COMMANDER v1.0 — DOCUMENTACIÓN TÉCNICA Y MANUAL OFICIAL. En la Sección 1: Visión General, Gratuidad y Accesibilidad Universal expone el compromiso gratuito de por vida, la arquitectura de accesibilidad compatible con NVDA, JAWS, Narrador y el motor vocal offline Vesna (Sherpa-ONNX / Piper) con velocidad de 0.50x a 2.00x y volumen hasta 150%, así como el sistema multilenguaje en diez idiomas. Debajo inicia la Sección 2: Catálogo Completo de las 7 Secciones y Herramientas del Menú Lateral. 5. CONTROLES Y BOTONES: Tres botones inferiores: LEER COMPLETAMENTE (activa la lectura integral con Vesna AI), ACEPTAR y CERRAR. 6. ACCIÓN Y PROPÓSITO: Proporciona dentro de la propia aplicación la referencia técnica completa sobre arquitectura, accesibilidad, idiomas y funcionamiento de cada herramienta.
+
+[🔍 Abrir captura #44 a tamaño completo ↗](assets/img/gallery/mc_41.png) |
+|  | #45 — Actualización de Software OTA — Verificación de Versión Oficial
+
+1. FORMA Y ARQUITECTURA: Cuadro de diálogo modal compacto centrado en pantalla, delimitado por un doble marco fino luminoso y dividido en cabecera, indicador de estado vocal, información de versión, casilla de comprobación automática y fila inferior de tres botones. 2. PALETA CROMÁTICA: Fondo negro obsidiana (#050505) con bordes en verde fósforo neón (#00FF41) y mensaje de estado actualizado resaltado en verde brillante. 3. ESTRUCTURA ESPACIAL: Disposición vertical centrada de arriba abajo con los datos de versión en la zona media y tres botones rectangulares alineados en el borde inferior. 4. CONTENIDO REAL: Titulada ACTUALIZACIÓN DE SOFTWARE, muestra VESNA: INACTIVA, la etiqueta Versión actual: v1.0.0, el mensaje destacado ¡Estás usando la última versión disponible! (v1.0.0) y la casilla de verificación Buscar actualizaciones automáticamente al iniciar la aplicación. 5. CONTROLES Y BOTONES: Casilla de comprobación automática al inicio y tres botones inferiores: VERIFICAR ACTUALIZACIONES (consulta GitHub Releases en busca de nuevas compilaciones), ACEPTAR y CERRAR. 6. ACCIÓN Y PROPÓSITO: Permite comprobar de forma transparente y manual o automática si existe una nueva versión oficial de Master Commander.
+
+[🔍 Abrir captura #45 a tamaño completo ↗](assets/img/gallery/mc_42.png) |
+
+
+
+▸ Bóveda 08 — 6 Skins & 10 Idiomas (0 capturas con audiodescripción)
+
+| Captura en Alta Definición | Audiodescripción Visual en 6 Dimensiones y Ficha Técnica |
+| :---: | :--- |
+
+
+
+
 
 ---
 ## Internacionalización (10 Idiomas) y Voz Neuronal Vesna AI (`Sherpa-ONNX`)
