@@ -993,6 +993,9 @@ document.querySelectorAll('[data-action="soporte"]').forEach(function(el){ el.ad
   sec.innerHTML = '<div class="container"><div class="section-header"><span class="section-kicker">// SOFTWARE 100 % GRATUITO, SIN ANUNCIOS Y SIN TELEMETRÍA</span><h2>Impulsa Master Commander: Mecenazgo e Inclusión Digital</h2><p>Desarrollado de forma independiente por <strong>SNK Pro Developments</strong>. Tu apoyo mantiene la suite libre, accesible y en constante evolución.</p></div><div class="cards-grid"><article class="hud-card"><span class="hud-card-tag">TRANSPARENCIA TOTAL</span><h3>¿A qué se destina tu apoyo?</h3><ul><li><strong>Sostenibilidad del desarrollador:</strong> Dedicación continua de ingeniería y soporte técnico gratuito.</li><li><strong>Mantenimiento y mejoras:</strong> Nuevas funciones en los 33 módulos, guías y compatibilidad Windows 10/11.</li><li><strong>Firma digital Authenticode:</strong> Certificación oficial de binarios para evitar falsos positivos.</li></ul></article><article class="hud-card"><span class="hud-card-tag">IMPACTO SOCIAL Y EDUCACIÓN</span><h3>Accesibilidad y Alfabetización</h3><ul><li><strong>Autonomía sin barreras:</strong> Mantenimiento gratuito de herramientas accesibles para personas con discapacidad visual.</li><li><strong>Formación sin riesgos:</strong> Modo Simulación seguro y Guía de 24 Módulos abierta para estudiantes y docentes.</li></ul></article><article class="hud-card"><span class="hud-card-tag">CÓMO APOYAR HOY</span><h3>Únete como Mecenas o Colaborador</h3><ul><li><strong>1. Estrella en GitHub (Gratis):</strong> Ayuda a dar visibilidad mundial al repositorio oficial.</li><li><strong>2. Foro y Feedback:</strong> Propón mejoras en GitHub Discussions o mediante Soporte Técnico.</li><li><strong>3. Aporte Directo / Patrocinio:</strong> <a href="https://github.com" target="_blank" style="color:#00FF41;font-weight:bold;">Apoyar el proyecto en GitHub ↗</a></li></ul></article></div></div>';
   foot.parentNode.insertBefore(sec, foot);
 })();
+
+
+
 window.addEventListener("load", function () {
   var _langGen = 0, _activeDict = null, _bgCache = {}, _inFlight = {}, _semCount = 0;
   var norm = function (s) { return (s || "").replace(/\s+/g, " ").trim(); };
@@ -1131,4 +1134,5 @@ window.addEventListener("load", function () {
   var savedL = ""; try { savedL = (localStorage.getItem("mc_web_lang") || "").toUpperCase(); } catch (e) {}
   if (savedL && savedL !== "ES") window.applyWebLanguage(savedL);
 });
+
 
