@@ -1473,3 +1473,6 @@ window.addEventListener("load", function () {
 
 window.addEventListener('keydown', function(e){ if((e.ctrlKey||e.metaKey) && e.key.toLowerCase()==='l'){ var o=document.getElementById('sim-console-output'); if(o){ e.preventDefault(); o.innerHTML='<p>&gt; Consola limpiada. Esperando...</p>'; } } });
 
+
+document.addEventListener('pointerdown', function(e){ var b=document.getElementById('sim-clear-btn'); var o=document.getElementById('sim-console-output'); if(!b||!o) return; var r=b.getBoundingClientRect(); if(e.clientX>=r.left-4 && e.clientX<=r.right+4 && e.clientY>=r.top-4 && e.clientY<=r.bottom+4){ e.preventDefault(); e.stopImmediatePropagation(); o.innerHTML='<p class="c-muted">&gt; Consola limpiada. Esperando...</p>'; } }, true);
+
