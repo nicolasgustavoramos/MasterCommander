@@ -1404,7 +1404,8 @@ window.addEventListener("load", function () {
       document.body.appendChild(ov);
     }
     ov.style.display = show ? "flex" : "none";
-    if (show) { document.getElementById("mc-hud-l1").textContent = "🌐 " + (NAMES[lang] || lang); document.getElementById("mc-hud-l2").textContent = "Traduciendo interfaz completa / Translating UI..."; }
+    var HUD_SUB = { ES:"Traduciendo interfaz completa...", CA:"Traduint tota la interfície...", EN:"Translating full interface...", PT:"Traduzindo toda a interface...", IT:"Traduzione dell'intera interfaccia...", FR:"Traduction de toute l'interface...", ZH:"正在翻译完整界面...", HI:"संपूर्ण इंटरफ़ेस का अनुवाद किया जा रहा है...", AR:"جارٍ ترجمة الواجهة بالكامل...", RU:"Перевод всего интерфейса..." };
+    if (show) { document.getElementById("mc-hud-l1").textContent = "🌐 " + (NAMES[lang] || lang); document.getElementById("mc-hud-l2").textContent = HUD_SUB[lang] || HUD_SUB.EN; }
   };
   var lookup = function (k, dict) {
     if (!k || !dict || /^(Master Commander|SNK Pro Developments|Vesna|Sherpa-ONNX)$/i.test(k)) return null;
@@ -1442,7 +1443,17 @@ window.addEventListener("load", function () {
     WEB_STATE.lang = lang; document.documentElement.lang = lang.toLowerCase(); document.documentElement.dir = lang === "AR" ? "rtl" : "ltr";
     var lBtn = document.getElementById("web-lang-btn"); if (lBtn) lBtn.innerHTML = '<img src="assets/flags/flag_' + lang.toLowerCase() + '.png" alt="' + lang + '" class="flag-img" />' + lang + ' ▾';
     var vTog = document.getElementById("web-voice-toggle"), ov = document.getElementById("voice-notice-overlay"), pr = window.MC_DATA_UI && window.MC_DATA_UI.i18nPresets && window.MC_DATA_UI.i18nPresets[lang];
-    if (NO_VOICE_LANGS[lang]) { WEB_STATE.voiceEnabled = false; if (vTog && pr) { vTog.textContent = pr.voiceOff; vTog.classList.remove("active"); } showNoVoiceOverlay(lang); }
+    var VNO_I18N = {
+      ZH: { h:"🤖 VESNA AI — 无内置语音的语言 (ZH)", p1:"在 <strong>Master Commander</strong> 中，<strong>中文 (ZH)、印地语 (HI)、阿拉伯语 (AR) 和俄语 (RU)</strong> 100% 翻译整个界面，但默认关闭语音。", p2:"要在 <strong>ZH</strong> 中启用离线神经语音合成，请从官方 Sherpa-ONNX 模型库下载语音包：", b:"⬇ 下载 Sherpa-ONNX 神经语音模型 ↗" },
+      HI: { h:"🤖 VESNA AI — बिना मूल आवाज़ वाली भाषा (HI)", p1:"<strong>Master Commander</strong> में <strong>चीनी (ZH), हिंदी (HI), अरबी (AR) और रूसी (RU)</strong> पूरे इंटरफ़ेस का 100% अनुवाद करते हैं, लेकिन आवाज़ डिफ़ॉल्ट रूप से बंद रहती है।", p2:"<strong>HI</strong> में ऑफ़लाइन न्यूरल वॉयस संश्लेषण सक्रिय करने के लिए, आधिकारिक Sherpa-ONNX रिपॉजिटरी से वॉयस पैक डाउनलोड करें:", b:"⬇ Sherpa-ONNX न्यूरल मॉडल डाउनलोड करें ↗" },
+      AR: { h:"🤖 VESNA AI — لغة بدون صوت مدمج (AR)", p1:"في <strong>Master Commander</strong>، تترجم لغات <strong>الصينية (ZH) والهندية (HI) والعربية (AR) والروسية (RU)</strong> الواجهة بنسبة 100%، ولكن الصوت معطل افتراضيًا.", p2:"لتفعيل النطق الصوتي العصبي دون إنترنت باللغة <strong>AR</strong>، قم بتنزيل حزمة الصوت الرسمية من مستودع Sherpa-ONNX:", b:"⬇ تنزيل نماذج Sherpa-ONNX الصوتية ↗" },
+      RU: { h:"🤖 VESNA AI — ЯЗЫК БЕЗ ВСТРОЕННОГО ГОЛОСА (RU)", p1:"В <strong>Master Commander</strong> языки <strong>китайский (ZH), хинди (HI), арабский (AR) и русский (RU)</strong> переводят 100% интерфейса, но голос отключен по умолчанию.", p2:"Чтобы включить автономный нейронный синтез речи на <strong>RU</strong>, скачайте голосовой пакет из официального репозитория Sherpa-ONNX:", b:"⬇ Скачать нейронные модели Sherpa-ONNX ↗" }
+    };
+    if (NO_VOICE_LANGS[lang]) {
+      WEB_STATE.voiceEnabled = false; if (vTog && pr) { vTog.textContent = pr.voiceOff; vTog.classList.remove("active"); } showNoVoiceOverlay(lang);
+      var vi = VNO_I18N[lang];
+      if (ov && vi) { var ps = ov.querySelectorAll("p"), sp = ov.querySelector(".vno-header span"), lk = ov.querySelector(".vno-link"); if (sp) sp.textContent = vi.h; if (ps[0]) ps[0].innerHTML = vi.p1; if (ps[1]) ps[1].innerHTML = vi.p2; if (lk) lk.textContent = vi.b; }
+    }
     else { if (ov) ov.hidden = true; if (vTog && pr) vTog.textContent = WEB_STATE.voiceEnabled ? pr.voiceOn : pr.voiceOff; }
     var sc = document.createElement("script"); sc.id = "mc-active-lang-script"; sc.src = "languages/" + lang.toLowerCase() + ".js?v=" + Date.now();
     sc.onload = function () {
@@ -1475,4 +1486,5 @@ window.addEventListener('keydown', function(e){ if((e.ctrlKey||e.metaKey) && e.k
 
 
 document.addEventListener('pointerdown', function(e){ var b=document.getElementById('sim-clear-btn'); var o=document.getElementById('sim-console-output'); if(!b||!o) return; var r=b.getBoundingClientRect(); if(e.clientX>=r.left-4 && e.clientX<=r.right+4 && e.clientY>=r.top-4 && e.clientY<=r.bottom+4){ e.preventDefault(); e.stopImmediatePropagation(); o.innerHTML='<p class="c-muted">&gt; Consola limpiada. Esperando...</p>'; } }, true);
+
 
