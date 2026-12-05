@@ -1455,7 +1455,7 @@ window.addEventListener("load", function () {
       if (ov && vi) { var ps = ov.querySelectorAll("p"), sp = ov.querySelector(".vno-header span"), lk = ov.querySelector(".vno-link"); if (sp) sp.textContent = vi.h; if (ps[0]) ps[0].innerHTML = vi.p1; if (ps[1]) ps[1].innerHTML = vi.p2; if (lk) lk.textContent = vi.b; }
     }
     else { if (ov) ov.hidden = true; if (vTog && pr) vTog.textContent = WEB_STATE.voiceEnabled ? pr.voiceOn : pr.voiceOff; }
-    var sc = document.createElement("script"); sc.id = "mc-active-lang-script"; sc.src = "languages/" + lang.toLowerCase() + ".js?v=20261208";
+    var sc = document.createElement("script"); sc.id = "mc-active-lang-script"; sc.src = "languages/" + lang.toLowerCase() + ".js?v=20261210";
     sc.onload = function () {
       if (gen !== _langGen || !window.MC_ACTIVE_PACK) { showLoadingHud(lang, false); return; }
       if (lang === "ES") { window.MC_ACTIVE_PACK = null; applyToDom(null, true, gen); showLoadingHud(lang, false); return; }
@@ -1511,4 +1511,5 @@ window.addEventListener("load", function () {
   mountBackTopButtons();
   setTimeout(mountBackTopButtons, 500);
 });
+
 
