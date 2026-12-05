@@ -75,8 +75,8 @@ Reunir por separado las 33 herramientas equivalentes a **Master Commander v1.0.0
 | Paquete Oficial | Descripción | Descarga Directa |
 | :--- | :--- | :--- |
 | **Instalador Oficial (Setup.exe)** | Instalador nativo WPF con auto-elevación UAC, creación de accesos directos y desinstalador integrado. | <a href="https://github.com/nicolasgustavoramos/MasterCommander/releases/latest/download/MasterCommander_Setup_v1.0.0_x64.exe"><img src="assets/img/btn_dl_setup.png" alt="Descargar Setup" title="Descargar Instalador Oficial x64 con auto-elevación UAC y desinstalador integrado" /></a> |
-| **Version Portable (.zip)** | Paquete autocontenido x64 listo para descomprimir y ejecutar sin instalación ni cambios en el sistema. | <a href="https://github.com/nicolasgustavoramos/MasterCommander/releases/latest/download/MasterCommander_v1.0.0_Portable_x64.zip"><img src="assets/img/btn_dl_zip.png" alt="Descargar Portable" title="Descargar Versión Portable x64 autocontenida sin necesidad de instalación" /></a> |
-| **Ejecutable Principal (.exe)** | Binario principal ofuscado x64 (requiere las librerias del paquete portable o instalación previa). | <a href="https://github.com/nicolasgustavoramos/MasterCommander/releases/latest/download/MasterCommander.exe"><img src="assets/img/btn_dl_exe.png" alt="Descargar Ejecutable" title="Descargar binario principal MasterCommander.exe x64 ofuscado" /></a> |
+| **Versión Portable (.zip)** | Paquete autocontenido x64 listo para descomprimir y ejecutar sin instalación ni cambios en el sistema. | <a href="https://github.com/nicolasgustavoramos/MasterCommander/releases/latest/download/MasterCommander_v1.0.0_Portable_x64.zip"><img src="assets/img/btn_dl_zip.png" alt="Descargar Portable" title="Descargar Versión Portable x64 autocontenida sin necesidad de instalación" /></a> |
+| **Ejecutable Principal (.exe)** | Binario principal ofuscado x64 (requiere las librerías del paquete portable o instalación previa). | <a href="https://github.com/nicolasgustavoramos/MasterCommander/releases/latest/download/MasterCommander.exe"><img src="assets/img/btn_dl_exe.png" alt="Descargar Ejecutable" title="Descargar binario principal MasterCommander.exe x64 ofuscado" /></a> |
 | **Verificación de Integridad** | Huellas criptográficas SHA-256 oficiales de todos los binarios publicados. | <a href="https://github.com/nicolasgustavoramos/MasterCommander/releases/latest/download/SHA256SUMS.txt"><img src="assets/img/btn_dl_sha.png" alt="Verificar SHA256" title="Descargar archivo oficial SHA256SUMS.txt para verificar la integridad criptográfica" /></a> |
 
 > **Nota sobre GitHub Releases:** Puedes consultar todas las versiones, notas de lanzamiento y activos adjuntos en **[Releases Oficiales](https://github.com/nicolasgustavoramos/MasterCommander/releases)**.
@@ -141,10 +141,10 @@ Master Commander traduce dinámicamente toda su interfaz en tiempo real sin rein
 | <img src="assets/flags/flag_pt.png" width="24" /> | `PT` | **Português** | Completa | Compatible con paquete neuronal |
 | <img src="assets/flags/flag_it.png" width="24" /> | `IT` | **Italiano** | Completa | Compatible con paquete neuronal |
 | <img src="assets/flags/flag_fr.png" width="24" /> | `FR` | **Français** | Completa | Compatible con paquete neuronal |
-| <img src="assets/flags/flag_zh.png" width="24" /> | `ZH` | **中文 (Chino)** | Completa | Descarga opcional desde Sherpa-ONNX oficial |
-| <img src="assets/flags/flag_hi.png" width="24" /> | `HI` | **हिन्दी (Hindi)** | Completa | Descarga opcional desde Sherpa-ONNX oficial |
-| <img src="assets/flags/flag_ar.png" width="24" /> | `AR` | **العربية (Árabe RTL)** | Completa (RTL) | Descarga opcional desde Sherpa-ONNX oficial |
-| <img src="assets/flags/flag_ru.png" width="24" /> | `RU` | **Русский (Ruso)** | Completa | Descarga opcional desde Sherpa-ONNX oficial |
+| <img src="assets/flags/flag_zh.png" width="24" /> | `ZH` | **中文 (Chino)** | Completa | [Descarga opcional desde Sherpa-ONNX (`tts-models`)](https://github.com) |
+| <img src="assets/flags/flag_hi.png" width="24" /> | `HI` | **हिन्दी (Hindi)** | Completa | [Descarga opcional desde Sherpa-ONNX (`tts-models`)](https://github.com) |
+| <img src="assets/flags/flag_ar.png" width="24" /> | `AR` | **العربية (Árabe RTL)** | Completa (RTL) | [Descarga opcional desde Sherpa-ONNX (`tts-models`)](https://github.com) |
+| <img src="assets/flags/flag_ru.png" width="24" /> | `RU` | **Русский (Ruso)** | Completa | [Descarga opcional desde Sherpa-ONNX (`tts-models`)](https://github.com) |
 <div align="right"><a href="#indice-cypher-matrix"><img src="assets/img/btn_top.png" alt="Volver al Indice" title="Regresar inmediatamente al Índice Interactivo Cypher Matrix" /></a></div>
 
 ---
@@ -239,7 +239,7 @@ Además de las 33 herramientas principales, la barra inferior integra **13 contr
 | **2** | **`🔧` Soporte Técnico** | Abre el centro de asistencia oficial, enlaces y contacto de SNK Pro Developments. |
 | **3** | **`📖` Manual PDF** | Genera y abre la guía completa del sistema en formato PDF (`QuestPDF`). |
 | **4** | **`🧭` Guía 24 Módulos** | Inicia el recorrido interactivo paso a paso para usuarios nuevos y avanzados. |
-| **5** | **`🌐` 10 Idiomas** | Cambio instantaneo en caliente entre los 10 idiomas con sus 10 banderas. |
+| **5** | **`🌐` 10 Idiomas** | Cambio instantáneo en caliente entre los 10 idiomas con sus 10 banderas. |
 | **6** | **`ⓘ` Visor LEEME** | Muestra la documentación técnica rápida, atajos de teclado y notas de versión. |
 | **7** | **`⬇` Actualizar OTA** | Verifica nuevas versiones oficiales publicadas en GitHub Releases. |
 | **8** | **`⚙️` Configuración General** | Abre el panel integral de ajustes de interfaz, telemetría, voz y automatización. |
@@ -261,7 +261,7 @@ Además de las 33 herramientas principales, la barra inferior integra **13 contr
 ---
 ## Estructura de la Solución (3 Proyectos Nativo x64 — 52 Archivos)
 
-| Proyecto | Tecnologia | Responsabilidad Técnica |
+| Proyecto | Tecnología | Responsabilidad Técnica |
 | :--- | :--- | :--- |
 | **`MasterCommander`** | `.NET 9.0 WPF / C# / Win32 / Unsafe` | Núcleo central: consola principal, 33 módulos, motor forense MFT/Carving, 3 widgets HUD, gestor de idiomas y voz neuronal Vesna (`Sherpa-ONNX`). |
 | **`MasterCommander.Installer`** | `.NET 9.0 WPF x64` | Instalador gráfico autocontenido con auto-elevación UAC, descompresión de recursos, accesos directos y registro en Windows. |
@@ -330,6 +330,7 @@ flowchart TD
 *Ingeniería de Software Nativo para Windows • Master Commander v1.0.0*
 
 </div>
+
 
 
 
