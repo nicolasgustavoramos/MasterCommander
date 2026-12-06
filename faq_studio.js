@@ -45,41 +45,9 @@
     window.speechSynthesis.speak(u);
   }
 
-  function mountFaqStudio() {
-    var faqs = window.MC_DATA_FAQ || [];
-    var tabsBar = document.querySelector(".enc-tabs");
-    var manualPanel = document.getElementById("tab-manual");
-    if (!faqs.length || !tabsBar || !manualPanel || document.getElementById("tab-faq")) return;
-
-    if (!document.getElementById("mc-faq-studio-css")) {
-      var st = document.createElement("style");
-      st.id = "mc-faq-studio-css";
-      st.textContent = CSS;
-      document.head.appendChild(st);
-    }
-
-    var oldSampleBox = document.getElementById("manual-faq-box");
-    if (oldSampleBox) oldSampleBox.remove();
-
-    var faqTab = el("button", "enc-tab", "❓ 410 Preguntas Frecuentes");
-    faqTab.type = "button";
-    faqTab.setAttribute("data-tab", "tab-faq");
-    setTip(faqTab, "Abre el Estudio Interactivo con las 410 preguntas y respuestas oficiales de Master Commander organizadas en 14 secciones temáticas.");
-    tabsBar.appendChild(faqTab);
-
-    var panel = el("div", "enc-panel");
-    panel.id = "tab-faq";
-    manualPanel.parentElement.insertBefore(panel, manualPanel.nextSibling);
-
-    faqTab.addEventListener("click", function () {
-      document.querySelectorAll(".enc-tab").forEach(function (t) { t.classList.remove("active"); });
-      document.querySelectorAll(".enc-panel").forEach(function (p) { p.classList.remove("active"); });
-      faqTab.classList.add("active");
-      panel.classList.add("active");
-    });
-
+  function buildStudio(hostContainer, faqs) {
     var studio = el("div", "mc-faq-studio");
-    panel.appendChild(studio);
+    hostContainer.appendChild(studio);
 
     var state = { sec: "Todas", query: "", activeIdx: 0, view: "deck" };
     var secs = ["Todas"];
@@ -119,7 +87,7 @@
       qIn.type = "search";
       qIn.placeholder = "Buscar entre las 410 preguntas y respuestas por palabra clave, herramienta o número (#001-#410)...";
       qIn.value = state.query;
-      setTip(qIn, "Escribe cualquier término técnico (por ejemplo: Vesna, MFT, TRIM, BSOD, Base64, RTL, QuestPDF) o número para filtrar al instante.");
+      setTip(qIn, "Escribe cualquier término técnico (Vesna, MFT, TRIM, BSOD, Base64, RTL, QuestPDF) o número para filtrar al instante.");
       qIn.oninput = function () {
         state.query = qIn.value;
         state.activeIdx = 0;
@@ -160,40 +128,47 @@
 
         var idxBox = el("aside", "mc-faq-index");
         var idxHdr = el("div", "mc-faq-index-hdr");
-idxHdr.appendChild(el("span", "", "ÍNDICE DE PREGUNTAS"));
-idxHdr.appendChild(el("span", "", list.length + " / " + faqs.length));
-idxBox.appendChild(idxHdr);
-var itemsList = el("div", "mc-faq-items");
-list.forEach(function (it, i) {
-var row = el("button", "mc-faq-item" + (i === state.activeIdx ? " active" : ""));
-row.type = "button";
-row.appendChild(el("span", "mc-faq-num", "#" + it.num));
-row.appendChild(el("span", "", it.q));
-setTip(row, "Leer pregunta #" + it.num + " [" + it.section + "]: " + it.q);
-row.onclick = function () { state.activeIdx = i; render(); };
-itemsList.appendChild(row);
-});
-idxBox.appendChild(itemsList);
-deck.appendChild(idxBox);
-var stage = el("div", "mc-faq-stage");
-var nav = el("div", "mc-faq-nav");
-var navL = el("div");
-navL.style.cssText = "display:flex;gap:8px;";
-var prevB = el("button", "hud-ctrl-btn", "◀ ANTERIOR");
-prevB.type = "button";
-setTip(prevB, "Retrocede a la pregunta anterior en la lista filtrada.");
-prevB.onclick = function () { state.activeIdx = (state.activeIdx - 1 + list.length) % list.length; render(); };
-var nextB = el("button", "hud-ctrl-btn", "SIGUIENTE ▶");
-nextB.type = "button";
-setTip(nextB, "Avanza a la siguiente pregunta en la lista filtrada.");
-nextB.onclick = function () { state.activeIdx = (state.activeIdx + 1) % list.length; render(); };
-navL.appendChild(prevB);
-navL.appendChild(nextB);
-var mid = el("span", "", "PREGUNTA #" + cur.num + " DE " + faqs.length);
-mid.style.cssText = "color:var(--accent);font-size:0.80rem;font-weight:800;";
-var navR = el("div");
-navR.style.cssText = "display:flex;gap:8px;";
-var readB = el("button", "hud-ctrl-btn", "🔊 ESCUCHAR CON VESNA");
+        idxHdr.appendChild(el("span", "", "ÍNDICE DE PREGUNTAS"));
+        idxHdr.appendChild(el("span", "", list.length + " / " + faqs.length));
+        idxBox.appendChild(idxHdr);
+
+        var itemsList = el("div", "mc-faq-items");
+        list.forEach(function (it, i) {
+          var row = el("button", "mc-faq-item" + (i === state.activeIdx ? " active" : ""));
+          row.type = "button";
+          row.appendChild(el("span", "mc-faq-num", "#" + it.num));
+          row.appendChild(el("span", "", it.q));
+          setTip(row, "Leer pregunta #" + it.num + " [" + it.section + "]: " + it.q);
+          row.onclick = function () { state.activeIdx = i; render(); };
+          itemsList.appendChild(row);
+        });
+        idxBox.appendChild(itemsList);
+        deck.appendChild(idxBox);
+
+        var stage = el("div", "mc-faq-stage");
+        var nav = el("div", "mc-faq-nav");
+        var navL = el("div");
+        navL.style.cssText = "display:flex;gap:8px;";
+
+        var prevB = el("button", "hud-ctrl-btn", "◀ ANTERIOR");
+        prevB.type = "button";
+        setTip(prevB, "Retrocede a la pregunta anterior en la lista filtrada.");
+        prevB.onclick = function () { state.activeIdx = (state.activeIdx - 1 + list.length) % list.length; render(); };
+
+        var nextB = el("button", "hud-ctrl-btn", "SIGUIENTE ▶");
+        nextB.type = "button";
+        setTip(nextB, "Avanza a la siguiente pregunta en la lista filtrada.");
+        nextB.onclick = function () { state.activeIdx = (state.activeIdx + 1) % list.length; render(); };
+        navL.appendChild(prevB);
+        navL.appendChild(nextB);
+
+        var mid = el("span", "", "PREGUNTA #" + cur.num + " DE " + faqs.length);
+        mid.style.cssText = "color:var(--accent);font-size:0.80rem;font-weight:800;";
+
+        var navR = el("div");
+        navR.style.cssText = "display:flex;gap:8px;";
+
+        var readB = el("button", "hud-ctrl-btn", "🔊 ESCUCHAR CON VESNA");
 readB.type = "button";
 setTip(readB, "Inicia la lectura en voz alta de la pregunta #" + cur.num + " y su respuesta completa mediante el asistente vocal Vesna.");
 readB.onclick = function () { speakFaq(cur); };
@@ -256,9 +231,43 @@ studio.appendChild(grid);
 }
 render();
 }
-if (document.readyState === "loading") {
-document.addEventListener("DOMContentLoaded", function () { setTimeout(mountFaqStudio, 150); });
-} else {
-setTimeout(mountFaqStudio, 150);
+function tryMount() {
+var faqs = window.MC_DATA_FAQ || [];
+if (!faqs.length) return false;
+if (document.getElementById("mc-faq-mounted")) return true;
+var tabsBar = document.querySelector(".enc-tabs");
+var manualPanel = document.getElementById("tab-manual");
+if (!tabsBar || !manualPanel) return false;
+if (!document.getElementById("mc-faq-studio-css")) {
+var st = document.createElement("style");
+st.id = "mc-faq-studio-css";
+st.textContent = CSS;
+document.head.appendChild(st);
 }
+var oldSampleBox = document.getElementById("manual-faq-box");
+if (oldSampleBox) oldSampleBox.remove();
+var marker = el("span");
+marker.id = "mc-faq-mounted";
+marker.style.display = "none";
+document.body.appendChild(marker);
+var faqTab = el("button", "enc-tab", "❓ 410 Preguntas Frecuentes");
+faqTab.type = "button";
+faqTab.setAttribute("data-tab", "tab-faq");
+setTip(faqTab, "Abre el Estudio Interactivo con las 410 preguntas y respuestas oficiales de Master Commander organizadas en 14 secciones temáticas.");
+tabsBar.appendChild(faqTab);
+var panel = el("div", "enc-panel");
+panel.id = "tab-faq";
+manualPanel.parentElement.insertBefore(panel, manualPanel.nextSibling);
+faqTab.addEventListener("click", function () {
+document.querySelectorAll(".enc-tab").forEach(function (t) { t.classList.remove("active"); });
+document.querySelectorAll(".enc-panel").forEach(function (p) { p.classList.remove("active"); });
+faqTab.classList.add("active");
+panel.classList.add("active");
+});
+buildStudio(panel, faqs);
+return true;
+}
+var timer = setInterval(function () {
+if (tryMount()) clearInterval(timer);
+}, 200);
 })();
