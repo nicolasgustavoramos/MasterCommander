@@ -36,14 +36,6 @@
     node.setAttribute("aria-label", tip);
   }
 
-  function injectCss() {
-    if (document.getElementById("mc-faq-studio-css")) return;
-    var s = document.createElement("style");
-    s.id = "mc-faq-studio-css";
-    s.textContent = CSS;
-    document.head.appendChild(s);
-  }
-
   function speakFaq(item) {
     if (!("speechSynthesis" in window) || !item) return;
     window.speechSynthesis.cancel();
@@ -59,17 +51,20 @@
     var manualPanel = document.getElementById("tab-manual");
     if (!faqs.length || !tabsBar || !manualPanel || document.getElementById("tab-faq")) return;
 
-    injectCss();
+    if (!document.getElementById("mc-faq-studio-css")) {
+      var st = document.createElement("style");
+      st.id = "mc-faq-studio-css";
+      st.textContent = CSS;
+      document.head.appendChild(st);
+    }
 
-    // Eliminar caja antigua de 12 muestras si existe
     var oldSampleBox = document.getElementById("manual-faq-box");
     if (oldSampleBox) oldSampleBox.remove();
 
-    // Crear pestana dedicada en la Enciclopedia
     var faqTab = el("button", "enc-tab", "❓ 410 Preguntas Frecuentes");
     faqTab.type = "button";
     faqTab.setAttribute("data-tab", "tab-faq");
-    setTip(faqTab, "Abre el Estudio Interactivo con las 410 preguntas y respuestas oficiales de Master Commander organizadas en 14 secciones temáticas con lectura vocal Vesna.");
+    setTip(faqTab, "Abre el Estudio Interactivo con las 410 preguntas y respuestas oficiales de Master Commander organizadas en 14 secciones temáticas.");
     tabsBar.appendChild(faqTab);
 
     var panel = el("div", "enc-panel");
@@ -165,14 +160,13 @@
 
         var idxBox = el("aside", "mc-faq-index");
         var idxHdr = el("div", "mc-faq-index-hdr");
-        idxHdr.appendChild(el("span", "", "ÍNDICE DE PREGUNTAS"));
-        idxHdr.appendChild(el("span", "", list.length + " / " + faqs.length));
-        idxBox.appendChild(idxHdr);
-
-        var itemsList = el("div", "mc-faq-items");
-        list.forEach(function (it, i) {
-          var row = el("button", "mc-faq-item" + (i === state.activeIdx ? " active" : ""));
-          row.type = "button";
+idxHdr.appendChild(el("span", "", "ÍNDICE DE PREGUNTAS"));
+idxHdr.appendChild(el("span", "", list.length + " / " + faqs.length));
+idxBox.appendChild(idxHdr);
+var itemsList = el("div", "mc-faq-items");
+list.forEach(function (it, i) {
+var row = el("button", "mc-faq-item" + (i === state.activeIdx ? " active" : ""));
+row.type = "button";
 row.appendChild(el("span", "mc-faq-num", "#" + it.num));
 row.appendChild(el("span", "", it.q));
 setTip(row, "Leer pregunta #" + it.num + " [" + it.section + "]: " + it.q);
@@ -262,7 +256,9 @@ studio.appendChild(grid);
 }
 render();
 }
-window.addEventListener("load", function () {
-setTimeout(mountFaqStudio, 260);
-});
+if (document.readyState === "loading") {
+document.addEventListener("DOMContentLoaded", function () { setTimeout(mountFaqStudio, 150); });
+} else {
+setTimeout(mountFaqStudio, 150);
+}
 })();
