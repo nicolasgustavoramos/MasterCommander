@@ -415,3 +415,156 @@ window.renderMultimediaGallery();
     if (e.key === "Escape" && m && !m.hidden) m.hidden = true;
   });
 })();
+
+(function applyUniversalWebTooltips() {
+  var CAT_TIPS = {
+    "Todas": "Muestra las 65 capturas oficiales ordenadas secuencialmente desde la pantalla de bienvenida inicial hasta las 10 traducciones en vivo.",
+    "Onboarding & Legal": "Filtra el flujo de primer arranque: pantalla de bienvenida multimedia con lluvia Matrix, aceptación de términos EULA y visor legal.",
+    "Consola & Diagnóstico": "Filtra la consola central Cypher Matrix HUD, el protocolo Auto-Piloto en 5 fases, hardware WMI, red, batería y limpieza.",
+    "Forense & Respaldo": "Filtra las herramientas de continuidad y rescate: puntos VSS sin límite de 24h, backup de Registro y Recuperador Forense MFT/Carving.",
+    "Limpieza & Saneamiento": "Filtra el Buscador de Duplicados por huella MD5, el Desinstalador con Destrucción Forzada y el Eliminador de Bloatware UWP.",
+    "Control & Procesos": "Filtra el control en tiempo real del sistema: Procesos con escudo anti-BSOD, Servicios Win32, Inicio y Optimizador TRIM/HDD.",
+    "Red, Seguridad & Discos": "Filtra gestión de adaptadores y DNS, Traceroute, Topología de Puertos, Escaneo Antimalware, Auditor, SFC/DISM, Drivers y Particiones.",
+    "Widgets, Reportes & Config": "Filtra el Programador de Tareas silenciosas, Historial PDF/TXT, 410 FAQ, los 3 Widgets HUD flotantes, Guía 24 Módulos y Ajustes.",
+    "6 Skins & 10 Idiomas": "Filtra el cambio en caliente entre los 6 temas visuales HUD (Cypher, Light, Fux, Amber, DeepBlue, Ultra) y los 10 idiomas incluidos RTL."
+  };
+
+  var LANG_TIPS = {
+    "ES": "Cambiar toda la interfaz web al Español (idioma nativo completo con síntesis vocal Vesna incluida).",
+    "CA": "Traducir al instante toda la interfaz web al Catalán (Català).",
+    "EN": "Traducir al instante toda la interfaz web al Inglés (English).",
+    "PT": "Traducir al instante toda la interfaz web al Portugués (Português).",
+    "IT": "Traducir al instante toda la interfaz web al Italiano (Italiano).",
+    "FR": "Traducir al instante toda la interfaz web al Francés (Français).",
+    "ZH": "Traducir al instante toda la interfaz web al Chino Simplificado (中文).",
+    "HI": "Traducir al instante toda la interfaz web al Hindi (हिन्दी) en escritura Devanagari.",
+    "AR": "Traducir al instante toda la interfaz web al Árabe (العربية) activando la dirección de lectura derecha a izquierda (RTL).",
+    "RU": "Traducir al instante toda la interfaz web al Ruso (Русский) en alfabeto cirílico."
+  };
+
+  function setTip(el, tip) {
+    if (!el || !tip) return;
+    el.setAttribute("title", tip);
+    el.setAttribute("aria-label", tip);
+  }
+
+  function hydrateAllTooltips() {
+    var shots = (window.MC_DATA_UI && window.MC_DATA_UI.screenshots) || [];
+
+    // 1. Galeria Visual y Demostracion Operativa
+    var vm = document.getElementById("video-mount");
+    if (vm) {
+      setTip(vm, "Demostración visual panorámica de Master Commander v1.0.0: consola Cypher Matrix HUD, Auto-Piloto en 5 fases, recuperación forense MFT/Carving y voz neuronal Vesna AI.");
+    }
+
+    var st = document.getElementById("mc-visual-studio");
+    if (st) {
+      st.querySelectorAll(".mc-cat-btn").forEach(function (b) {
+        var raw = b.textContent.replace(/\s*\(\d+\)\s*$/, "").trim();
+        setTip(b, CAT_TIPS[raw] || ("Filtra la galería para mostrar únicamente las capturas de la sección " + raw + "."));
+      });
+
+      var qIn = st.querySelector(".mc-studio-search");
+      if (qIn) setTip(qIn, "Escribe el nombre de una herramienta, función técnica o número de captura (#01 a #65) para filtrar al instante.");
+
+      st.querySelectorAll(".hud-ctrl-btn").forEach(function (b) {
+        var tx = b.textContent.trim();
+        if (tx.indexOf("AUTO-TOUR") !== -1 || tx.indexOf("PAUSAR TOUR") !== -1) {
+          setTip(b, "Inicia o pausa la presentación automática guiada que recorre las capturas una por una narrando su audiodescripción con Vesna AI.");
+        } else if (tx.indexOf("CUADRÍCULA") !== -1) {
+          setTip(b, "Alterna a una cuadrícula panorámica donde explorar todas las capturas ordenadas secuencialmente del #01 al #65.");
+        } else if (tx.indexOf("VISOR SLIDER") !== -1) {
+          setTip(b, "Vuelve al estudio interactivo con índice lateral, audiodescripción detallada y tira deslizante horizontal.");
+        } else if (tx.indexOf("ANTERIOR") !== -1) {
+          setTip(b, "Muestra la captura anterior en la secuencia de uso.");
+        } else if (tx.indexOf("SIGUIENTE") !== -1) {
+          setTip(b, "Avanza a la siguiente captura en la secuencia de uso.");
+        } else if (tx.indexOf("VESNA") !== -1) {
+          setTip(b, "Escucha la narración audiodescriptiva completa de esta pantalla para imaginar su diseño, colores, textos y controles.");
+        } else if (tx.indexOf("AMPLIAR HD") !== -1) {
+          setTip(b, "Abre esta captura en resolución original 1366x768 dentro del visor modal junto con su ficha audiodescriptiva.");
+        }
+      });
+
+      st.querySelectorAll(".mc-deck-item").forEach(function (item) {
+        var numEl = item.querySelector(".mc-deck-num");
+        var code = numEl ? numEl.textContent.replace("#", "").trim() : "";
+        var found = shots.find(function (s) { return s.num === code; });
+        if (found) setTip(item, "Cargar captura #" + found.num + " [" + found.category + "]: " + found.desc.slice(0, 180) + "...");
+      });
+
+      st.querySelectorAll(".mc-thumb").forEach(function (th, idx) {
+        var img = th.querySelector("img");
+        var alt = img ? img.alt : "";
+        var found = shots.find(function (s) { return s.title === alt; }) || shots[idx];
+        if (found) setTip(th, "Miniatura #" + found.num + " (" + found.category + ") — Haz clic para ver esta pantalla y leer o escuchar su audiodescripción.");
+      });
+
+      var vb = st.querySelector(".mc-deck-list img");
+      if (vb) setTip(vb, "Emblema oficial de Master Commander Software Suite x64 desarrollada por SNK Pro Developments.");
+
+      var scr = st.querySelector(".mc-stage-screen");
+      if (scr) setTip(scr, "Vista previa de la captura activa. Haz clic sobre la imagen para abrirla a tamaño completo en el visor HD.");
+    }
+
+    document.querySelectorAll("#screenshots-grid .shot-card").forEach(function (card, idx) {
+      var h = card.querySelector("h4");
+      var t = h ? h.textContent.trim() : "";
+      var found = shots.find(function (s) { return s.title === t; }) || shots[idx];
+      if (found) setTip(card, "Captura #" + found.num + " [" + found.category + "] — Haz clic para ampliar en alta definición: " + found.desc.slice(0, 175) + "...");
+    });
+
+    // 2. Controles globales de idioma, voz, simulador, arsenal, enciclopedia y modales
+    document.querySelectorAll("#web-lang-menu button[data-lang]").forEach(function (b) {
+      var code = (b.getAttribute("data-lang") || "").toUpperCase();
+      if (LANG_TIPS[code]) setTip(b, LANG_TIPS[code]);
+    });
+
+    var rSlider = document.getElementById("web-voice-rate");
+    if (rSlider) setTip(rSlider, "Ajusta la velocidad de lectura del asistente vocal Vesna entre 0.50x (lento) y 2.00x (rápido).");
+    var vSlider = document.getElementById("web-voice-vol");
+    if (vSlider) setTip(vSlider, "Ajusta el nivel de volumen de salida de la narración vocal de Vesna entre 0 % y 100 %.");
+    var tVoice = document.getElementById("web-voice-test");
+    if (tVoice) setTip(tVoice, "Reproduce una frase de prueba con Vesna en el idioma seleccionado para verificar velocidad y volumen.");
+    var hVoiceCta = document.getElementById("hero-voice-cta");
+    if (hVoiceCta) setTip(hVoiceCta, "Activa o desactiva la narración vocal accesible para escuchar cada sección y botón al navegar por la web.");
+
+    document.querySelectorAll(".wpf-win-controls button").forEach(function (b) {
+      var tx = b.textContent.trim();
+      if (tx === "_") setTip(b, "Minimizar o restaurar el cuerpo de la ventana del Simulador Interactivo.");
+      else if (tx === "□" || tx === "❐") setTip(b, "Maximizar o restaurar el Simulador Interactivo a pantalla completa dentro del navegador.");
+      else if (tx === "X") setTip(b, "Simula el cierre o minimizado a la bandeja del sistema de Master Commander.");
+    });
+
+    var lbClose = document.getElementById("lightbox-close");
+    if (lbClose) setTip(lbClose, "Cierra la vista ampliada en alta definición y vuelve a la página principal (también puedes pulsar la tecla Escape).");
+
+    document.querySelectorAll("#features-grid .hud-card").forEach(function (card) {
+      var h3 = card.querySelector("h3");
+      var p = card.querySelector("p");
+      if (h3) setTip(card, h3.textContent.trim() + ": " + (p ? p.textContent.trim() : "Bloque de herramientas nativas de Master Commander."));
+    });
+
+    var ab = document.getElementById("arsenal-visual-banner");
+    if (ab) setTip(ab, "Esquema visual del ecosistema nativo x64 de Master Commander: 33 herramientas en 7 secciones, telemetría HUD y voz offline Vesna.");
+
+    document.querySelectorAll("#project-file-tree .tree-item").forEach(function (btn) {
+      var fp = btn.getAttribute("data-file-path") || btn.textContent.trim();
+      setTip(btn, "Inspeccionar anatomía forense, líneas de código y arquitectura técnica del archivo " + fp + ".");
+    });
+
+    document.querySelectorAll("#apoyo .hud-card").forEach(function (card) {
+      var h3 = card.querySelector("h3");
+      if (h3) setTip(card, h3.textContent.trim() + " — Iniciativa 100 % gratuita, sin anuncios y sin telemetría de SNK Pro Developments.");
+});
+}
+window.addEventListener("load", function () {
+setTimeout(hydrateAllTooltips, 320);
+setTimeout(hydrateAllTooltips, 1200);
+var obsTimer = null;
+new MutationObserver(function () {
+clearTimeout(obsTimer);
+obsTimer = setTimeout(hydrateAllTooltips, 120);
+}).observe(document.body, { childList: true, subtree: true });
+});
+})();
