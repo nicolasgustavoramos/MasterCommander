@@ -115,23 +115,23 @@ Get-FileHash .\MasterCommander_Setup_v1.0.0_x64.exe -Algorithm SHA256
 <a id="galeria-visual-de-la-aplicación"></a>
 ## Galería Visual y Audiodescriptiva de la Aplicación (65 Capturas Oficiales)
 
-> **Accesibilidad Visual Universal (`NVDA / Narrador / Vesna AI`):** Explora las **65 capturas sanitizadas** organizadas en **8 bóvedas temáticas**. Cada captura muestra su vista previa nítida con enlace directo a alta definición (`1366×768`) y su **ficha audiodescriptiva desplegable** redactada de forma natural para personas con discapacidad visual.
+> **Accesibilidad Visual Universal (`NVDA / Narrador / Vesna AI`):** Explora las **65 capturas oficiales** organizadas en **8 secciones temáticas**. Cada captura muestra su vista previa nítida con enlace directo a alta definición (`1366×768`) y su **ficha audiodescriptiva desplegable** redactada de forma natural para personas con discapacidad visual.
 
-### Escaparate Visual (8 Vistas Emblemáticas)
+### Capturas de Pantalla (8 Ejemplos Reales)
 
-| **`#04` Consola Principal Cypher HUD** | **`#01` Bienvenida Multimedia Matrix** |
+| **`#01` Bienvenida Multimedia Matrix** | **`#04` Consola Principal Cypher HUD** |
 | :---: | :---: |
-| [![Consola Principal](assets/img/gallery/thumbs/mc_01.jpg)](assets/img/gallery/mc_01.png) | [![Bienvenida Multimedia](assets/img/gallery/thumbs/mc_64.jpg)](assets/img/gallery/mc_64.png) |
-| **`#13` Recuperador Forense MFT + Carving** | **`#35` Gestor de Particiones GPT/MBR** |
-| [![Recuperador Forense](assets/img/gallery/thumbs/mc_10.jpg)](assets/img/gallery/mc_10.png) | [![Gestor de Particiones](assets/img/gallery/thumbs/mc_31.jpg)](assets/img/gallery/mc_31.png) |
-| **`#28` Gestor de Puertos y Topología** | **`#07` Visor de Hardware Completo WMI** |
-| [![Gestor de Puertos](assets/img/gallery/thumbs/mc_25.jpg)](assets/img/gallery/mc_25.png) | [![Visor de Hardware](assets/img/gallery/thumbs/mc_04.jpg)](assets/img/gallery/mc_04.png) |
-| **`#42` Widget HUD Osciloscopio ECG** | **`#64` Soporte Nativo Árabe RTL** |
-| [![Widget ECG](assets/img/gallery/thumbs/mc_38.jpg)](assets/img/gallery/mc_38.png) | [![Idioma Arabe RTL](assets/img/gallery/thumbs/mc_61.jpg)](assets/img/gallery/mc_61.png) |
+| [![Bienvenida Multimedia](assets/img/gallery/thumbs/mc_64.jpg)](assets/img/gallery/mc_64.png) | [![Consola Principal](assets/img/gallery/thumbs/mc_01.jpg)](assets/img/gallery/mc_01.png) |
+| **`#07` Visor de Hardware Completo WMI** | **`#13` Recuperador Forense MFT + Carving** |
+| [![Visor de Hardware](assets/img/gallery/thumbs/mc_04.jpg)](assets/img/gallery/mc_04.png) | [![Recuperador Forense](assets/img/gallery/thumbs/mc_10.jpg)](assets/img/gallery/mc_10.png) |
+| **`#24` Optimizador de Disco TRIM NVMe/SSD y HDD** | **`#28` Gestor de Puertos y Topología** |
+| [![Optimizador de Disco](assets/img/gallery/thumbs/mc_21.jpg)](assets/img/gallery/mc_21.png) | [![Gestor de Puertos](assets/img/gallery/thumbs/mc_25.jpg)](assets/img/gallery/mc_25.png) |
+| **`#35` Gestor de Particiones GPT/MBR** | **`#42` Widget HUD Osciloscopio ECG** |
+| [![Gestor de Particiones](assets/img/gallery/thumbs/mc_31.jpg)](assets/img/gallery/mc_31.png) | [![Widget ECG](assets/img/gallery/thumbs/mc_38.jpg)](assets/img/gallery/mc_38.png) |
 
-### Catálogo Completo Secuencial (`#01` a `#65` en 8 Bóvedas Temáticas)
+### Catálogo Completo Secuencial (`#01` a `#65` en 8 Secciones Temáticas)
 
-<details><summary><strong>▸ Bóveda 01 — Onboarding & Legal (3 capturas oficiales)</strong></summary>
+<details><summary><strong>▸ Sección 01 — Onboarding & Legal (3 capturas oficiales)</strong></summary>
 
 #### `#01` — Pantalla de Bienvenida Multimedia — Vídeo HUD y Lluvia Matrix
 
@@ -171,7 +171,7 @@ Esta ventana modal rectangular permite volver a consultar en cualquier momento l
 
 </details>
 
-<details><summary><strong>▸ Bóveda 02 — Consola & Diagnóstico (10 capturas oficiales)</strong></summary>
+<details><summary><strong>▸ Sección 02 — Consola & Diagnóstico (10 capturas oficiales)</strong></summary>
 
 #### `#04` — Consola Central Cypher Matrix HUD — Arranque Inicial
 
@@ -295,7 +295,7 @@ Aquí ves la consola principal tras ejecutar LIMPIAR NAVEGADORES desde la tercer
 
 </details>
 
-<details><summary><strong>▸ Bóveda 03 — Forense & Respaldo (3 capturas oficiales)</strong></summary>
+<details><summary><strong>▸ Sección 03 — Forense & Respaldo (3 capturas oficiales)</strong></summary>
 
 #### `#11` — Gestor de Restauraciones VSS — Puntos Instantáneos Sin Límite
 
@@ -335,7 +335,7 @@ Aquí tienes la herramienta forense más avanzada de Master Commander: una venta
 
 </details>
 
-<details><summary><strong>▸ Bóveda 04 — Limpieza & Saneamiento (3 capturas oficiales)</strong></summary>
+<details><summary><strong>▸ Sección 04 — Limpieza & Saneamiento (3 capturas oficiales)</strong></summary>
 
 #### `#17` — Buscador de Duplicados MD5 — Detección Exacta por Huella Hash
 
@@ -375,7 +375,7 @@ Esta ventana modal rectangular está dedicada a limpiar las aplicaciones preinst
 
 </details>
 
-<details><summary><strong>▸ Bóveda 05 — Control & Procesos (5 capturas oficiales)</strong></summary>
+<details><summary><strong>▸ Sección 05 — Control & Procesos (5 capturas oficiales)</strong></summary>
 
 #### `#20` — Gestor de Procesos — Monitor en Tiempo Real y Escudo Anti-BSOD
 
@@ -439,7 +439,7 @@ Esta ventana modal rectangular está diseñada para mantener tus unidades de alm
 
 </details>
 
-<details><summary><strong>▸ Bóveda 06 — Red, Seguridad & Discos (11 capturas oficiales)</strong></summary>
+<details><summary><strong>▸ Sección 06 — Red, Seguridad & Discos (11 capturas oficiales)</strong></summary>
 
 #### `#25` — Módulo de Red — Gestión de Adaptadores IP y DNS 1-Clic
 
@@ -575,7 +575,7 @@ Estás viendo el Gestor de Particiones GPT/MBR, una ventana panorámica de ingen
 
 </details>
 
-<details><summary><strong>▸ Bóveda 07 — Widgets, Reportes & Config (13 capturas oficiales)</strong></summary>
+<details><summary><strong>▸ Sección 07 — Widgets, Reportes & Config (13 capturas oficiales)</strong></summary>
 
 #### `#03` — Guía Interactiva de Usuario — Índice Completo de 24 Módulos
 
@@ -735,7 +735,7 @@ Aquí ves el portal web oficial de Master Commander abierto en el navegador, dis
 
 </details>
 
-<details><summary><strong>▸ Bóveda 08 — 6 Skins & 10 Idiomas (17 capturas oficiales)</strong></summary>
+<details><summary><strong>▸ Sección 08 — 6 Skins & 10 Idiomas (17 capturas oficiales)</strong></summary>
 
 #### `#49` — Skin Visual 01: Cypher (Verde Fósforo Matrix #00FF41)
 
@@ -959,10 +959,10 @@ Master Commander traduce dinámicamente toda su interfaz en tiempo real sin rein
 | <img src="assets/flags/flag_pt.png" width="24" /> | `PT` | **Português** | Completa | Compatible con paquete neuronal |
 | <img src="assets/flags/flag_it.png" width="24" /> | `IT` | **Italiano** | Completa | Compatible con paquete neuronal |
 | <img src="assets/flags/flag_fr.png" width="24" /> | `FR` | **Français** | Completa | Compatible con paquete neuronal |
-| <img src="assets/flags/flag_zh.png" width="24" /> | `ZH` | **中文 (Chino)** | Completa | [Descarga opcional desde Sherpa-ONNX (`tts-models`)](https://github.com) |
-| <img src="assets/flags/flag_hi.png" width="24" /> | `HI` | **हिन्दी (Hindi)** | Completa | [Descarga opcional desde Sherpa-ONNX (`tts-models`)](https://github.com) |
-| <img src="assets/flags/flag_ar.png" width="24" /> | `AR` | **العربية (Árabe RTL)** | Completa (RTL) | [Descarga opcional desde Sherpa-ONNX (`tts-models`)](https://github.com) |
-| <img src="assets/flags/flag_ru.png" width="24" /> | `RU` | **Русский (Ruso)** | Completa | [Descarga opcional desde Sherpa-ONNX (`tts-models`)](https://github.com) |
+| <img src="assets/flags/flag_zh.png" width="24" /> | `ZH` | **中文 (Chino)** | Completa | [Descarga opcional desde Sherpa-ONNX (`tts-models`)](https://github.com/k2-fsa/sherpa-onnx/releases/tag/tts-models) |
+| <img src="assets/flags/flag_hi.png" width="24" /> | `HI` | **हिन्दी (Hindi)** | Completa | [Descarga opcional desde Sherpa-ONNX (`tts-models`)](https://github.com/k2-fsa/sherpa-onnx/releases/tag/tts-models) |
+| <img src="assets/flags/flag_ar.png" width="24" /> | `AR` | **العربية (Árabe RTL)** | Completa (RTL) | [Descarga opcional desde Sherpa-ONNX (`tts-models`)](https://github.com/k2-fsa/sherpa-onnx/releases/tag/tts-models) |
+| <img src="assets/flags/flag_ru.png" width="24" /> | `RU` | **Русский (Ruso)** | Completa | [Descarga opcional desde Sherpa-ONNX (`tts-models`)](https://github.com/k2-fsa/sherpa-onnx/releases/tag/tts-models) |
 <div align="right"><a href="#indice-cypher-matrix"><img src="assets/img/btn_top.png" alt="Volver al Indice" title="Regresar inmediatamente al Índice Interactivo Cypher Matrix" /></a></div>
 
 ---
