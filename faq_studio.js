@@ -36,6 +36,12 @@
     node.setAttribute("aria-label", tip);
   }
 
+  function revealPage() {
+    document.body.style.opacity = "1";
+    var st = document.getElementById("mc-anti-fouc");
+    if (st) st.remove();
+  }
+
   function speakFaq(item) {
     if (!("speechSynthesis" in window) || !item) return;
     window.speechSynthesis.cancel();
@@ -145,32 +151,27 @@
         idxBox.appendChild(itemsList);
         deck.appendChild(idxBox);
 
-        var stage = el("div", "mc-faq-stage");
-        var nav = el("div", "mc-faq-nav");
-        var navL = el("div");
-        navL.style.cssText = "display:flex;gap:8px;";
-
-        var prevB = el("button", "hud-ctrl-btn", "◀ ANTERIOR");
-        prevB.type = "button";
-        setTip(prevB, "Retrocede a la pregunta anterior en la lista filtrada.");
-        prevB.onclick = function () { state.activeIdx = (state.activeIdx - 1 + list.length) % list.length; render(); };
-
-        var nextB = el("button", "hud-ctrl-btn", "SIGUIENTE ▶");
-        nextB.type = "button";
-        setTip(nextB, "Avanza a la siguiente pregunta en la lista filtrada.");
-        nextB.onclick = function () { state.activeIdx = (state.activeIdx + 1) % list.length; render(); };
-        navL.appendChild(prevB);
-        navL.appendChild(nextB);
-
-        var mid = el("span", "", "PREGUNTA #" + cur.num + " DE " + faqs.length);
-        mid.style.cssText = "color:var(--accent);font-size:0.80rem;font-weight:800;";
-
-        var navR = el("div");
-        navR.style.cssText = "display:flex;gap:8px;";
-
-        var readB = el("button", "hud-ctrl-btn", "🔊 ESCUCHAR CON VESNA");
-        readB.type = "button";
-        setTip(readB, "Inicia la lectura en voz alta de la pregunta #" + cur.num + " y su respuesta completa mediante el asistente vocal Vesna.");
+var stage = el("div", "mc-faq-stage");
+var nav = el("div", "mc-faq-nav");
+var navL = el("div");
+navL.style.cssText = "display:flex;gap:8px;";
+var prevB = el("button", "hud-ctrl-btn", "◀ ANTERIOR");
+prevB.type = "button";
+setTip(prevB, "Retrocede a la pregunta anterior en la lista filtrada.");
+prevB.onclick = function () { state.activeIdx = (state.activeIdx - 1 + list.length) % list.length; render(); };
+var nextB = el("button", "hud-ctrl-btn", "SIGUIENTE ▶");
+nextB.type = "button";
+setTip(nextB, "Avanza a la siguiente pregunta en la lista filtrada.");
+nextB.onclick = function () { state.activeIdx = (state.activeIdx + 1) % list.length; render(); };
+navL.appendChild(prevB);
+navL.appendChild(nextB);
+var mid = el("span", "", "PREGUNTA #" + cur.num + " DE " + faqs.length);
+mid.style.cssText = "color:var(--accent);font-size:0.80rem;font-weight:800;";
+var navR = el("div");
+navR.style.cssText = "display:flex;gap:8px;";
+var readB = el("button", "hud-ctrl-btn", "🔊 ESCUCHAR CON VESNA");
+readB.type = "button";
+setTip(readB, "Inicia la lectura en voz alta de la pregunta #" + cur.num + " y su respuesta completa mediante el asistente vocal Vesna.");
 readB.onclick = function () { speakFaq(cur); };
 var copyB = el("button", "hud-ctrl-btn", "📋 COPIAR FAQ");
 copyB.type = "button";
@@ -261,9 +262,15 @@ manualPanel.parentElement.insertBefore(panel, manualPanel.nextSibling);
 buildStudio(panel, faqs);
 return true;
 }
-var attempts = 0;
+document.addEventListener("DOMContentLoaded", function () {
+setTimeout(function () {
+tryMount();
+window.dispatchEvent(new Event("load"));
+revealPage();
+}, 60);
+});
+setTimeout(revealPage, 650);
 var timer = setInterval(function () {
-attempts++;
-if (tryMount() || attempts > 80) clearInterval(timer);
-}, 150);
+if (tryMount()) clearInterval(timer);
+}, 120);
 })();
