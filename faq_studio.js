@@ -1,6 +1,6 @@
 (function initFaqInteractiveStudio() {
   var CSS = [
-    ".mc-faq-studio{display:flex;flex-direction:column;gap:14px;margin-top:16px;}",
+    ".mc-faq-studio{display:flex;flex-direction:column;gap:14px;margin-top:8px;}",
     ".mc-faq-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;background:rgba(6,13,8,0.94);border:1px solid var(--btn-border);padding:12px 14px;border-radius:6px;}",
     ".mc-faq-cats{display:flex;flex-wrap:wrap;gap:6px;}",
     ".mc-faq-cat{padding:5px 10px;background:var(--btn-bg);border:1px solid var(--btn-border);color:var(--text-primary);font-family:var(--font-mono);font-size:0.72rem;font-weight:700;cursor:pointer;border-radius:3px;}",
@@ -169,8 +169,8 @@
         navR.style.cssText = "display:flex;gap:8px;";
 
         var readB = el("button", "hud-ctrl-btn", "🔊 ESCUCHAR CON VESNA");
-readB.type = "button";
-setTip(readB, "Inicia la lectura en voz alta de la pregunta #" + cur.num + " y su respuesta completa mediante el asistente vocal Vesna.");
+        readB.type = "button";
+        setTip(readB, "Inicia la lectura en voz alta de la pregunta #" + cur.num + " y su respuesta completa mediante el asistente vocal Vesna.");
 readB.onclick = function () { speakFaq(cur); };
 var copyB = el("button", "hud-ctrl-btn", "📋 COPIAR FAQ");
 copyB.type = "button";
@@ -258,16 +258,12 @@ tabsBar.appendChild(faqTab);
 var panel = el("div", "enc-panel");
 panel.id = "tab-faq";
 manualPanel.parentElement.insertBefore(panel, manualPanel.nextSibling);
-faqTab.addEventListener("click", function () {
-document.querySelectorAll(".enc-tab").forEach(function (t) { t.classList.remove("active"); });
-document.querySelectorAll(".enc-panel").forEach(function (p) { p.classList.remove("active"); });
-faqTab.classList.add("active");
-panel.classList.add("active");
-});
 buildStudio(panel, faqs);
 return true;
 }
+var attempts = 0;
 var timer = setInterval(function () {
-if (tryMount()) clearInterval(timer);
-}, 200);
+attempts++;
+if (tryMount() || attempts > 80) clearInterval(timer);
+}, 150);
 })();
