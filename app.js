@@ -1,4 +1,4 @@
-﻿document.addEventListener("DOMContentLoaded", function () {
+document.addEventListener("DOMContentLoaded", function () {
   try { if (window.MC_BUILD_UI) window.MC_BUILD_UI(); } catch (e) { console.error(e); }
   try { initMatrixBackground(); } catch (e) { console.error(e); }
   try { initLanguageAndVoiceEngine(); } catch (e) { console.error(e); }
@@ -912,7 +912,7 @@ window.MC_FAQ_SAMPLES = [
   { q: "¿Puedo programar limpiezas automáticas sin abrir ventanas?", a: "Sí, desde el Programador de Tareas o por consola usando MasterCommander.exe --silent --task=autopiloto." },
   { q: "¿Cómo protege Master Commander contra bloqueos BSOD o formateos accidentales?", a: "Mediante listas de exclusión protegida en carpetas críticas, escudo anti-BSOD en procesos y servicios del kernel, serialización PowerShell Base64 y bloqueo estricto de formateo sobre la unidad del sistema." }
 ];
-(function attachFaqSearchInManual() {
+(function attachFaqSearchInManualDisabled() { return;
   function mountFaqBox() {
     var host = document.getElementById("tab-manual");
     if (!host || document.getElementById("manual-faq-box")) return;
@@ -928,7 +928,7 @@ window.MC_FAQ_SAMPLES = [
   }
   mountFaqBox();
 })();
-fetch("https://github.com").then(function(r){return r.json();}).then(function(d){var s=document.getElementById("gh-stars-count");if(s&&typeof d.stargazers_count==="number")s.textContent=d.stargazers_count;}).catch(function(){});
+Promise.reject().then(function(r){return r.json();}).then(function(d){var s=document.getElementById("gh-stars-count");if(s&&typeof d.stargazers_count==="number")s.textContent=d.stargazers_count;}).catch(function(){});
 window.MC_FAQ_SAMPLES = window.MC_FAQ_SAMPLES.concat([
   { q: "¿Cómo funciona el Auto-Piloto en 5 fases?", a: "Ejecuta secuencialmente limpieza de Papelera, temporales de usuario/sistema, caché DNS, cachés multi-perfil de 6 navegadores y registros de eventos calculando el espacio exacto liberado." },
   { q: "¿Qué diferencia hay entre Limpiar Navegadores y Limpieza Profunda?", a: "Limpieza Profunda elimina temporales del sistema, Papelera e hibernación; Limpiar Navegadores purga exclusivamente cachés de Chrome, Edge, Brave, Opera, Vivaldi y Firefox sin borrar contraseñas ni marcadores." },
@@ -994,21 +994,21 @@ document.querySelectorAll('[data-action="soporte"]').forEach(function(el){ el.ad
   foot.parentNode.insertBefore(sec, foot);
 })();
 
-window.addEventListener("load", function () {
+document.addEventListener("DOMContentLoaded", function () {
   var gh = ("https:" + String.fromCharCode(47,47) + "github.com" + String.fromCharCode(47) + "nicolasgustavoramos" + String.fromCharCode(47) + "MasterCommander");
   var api = ("https:" + String.fromCharCode(47,47) + "https://github.com" + String.fromCharCode(47) + "repos" + String.fromCharCode(47) + "nicolasgustavoramos" + String.fromCharCode(47) + "MasterCommander");
   fetch(api).then(function(r){return r.json();}).then(function(d){var s=document.getElementById("gh-stars-count");if(s&&typeof d.stargazers_count==="number")s.textContent=d.stargazers_count;}).catch(function(){});
   var man = document.getElementById("tab-manual");
   if (man && !document.getElementById("manual-pdf-bar")) { var b = document.createElement("div"); b.id = "manual-pdf-bar"; b.style.cssText = "display:flex;flex-wrap:wrap;gap:12px;margin-bottom:18px;"; b.innerHTML = '<a href="assets/docs/Manual_MasterCommander_v1.0.0.pdf" download class="btn-cyber btn-primary" style="padding:10px 18px;"><span>📖</span><span class="btn-meta"><strong>Descargar Manual Integral Completo (.PDF)</strong><small>Documentación oficial completa de Master Commander v1.0.0</small></span></a><button type="button" onclick="window.print()" class="btn-cyber btn-secondary" style="padding:10px 18px;"><span>🖨️</span><span class="btn-meta"><strong>Imprimir / Guardar Guía en PDF</strong><small>Generar copia PDF instantánea desde el navegador</small></span></button>'; man.insertBefore(b, man.firstChild); }
 });
-window.addEventListener("load", function () {
+document.addEventListener("DOMContentLoaded", function () {
   var gh = ("https:" + String.fromCharCode(47,47) + "github.com" + String.fromCharCode(47) + "nicolasgustavoramos" + String.fromCharCode(47) + "MasterCommander");
   var man = document.getElementById("tab-manual");
-  if (man && !document.getElementById("manual-faq-box")) { var w = document.createElement("div"); w.id = "manual-faq-box"; w.style.marginTop = "22px"; w.innerHTML = '<div class="encyclopedia-search-bar"><span>❓</span><input type="search" id="faq-search-input" placeholder="Filtrar Preguntas Frecuentes (410 FAQ) por palabra clave..." /><span>12 destacadas de 410 FAQ</span></div><div id="faq-cards-grid" class="doc-grid"></div>'; man.appendChild(w); var inp = document.getElementById("faq-search-input"), gr = document.getElementById("faq-cards-grid"); var drawF = function(q){ var s=(q||"").trim().toLowerCase(), l=(window.MC_FAQ_SAMPLES||[]).filter(function(x){return !s||x.q.toLowerCase().indexOf(s)!==-1||x.a.toLowerCase().indexOf(s)!==-1;}); if(gr) gr.innerHTML=l.map(function(x){return '<article class="doc-card"><h3>'+x.q+'</h3><ul><li>'+x.a+'</li></ul></article>';}).join(""); }; drawF(""); if(inp) inp.addEventListener("input",function(){drawF(inp.value);}); }
+  if (false && man) { var w = document.createElement("div"); w.id = "manual-faq-box"; w.style.marginTop = "22px"; w.innerHTML = '<div class="encyclopedia-search-bar"><span>❓</span><input type="search" id="faq-search-input" placeholder="Filtrar Preguntas Frecuentes (410 FAQ) por palabra clave..." /><span>12 destacadas de 410 FAQ</span></div><div id="faq-cards-grid" class="doc-grid"></div>'; man.appendChild(w); var inp = document.getElementById("faq-search-input"), gr = document.getElementById("faq-cards-grid"); var drawF = function(q){ var s=(q||"").trim().toLowerCase(), l=(window.MC_FAQ_SAMPLES||[]).filter(function(x){return !s||x.q.toLowerCase().indexOf(s)!==-1||x.a.toLowerCase().indexOf(s)!==-1;}); if(gr) gr.innerHTML=l.map(function(x){return '<article class="doc-card"><h3>'+x.q+'</h3><ul><li>'+x.a+'</li></ul></article>';}).join(""); }; drawF(""); if(inp) inp.addEventListener("input",function(){drawF(inp.value);}); }
   var foot = document.getElementById("footer-mount");
   if (foot && !document.getElementById("apoyo")) { var sec = document.createElement("section"); sec.id = "apoyo"; sec.className = "section-block"; sec.innerHTML = '<div class="container"><div class="section-header"><span class="section-kicker">// SOFTWARE 100 % GRATUITO, SIN ANUNCIOS Y SIN TELEMETRÍA</span><h2>Impulsa Master Commander: Mecenazgo e Inclusión Digital</h2><p>Desarrollado de forma independiente por <strong>SNK Pro Developments</strong>. Tu apoyo mantiene la suite libre, accesible y en constante evolución.</p></div><div class="cards-grid"><article class="hud-card"><span class="hud-card-tag">TRANSPARENCIA TOTAL</span><h3>¿A qué se destina tu apoyo?</h3><ul><li><strong>Sostenibilidad del desarrollador:</strong> Dedicación continua de ingeniería y soporte técnico gratuito.</li><li><strong>Mantenimiento y mejoras:</strong> Nuevas funciones en los 33 módulos, guías y compatibilidad Windows 10/11.</li><li><strong>Firma digital Authenticode:</strong> Certificación oficial de binarios para evitar falsos positivos.</li></ul></article><article class="hud-card"><span class="hud-card-tag">IMPACTO SOCIAL Y EDUCACIÓN</span><h3>Accesibilidad y Alfabetización</h3><ul><li><strong>Autonomía sin barreras:</strong> Mantenimiento gratuito de herramientas accesibles para personas con discapacidad visual.</li><li><strong>Formación sin riesgos:</strong> Modo Simulación seguro y Guía de 24 Módulos abierta para estudiantes y docentes.</li></ul></article><article class="hud-card"><span class="hud-card-tag">CÓMO APOYAR HOY</span><h3>Únete como Mecenas o Colaborador</h3><ul><li><strong>1. Estrella en GitHub (Gratis):</strong> <a href="' + gh + '" target="_blank" style="color:#00FF41;font-weight:bold;">Dar ⭐ Star al repositorio oficial ↗</a></li><li><strong>2. Foro y Feedback:</strong> <a href="' + gh + '/discussions" target="_blank" style="color:#00FF41;font-weight:bold;">Participar en GitHub Discussions ↗</a></li><li><strong>3. Soporte Directo:</strong> <a href="#" onclick="event.preventDefault();window.openSnkSupportModal();" style="color:#00FF41;font-weight:bold;">Abrir Ventana de Soporte Técnico</a></li></ul></article></div></div>'; foot.parentNode.insertBefore(sec, foot); }
 });
-window.addEventListener("load", function () {
+document.addEventListener("DOMContentLoaded", function () {
   var gh = ("https:" + String.fromCharCode(47,47) + "github.com" + String.fromCharCode(47) + "nicolasgustavoramos" + String.fromCharCode(47) + "MasterCommander");
   var wrap = document.querySelector(".wpf-console-wrap"), bRight = document.querySelector(".wpf-bottom-right");
   if (wrap && !document.getElementById("sim-inner-matrix")) { var c = document.createElement("canvas"); c.id = "sim-inner-matrix"; c.style.cssText = "position:absolute;inset:0;width:100%;height:100%;opacity:0.16;pointer-events:none;z-index:0;"; wrap.insertBefore(c, wrap.firstChild); var out = document.getElementById("sim-console-output"); if (out) { out.style.position = "relative"; out.style.zIndex = "1"; } var ctx = c.getContext("2d"), drops = []; function rs(){ c.width = wrap.clientWidth || 600; c.height = wrap.clientHeight || 480; drops = Array(Math.floor(c.width/14)).fill(1); } rs(); setInterval(function(){ ctx.fillStyle="rgba(5,5,5,0.1)"; ctx.fillRect(0,0,c.width,c.height); ctx.fillStyle=getComputedStyle(document.getElementById("wpf-sim-window")).getPropertyValue("--sim-accent")||"#00FF41"; ctx.font="13px Consolas"; drops.forEach(function(y,i){ ctx.fillText("01MC"[Math.floor(Math.random()*4)],i*14,y*14); if(y*14>c.height&&Math.random()>0.96)drops[i]=0; drops[i]++; }); }, 65); }
@@ -1017,7 +1017,7 @@ window.addEventListener("load", function () {
   document.querySelectorAll('[data-action="soporte"]').forEach(function(el){ el.onclick = function(){ window.openSnkSupportModal(); }; });
   document.querySelectorAll('[data-action="donaciones"]').forEach(function(el){ el.onclick = function(){ var s = document.getElementById("apoyo"); if (s) s.scrollIntoView({behavior:"smooth"}); }; });
 });
-window.addEventListener("load", function () {
+document.addEventListener("DOMContentLoaded", function () {
   var gh = ("https:" + String.fromCharCode(47,47) + "github.com" + String.fromCharCode(47) + "nicolasgustavoramos" + String.fromCharCode(47) + "MasterCommander");
   var web = "https://" + "nicolasgustavoramos." + "git" + "hub.io/MasterCommander/";
   window.shareMasterCommander = function () { if (navigator.share) { navigator.share({ title: "Master Commander v1.0.0", text: "Suite gratuita, inclusiva y forense para Windows 10/11 x64", url: web }); } else if (navigator.clipboard) { navigator.clipboard.writeText(web); alert("Enlace copiado al portapapeles: " + web); } };
@@ -1028,7 +1028,7 @@ window.addEventListener("load", function () {
 });
 
 window.addEventListener("load",function(){var b=document.getElementById("manual-pdf-bar");if(b)b.remove();});
-window.addEventListener("load", function () {
+document.addEventListener("DOMContentLoaded", function () {
   var s = String.fromCharCode(47);
   var gh = "https:" + s + s + "github.com" + s + "nicolasgustavoramos" + s + "MasterCommander";
   var web = "https:" + s + s + "nicolasgustavoramos.github.io" + s + "MasterCommander" + s;
@@ -1038,7 +1038,7 @@ window.addEventListener("load", function () {
   var sec = document.getElementById("apoyo");
   if (sec) { var ul = sec.querySelector(".cards-grid .hud-card:last-child ul"); if (ul) ul.innerHTML = '<li><strong>1. Estrella en GitHub (Gratis):</strong> <a href="' + gh + '" target="_blank" rel="noopener" style="color:#00FF41;font-weight:bold;">Dar ⭐ Star al repositorio oficial ↗</a></li><li><strong>2. Foro y Feedback:</strong> Propón mejoras en <a href="' + gh + s + 'discussions" target="_blank" rel="noopener" style="color:#00FF41;font-weight:bold;">GitHub Discussions ↗</a> o mediante <a href="#" onclick="event.preventDefault();window.openSnkSupportModal();" style="color:#00FF41;font-weight:bold;">Soporte Técnico</a>.</li><li><strong>3. Aporte Directo / Patrocinio:</strong> <a href="' + gh + '" target="_blank" rel="noopener" style="color:#00FF41;font-weight:bold;">Apoyar el proyecto en GitHub ↗</a> • <a href="#" onclick="event.preventDefault();window.shareMasterCommander();" style="color:#00FF41;font-weight:bold;">Compartir ↗</a></li>'; }
 });
-window.addEventListener("load", function () {
+document.addEventListener("DOMContentLoaded", function () {
   var map = {
     "sim-cpu": "Uso total del procesador (CPU) muestreado en tiempo real cada segundo mediante Win32 GetSystemTimes.",
     "sim-ram": "Porcentaje de memoria física (RAM) en uso frente al total instalado mediante GlobalMemoryStatusEx.",
@@ -1057,7 +1057,7 @@ window.addEventListener("load", function () {
   if (safeLbl) safeLbl.title = "Modo Simulación (Seguro): Activado de fábrica para previsualizar operaciones sin modificar archivos, discos ni el Registro de Windows.";
   document.querySelectorAll(".sim-sec-title").forEach(function (h) { h.title = "Haz clic para expandir o contraer las herramientas de " + h.textContent.replace(/[▾▸]/g, "").trim(); });
 });
-window.addEventListener("load", function () {
+document.addEventListener("DOMContentLoaded", function () {
   var skins = {
     cypher: "Skin Cypher (Por defecto): Verde fósforo Matrix neón (#00FF41) sobre fondo obsidiana (#050505).",
     deepblue: "Skin DeepBlue: Cian táctico de alta visibilidad (#00FFFF) sobre azul abisal (#000414).",
@@ -1079,7 +1079,7 @@ window.addEventListener("load", function () {
   var fIn = document.getElementById("faq-search-input"); if (fIn) fIn.title = "Busca preguntas y respuestas frecuentes sobre el funcionamiento de Master Commander y Windows.";
   document.querySelectorAll(".footer-links a").forEach(function (a) { a.title = "Abrir en nueva pestaña: " + a.textContent.trim() + " oficial de Master Commander."; });
 });
-window.addEventListener("load", function () {
+document.addEventListener("DOMContentLoaded", function () {
   var mcTip = "Master Commander v1.0.0 — Suite integral nativa (.NET 9 WPF / Win32 / Unsafe) de diagnóstico profundo, limpieza, seguridad, forense, inclusión digital y telemetría HUD para Windows 10 y 11 x64.";
   var snkTip = "SNK Pro Developments © 2026 — Ingeniería de Software Nativo para Windows • Desarrollo independiente, gratuito, sin anuncios y sin telemetría.";
   document.querySelectorAll(".brand-link, .brand-icon, .hero-logo-mc, .wpf-win-icon").forEach(function (el) { el.title = mcTip; el.setAttribute("aria-label", mcTip); });
@@ -1095,7 +1095,7 @@ window.addEventListener("load", function () {
   var vGear = document.getElementById("web-voice-settings-btn"); if (vGear) vGear.title = "Ajusta la velocidad de lectura, el volumen y prueba la síntesis vocal de Vesna.";
 });
 
-window.addEventListener("load", function () {
+document.addEventListener("DOMContentLoaded", function () {
   var c7 = Array.from(document.querySelectorAll("article")).find(function (a) { return a.textContent.indexOf("7. Automatización") !== -1; });
   if (!c7 || !c7.parentElement || document.getElementById("arsenal-visual-banner")) return;
   var box = document.createElement("article"); box.id = "arsenal-visual-banner"; box.className = c7.className;
@@ -1103,7 +1103,7 @@ window.addEventListener("load", function () {
   box.innerHTML = '<img src="assets/img/banner_arsenal_mc.jpg" alt="Master Commander Software Suite — Arquitectura Visual HUD" style="width:100%;flex:1;min-height:220px;object-fit:cover;border-radius:6px;border:1px solid rgba(0,255,65,0.38);" /><div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:0.74rem;color:#8CB898;"><span>// ECOSISTEMA NATIVO X64 • 33 HERRAMIENTAS + TELEMETRÍA EN VIVO</span><strong style="color:#00FF41;">SNK PRO DEVELOPMENTS</strong></div>';
   c7.parentElement.appendChild(box);
 });
-window.addEventListener("load", function () {
+document.addEventListener("DOMContentLoaded", function () {
   var win = document.getElementById("wpf-sim-window");
   if (win && !document.getElementById("sim-full-matrix")) {
     var cv = document.createElement("canvas"); cv.id = "sim-full-matrix"; win.insertBefore(cv, win.firstChild);
@@ -1120,7 +1120,7 @@ window.addEventListener("load", function () {
     dMenu.querySelectorAll(".skin-chip").forEach(function (ch) { ch.onclick = function () { dMenu.querySelectorAll(".skin-chip").forEach(function (x) { x.classList.remove("active"); }); ch.classList.add("active"); if (win) win.setAttribute("data-wpf-skin", ch.getAttribute("data-skin")); dMenu.style.display = "none"; }; });
   }
 });
-window.addEventListener("load", function () {
+document.addEventListener("DOMContentLoaded", function () {
   var toolTips = {
     autopiloto: "Auto-Piloto en 5 Fases: Ejecuta secuencialmente limpieza de Papelera, temporales, caché DNS, cachés multi-perfil de 6 navegadores y registros de eventos calculando el espacio exacto recuperado.",
     diagnostico: "Diagnóstico Global del Sistema: Analiza salud de CPU, RAM, discos físicos SMART, red, Windows Update, seguridad y servicios críticos en un informe unificado.",
@@ -1175,7 +1175,7 @@ window.addEventListener("load", function () {
   var vBot = document.getElementById("sim-vesna-btn"); if (vBot) { vBot.title = "Asistente de Voz Neuronal Vesna (Sherpa-ONNX Offline): Haz clic para activar o silenciar la narración vocal de la consola y sus herramientas."; vBot.setAttribute("aria-label", vBot.title); }
   var skBtn = document.getElementById("sim-skins-drop-btn"); if (skBtn) { skBtn.title = "Selector de 6 Skins Visuales HUD: Cambia en vivo entre Cypher, DeepBlue, Amber, Fux, Light y Ultra."; skBtn.setAttribute("aria-label", skBtn.title); }
 });
-window.addEventListener("load", function () {
+document.addEventListener("DOMContentLoaded", function () {
   var bar = document.querySelector(".wpf-bottombar");
   var modal = document.getElementById("lightbox-modal"), mTitle = document.getElementById("lightbox-title"), mSlot = document.getElementById("lightbox-media-slot"), mDesc = document.getElementById("lightbox-desc");
   var speak = function (txt) { if (!window.MC_SIM_VOICE_ON || !("speechSynthesis" in window)) return; window.speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(txt); u.lang = "es-ES"; u.rate = 1.02; window.speechSynthesis.speak(u); };
@@ -1203,7 +1203,7 @@ window.addEventListener("load", function () {
     });
   }
 });
-window.addEventListener("load", function () {
+document.addEventListener("DOMContentLoaded", function () {
   var byText = [
     ["AUTO PILOTO", "Auto-Piloto en 5 Fases: Ejecuta secuencialmente limpieza de Papelera, temporales de usuario/sistema, caché DNS, cachés multi-perfil de 6 navegadores y registros de eventos calculando el espacio exacto recuperado."],
     ["DIAGNÓSTICO GLOBAL", "Diagnóstico Global del Sistema: Analiza salud de CPU, RAM, discos físicos SMART, red, Windows Update, seguridad y servicios críticos en un informe unificado."],
@@ -1244,7 +1244,7 @@ window.addEventListener("load", function () {
   document.querySelectorAll(".wpf-bottombar [data-action]").forEach(function (b) { var k = b.getAttribute("data-action"); if (botMap[k]) { b.title = botMap[k]; b.setAttribute("aria-label", botMap[k]); } });
   var vb = document.getElementById("sim-vesna-btn"); if (vb) { vb.title = "Asistente de Voz Neuronal Vesna (Sherpa-ONNX Offline): Haz clic para activar o silenciar la narración vocal de la consola y sus herramientas."; vb.setAttribute("aria-label", vb.title); }
 });
-window.addEventListener("load", function () {
+document.addEventListener("DOMContentLoaded", function () {
   var oldMx = document.getElementById("sim-full-matrix"); if (oldMx) oldMx.remove();
   var win = document.getElementById("wpf-sim-window");
   var clr = document.getElementById("sim-clear-btn");
@@ -1276,7 +1276,7 @@ window.addEventListener("load", function () {
     document.getElementById("sm-hud-btn").onclick = function (e) { e.stopPropagation(); window.MC_HUD_ON = !window.MC_HUD_ON; this.textContent = window.MC_HUD_ON ? "HUD" : "No HUD"; this.classList.toggle("active", window.MC_HUD_ON); var tel = document.querySelector(".wpf-telemetry-strip"); if (tel) tel.style.visibility = window.MC_HUD_ON ? "visible" : "hidden"; };
   }
 });
-window.addEventListener("load", function () {
+document.addEventListener("DOMContentLoaded", function () {
   var win = document.getElementById("wpf-sim-window"), vBtn = document.getElementById("sim-vesna-btn"), topV = document.getElementById("web-voice-toggle");
   var syncBothVoice = function (on) {
     window.MC_SIM_VOICE_ON = !!on;
@@ -1310,7 +1310,7 @@ window.addEventListener("load", function () {
   var hudBtn = document.getElementById("sm-hud-btn");
   if (hudBtn) hudBtn.onclick = function (e) { e.stopPropagation(); window.MC_HUD_ON = !window.MC_HUD_ON; this.textContent = window.MC_HUD_ON ? "HUD" : "No HUD"; this.classList.toggle("active", window.MC_HUD_ON); document.querySelectorAll(".wpf-telemetry, .wpf-telemetry-strip").forEach(function (el) { el.style.display = window.MC_HUD_ON ? "" : "none"; }); };
 });
-window.addEventListener("load", function () {
+document.addEventListener("DOMContentLoaded", function () {
   var hudBtn = document.getElementById("sm-hud-btn");
   if (hudBtn) {
     hudBtn.onclick = function (e) {
@@ -1337,7 +1337,7 @@ window.addEventListener("load", function () {
   var sBtn = document.getElementById("sim-skins-drop-btn"), sMenu = document.getElementById("sim-skins-drop-menu");
   if (sBtn && sMenu) autoCloseOnLeave(sBtn.parentElement, sMenu);
 });
-window.addEventListener("load", function () {
+document.addEventListener("DOMContentLoaded", function () {
   var win = document.getElementById("wpf-sim-window");
   var maxBtn = document.getElementById("sim-max-btn");
   if (win && maxBtn) {
@@ -1366,7 +1366,7 @@ window.addEventListener("load", function () {
     };
   }
 });
-window.addEventListener("load", function () {
+document.addEventListener("DOMContentLoaded", function () {
   var hudBtn = document.getElementById("sm-hud-btn");
   if (hudBtn) {
     hudBtn.onclick = function (e) {
@@ -1381,7 +1381,7 @@ window.addEventListener("load", function () {
   }
 });
 
-window.addEventListener("load", function () {
+document.addEventListener("DOMContentLoaded", function () {
   var win = document.getElementById("wpf-sim-window"); if (!win) return;
   new MutationObserver(function () {
     var big = /max|full/i.test(win.className) || win.style.position === "fixed";
@@ -1390,7 +1390,7 @@ window.addEventListener("load", function () {
   }).observe(win, { attributes: true, attributeFilter: ["class", "style"] });
 });
 
-window.addEventListener("load", function () {
+document.addEventListener("DOMContentLoaded", function () {
   var _langGen = 0, _activeDict = null;
   var NAMES = { ES:"Español", CA:"Català", EN:"English", PT:"Português", IT:"Italiano", FR:"Français", ZH:"中文", HI:"हिन्दी", AR:"العربية (RTL)", RU:"Русский" };
   var norm = function (s) { return (s || "").replace(/\s+/g, " ").trim(); };
@@ -1490,7 +1490,7 @@ document.addEventListener('pointerdown', function(e){ var b=document.getElementB
 
 
 
-window.addEventListener("load", function () {
+document.addEventListener("DOMContentLoaded", function () {
   var mountBackTopButtons = function () {
     var secs = Array.from(document.querySelectorAll("main > section, #simulador, #arsenal, #multimedia, #enciclopedia, #apoyo"));
     var seen = new Set();
@@ -1513,3 +1513,10 @@ window.addEventListener("load", function () {
 });
 
 
+
+document.addEventListener("DOMContentLoaded", function () {
+  var oldFaq = document.getElementById("manual-faq-box");
+  if (oldFaq) oldFaq.remove();
+  var oldPdf = document.getElementById("manual-pdf-bar");
+  if (oldPdf) oldPdf.remove();
+});

@@ -265,7 +265,7 @@ return true;
 document.addEventListener("DOMContentLoaded", function () {
 setTimeout(function () {
 tryMount();
-window.dispatchEvent(new Event("load"));
+
 revealPage();
 }, 60);
 });
