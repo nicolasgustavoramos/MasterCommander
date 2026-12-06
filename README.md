@@ -1,4 +1,117 @@
+<div align="center">
 
+<img src="assets/img/logo_mc.png" alt="Emblema oficial de Master Commander v1.0.0" title="Master Commander v1.0.0 — Suite integral nativa para Windows 10 y 11 x64" width="190" />
+
+# MASTER COMMANDER v1.0.0
+### Suite Integral Nativa (.NET 9 WPF / C# / Win32 / Unsafe I/O) de Diagnóstico Profundo, Limpieza, Seguridad, Redes, Forense y Telemetría HUD
+
+> **Pionera en Inclusión Social, Accesibilidad Universal y Alfabetización Digital:** Primera suite nativa para Windows diseñada para que **personas con discapacidad visual** y usuarios de cualquier nivel operen con total autonomía **33 herramientas técnicas** en **10 idiomas en vivo**, guiados por síntesis vocal neuronal 100 % offline (**Vesna / Sherpa-ONNX**).
+
+<img src="assets/flags/flag_es.png" width="26" /> <img src="assets/flags/flag_ca.png" width="26" /> <img src="assets/flags/flag_en.png" width="26" /> <img src="assets/flags/flag_pt.png" width="26" /> <img src="assets/flags/flag_it.png" width="26" /> <img src="assets/flags/flag_fr.png" width="26" /> <img src="assets/flags/flag_zh.png" width="26" /> <img src="assets/flags/flag_hi.png" width="26" /> <img src="assets/flags/flag_ar.png" width="26" /> <img src="assets/flags/flag_ru.png" width="26" />
+
+> **Accesibilidad Inmediata para Lectores de Pantalla (`NVDA / Narrador Win + Ctrl + Enter`):** Este documento está estructurado con etiquetas semánticas y texto alternativo completo. Para escuchar la narración neuronal **Vesna** sin instalar lector de pantalla, abre el **Portal Web Interactivo** inferior.
+
+<img src="assets/img/badge_platform.png" alt="Compatible con Windows 10 y Windows 11 de 64 bits" title="Plataforma soportada: Windows 10 (1809+) y Windows 11 x64" />
+<img src="assets/img/badge_framework.png" alt="Motor nativo .NET 9.0 WPF" title="Arquitectura nativa .NET 9.0 WPF en C# con acceso Win32, WMI y Unsafe I/O" />
+<img src="assets/img/badge_release.png" alt="Lanzamiento oficial versión 1.0.0" title="Versión oficial estable v1.0.0 verificada con SHA-256" />
+<img src="assets/img/badge_voice.png" alt="Asistente vocal neuronal Vesna Sherpa-ONNX 100% offline" title="Voz neuronal offline Vesna (Sherpa-ONNX) para accesibilidad total sin internet" />
+<img src="assets/img/badge_offline.png" alt="Privacidad absoluta 100% local sin nube ni telemetría" title="Garantía Zero-Telemetry: ejecución 100 % local en tu equipo" />
+
+<a href="https://nicolasgustavoramos.github.io/MasterCommander/"><img src="assets/img/btn_portal.png" alt="Portal Web Oficial" title="Abrir el Portal Web Oficial con Simulador Interactivo de 33 Herramientas, Voz Vesna y 10 Idiomas" /></a>
+
+</div>
+
+---
+
+<a id="indice-cypher-matrix"></a>
+## 🧭 Índice Interactivo Cypher Matrix
+
+- **[01. Accesibilidad Universal, Inclusión Social y Comparativa (573 € – 1.328 €/año vs 0 €)](#pionera-en-accesibilidad-universal-inclusión-social-y-alfabetización-digital)**
+- **[02. Descargas Oficiales v1.0.0, Verificación SHA-256, Zero-Telemetry y Atajos](#descargas-oficiales-v100--windows-10--11-x64)**
+- **[03. Galería Visual de la Aplicación (8 Capturas Oficiales)](#galeria-visual-de-la-aplicación)**
+- **[04. Internacionalización (10 Idiomas) y Voz Neuronal Vesna AI (Sherpa-ONNX)](#internacionalización-10-idiomas-y-voz-neuronal-vesna-ai-sherpa-onnx)**
+- **[05. Arsenal Completo de 33 Herramientas (7 Secciones)](#arsenal-completo-de-33-herramientas-7-secciones)**
+- **[06. Ecosistema Visual: 6 Skins HUD, 3 Widgets y 13 Controles Inferiores](#ecosistema-visual-6-skins-hud-y-3-widgets-flotantes)**
+- **[07. Estructura de la Solución (52 Archivos), Seguridad y Arquitectura Mermaid](#estructura-de-la-solución-3-proyectos-nativo-x64--52-archivos)**
+- **[08. Casos de Uso por Perfil, Glosario Técnico e Instalación CLI (--silent)](#casos-de-uso-reales-por-perfil-de-usuario)**
+---
+## Pionera en Accesibilidad Universal, Inclusión Social y Alfabetización Digital
+
+**Master Commander v1.0.0** redefine el estándar de las utilidades de sistema al unir ingeniería de bajo nivel con un propósito humano y pedagógico claro:
+
+- **Autonomía Total para Personas con Discapacidad Visual:** Es la primera suite integral de mantenimiento, diagnóstico y forense para Windows con **síntesis vocal neuronal 100 % offline integrada de serie (`Vesna / Sherpa-ONNX`)**. Cada botón, estado, alerta, diagnóstico y guía se narra en tiempo real, eliminando barreras de accesibilidad sin depender de internet ni de lectores externos.
+- **Puente contra la Brecha Digital (De Usuario Básico a Ingeniero):**
+  - *Para usuarios principiantes y alfabetización digital:* Cada herramienta incluye explicaciones pedagógicas claras, lectura vocal guiada, **Guía Interactiva de 24 módulos**, **410 preguntas frecuentes** y **Modo Simulación (Seguro)** activado por defecto para aprender sin riesgo alguno.
+  - *Para técnicos avanzados, administradores IT y peritos forenses:* Acceso nativo `Win32 / WMI / CIM`, escaneo físico `raw` (`unsafe`) de sectores con análisis MFT y *File Carving*, verificación de firmas *Authenticode*, particionado transaccional GPT/MBR, reportes ejecutivos PDF y automatización CLI desatendida (`--silent`).
+- **Alcance Global en 10 Idiomas en Vivo (incluido RTL):** Traducción instantánea sin reiniciar en **Español, Català, English, Português, Italiano, Français, 中文, हिन्दी, العربية (RTL) y Русский**.
+
+### Comparativa Técnica y Económica frente a Suites Tradicionales (Estudio de Mercado)
+
+Reunir por separado las 33 herramientas equivalentes a **Master Commander v1.0.0** supone un gasto anual auditado de **573 € a 1.328 €/año** en múltiples suscripciones. **Master Commander** lo unifica todo en una consola nativa **100 % gratuita**:
+
+| # | Capacidad Técnica / Funcional | Alternativas Comerciales (Coste Anual) | Master Commander v1.0.0 (`0 €`) |
+| :-: | :--- | :--- | :--- |
+| **1** | **Voz Neuronal Offline (Discapacidad Visual)** | Lectores de pantalla comerciales (**95 € – 400 €/año**) | **Motor `Vesna (Sherpa-ONNX)` 100 % offline integrado** que narra cada botón, alerta y diagnóstico |
+| **2** | **10 Idiomas en Vivo sin Reiniciar (+ RTL)** | Parcial (`0 €` — exige reiniciar o paquetes externos) | **Traducción instantánea en caliente** a 10 idiomas (`ES, CA, EN, PT, IT, FR, ZH, HI, AR RTL, RU`) |
+| **3** | **Modo Simulación Seguro (Aprendizaje)** | Inexistente (aplica cambios destructivos al instante) | **Vista previa protegida activada de fábrica** para aprender y auditar sin alterar archivos ni registro |
+| **4** | **Recuperación Forense (`MFT + Carving`)** | Software forense aparte (**89 € – 249 €/año**) | **Escaneo raw en memoria** de Papelera (`$I`), registros eliminados `MFT NTFS` y +25 firmas mágicas |
+| **5** | **Gestor Particiones `GPT/MBR` + Cola Segura** | Gestor de discos aparte (**49 € – 119 €/año**) | **Gráfico circular vectorial**, mapa arrastrable y **cola transaccional** con doble confirmación |
+| **6** | **Visor Hardware Completo (`8 Categorías WMI`)** | Diagnóstico hardware (**49 € – 79 €/año**) | **Auditoría nativa WMI/CIM** de CPU, zócalos RAM, GPU, placa, SMART, red, TPM 2.0 y BIOS |
+| **7** | **Limpieza Profunda + Cachés + Navegadores** | Suite limpiadora Pro (**39 € – 69 €/año**) | **Purga multi-perfil en 6 navegadores**, `thumbcache`, DNS e hibernación sin anuncios ni rastreo |
+| **8** | **Duplicados `MD5` + Destrucción Forzada** | Desinstalador Pro (**29 € – 49 €/año**) | **Huella criptográfica `MD5`** preservando originales + **eliminación forzada** + escudo 21 apps UWP |
+| **9** | **Actualizador de Drivers + Backup `pnputil`** | Gestor de drivers (**35 € – 59 €/año**) | **Auditoría Plug & Play** con detección de errores y respaldo completo mediante `pnputil` nativo |
+| **10** | **Gestor Puertos + `Authenticode` + Firewall** | Monitor de red Pro (**59 € – 99 €/año**) | **Topología visual de 4 nodos**, firmas digitales `Authenticode`, bloqueo IP y **Test Velocidad** |
+| **11** | **Optimización `TRIM` NVMe/SSD + HDD + `FAT32`** | Desfragmentador Pro (**29 € – 49 €/año**) | **`TRIM` nativo en SSD**, desfragmentación HDD y **motor propio** para unidades `FAT32 / exFAT` |
+| **12** | **Reparación `SFC / DISM` + `VSS` + Registro** | Utilidad de rescate (**39 € – 59 €/año**) | **Puntos `VSS` sin límite de 24h**, respaldo de ramas `HKLM/HKCU/HKCR/HKU` y reparación `SFC/DISM` |
+| **13** | **Auto-Piloto 5 Fases + `--silent` + `QuestPDF`** | Suite Enterprise (**39 € – 59 €/año**) | **Mantenimiento automático en 5 fases**, tareas silenciosas `--silent` e **informes ejecutivos PDF** |
+| **14** | **3 Widgets HUD (`ECG`) + 6 Skins + `410 FAQ`** | Monitores escritorio (**22 € – 38 €/año**) | **Anillos HUD, Barra y Osciloscopio `ECG`** en vivo + **6 temas** + **Guía 24 Módulos y 410 FAQ** |
+| **TOTAL** | **Suite Integral Completa (33 Herramientas)** | **💸 `573 € – 1.328 €/año` (en 11+ licencias)** | **🟢 `0 €` (100 % Gratuito, Sin Suscripciones, Sin Anuncios y Sin Telemetría)** |
+
+<div align="right"><a href="#indice-cypher-matrix"><img src="assets/img/btn_top.png" alt="Volver al Indice" title="Regresar inmediatamente al Índice Interactivo Cypher Matrix" /></a></div>
+
+---
+<a id="descargas-oficiales-v100--windows-10--11-x64"></a>
+## Descargas Oficiales (v1.0.0 — Windows 10 / 11 x64)
+
+| Paquete Oficial | Descripción | Descarga Directa |
+| :--- | :--- | :--- |
+| **Instalador Oficial (Setup.exe)** | Instalador nativo WPF con auto-elevación UAC, creación de accesos directos y desinstalador integrado. | <a href="https://github.com/nicolasgustavoramos/MasterCommander/releases/latest/download/MasterCommander_Setup_v1.0.0_x64.exe"><img src="assets/img/btn_dl_setup.png" alt="Descargar Setup" title="Descargar Instalador Oficial x64 con auto-elevación UAC y desinstalador integrado" /></a> |
+| **Versión Portable (.zip)** | Paquete autocontenido x64 listo para descomprimir y ejecutar sin instalación ni cambios en el sistema. | <a href="https://github.com/nicolasgustavoramos/MasterCommander/releases/latest/download/MasterCommander_v1.0.0_Portable_x64.zip"><img src="assets/img/btn_dl_zip.png" alt="Descargar Portable" title="Descargar Versión Portable x64 autocontenida sin necesidad de instalación" /></a> |
+| **Ejecutable Principal (.exe)** | Binario principal ofuscado x64 (requiere las librerías del paquete portable o instalación previa). | <a href="https://github.com/nicolasgustavoramos/MasterCommander/releases/latest/download/MasterCommander.exe"><img src="assets/img/btn_dl_exe.png" alt="Descargar Ejecutable" title="Descargar binario principal MasterCommander.exe x64 ofuscado" /></a> |
+| **Verificación de Integridad** | Huellas criptográficas SHA-256 oficiales de todos los binarios publicados. | <a href="https://github.com/nicolasgustavoramos/MasterCommander/releases/latest/download/SHA256SUMS.txt"><img src="assets/img/btn_dl_sha.png" alt="Verificar SHA256" title="Descargar archivo oficial SHA256SUMS.txt para verificar la integridad criptográfica" /></a> |
+
+> **Nota sobre GitHub Releases:** Puedes consultar todas las versiones, notas de lanzamiento y activos adjuntos en **[Releases Oficiales](https://github.com/nicolasgustavoramos/MasterCommander/releases)**.
+
+<div align="right"><a href="#indice-cypher-matrix"><img src="assets/img/btn_top.png" alt="Volver al Indice" title="Regresar inmediatamente al Índice Interactivo Cypher Matrix" /></a></div>
+
+---
+### Verificación Criptográfica `SHA-256` en 1 Comando
+
+Para auditar la autenticidad e integridad exacta del instalador descargado en Windows PowerShell:
+
+```powershell
+Get-FileHash .\MasterCommander_Setup_v1.0.0_x64.exe -Algorithm SHA256
+```
+
+### Garantía de Privacidad Absoluta (`Zero-Telemetry`)
+
+- **Cero Rastreo y Cero Nube:** Master Commander no recopila métricas de uso, direcciones IP, identificadores de hardware ni registros de diagnóstico hacia servidores externos.
+- **Procesamiento 100 % Local:** Tanto los análisis forenses en disco como la síntesis vocal neuronal **Vesna (`Sherpa-ONNX`)** se ejecutan íntegramente en la memoria RAM de tu equipo.
+
+### Atajos de Teclado y Navegación Accesible (`Keyboard-First`)
+
+| Atajo / Tecla | Acción en Consola Principal |
+| :--- | :--- |
+| **`Tab` / `Shift + Tab`** | Desplazamiento secuencial por botones y controles con lectura vocal automática de **Vesna**. |
+| **`Enter` / `Espacio`** | Ejecuta la herramienta o activa el control seleccionado en ese instante. |
+| **`F1`** | Abre la **Guía Interactiva de 24 Módulos** y el asistente de ayuda contextual. |
+| **`F5`** | Lanza el **Diagnóstico Global** rápido del sistema. |
+| **`Ctrl + L`** | Limpia la salida de texto de la consola central. |
+| **`Esc`** | Cierra ventanas modales, paneles desplegables o vistas previas activas. |
+
+<div align="right"><a href="#indice-cypher-matrix"><img src="assets/img/btn_top.png" alt="Volver al Indice" title="Regresar inmediatamente al Índice Interactivo Cypher Matrix" /></a></div>
+
+---
 <a id="galeria-visual-de-la-aplicación"></a>
 ## Galería Visual y Audiodescriptiva de la Aplicación (65 Capturas Oficiales)
 
@@ -1035,7 +1148,6 @@ flowchart TD
 *Ingeniería de Software Nativo para Windows • Master Commander v1.0.0*
 
 </div>
-
 
 
 
