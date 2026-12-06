@@ -4,7 +4,7 @@ document.addEventListener("DOMContentLoaded", function () {
   try { initLanguageAndVoiceEngine(); } catch (e) { console.error(e); }
   try { initWpfSimulator(); } catch (e) { console.error(e); }
   try { renderArsenalCards(); } catch (e) { console.error(e); }
-  try { renderMultimediaGallery(); } catch (e) { console.error(e); }
+  
   try { renderEncyclopedia(); } catch (e) { console.error(e); }
   try { initMermaidDiagrams(); } catch (e) { console.error(e); }
   try { fetchGitHubReleaseStats(); } catch (e) { console.error(e); }
@@ -701,8 +701,7 @@ window.renderArsenalCards = function () {
   }).join("");
 };
 window.renderArsenalCards();
-window.renderMultimediaGallery = function () {
-  var grid = document.getElementById("screenshots-grid"), shots = (window.MC_DATA_UI && window.MC_DATA_UI.screenshots) || [];
+window.renderMultimediaGalleryLegacy = function () { return;
   var modal = document.getElementById("lightbox-modal"), modalTitle = document.getElementById("lightbox-title"), modalSlot = document.getElementById("lightbox-media-slot"), modalDesc = document.getElementById("lightbox-desc"), modalClose = document.getElementById("lightbox-close"), vMount = document.getElementById("video-mount");
   if (vMount) vMount.innerHTML = '<div class="video-showcase-card"><div class="video-header"><span>▶ DEMOSTRACIÓN OPERATIVA: MASTER COMMANDER v1.0.0 (HUD, AUTO-PILOTO, FORENSE Y VESNA AI)</span><span class="badge-hd">1080p 60FPS</span></div><div class="video-container"><img src="assets/img/cap_01_consola_principal.png" alt="Demo HUD" style="width:100%;max-height:440px;object-fit:cover;display:block;" /></div></div>';
   if (!grid) return;
@@ -986,7 +985,7 @@ window.openSnkSupportModal = function () {
 };
 ["open-support-hero","open-support-nav"].forEach(function(id){ var el = document.getElementById(id); if (el) el.addEventListener("click", function(e){ e.preventDefault(); window.openSnkSupportModal(); }); });
 document.querySelectorAll('[data-action="soporte"]').forEach(function(el){ el.addEventListener("click", function(){ window.openSnkSupportModal(); }); });
-(function mountSponsorshipSection() {
+(function mountSponsorshipSectionV1() { return;
   var foot = document.getElementById("footer-mount");
   if (!foot || document.getElementById("apoyo")) return;
   var sec = document.createElement("section"); sec.id = "apoyo"; sec.className = "section-block";
@@ -1006,7 +1005,7 @@ document.addEventListener("DOMContentLoaded", function () {
   var man = document.getElementById("tab-manual");
   if (false && man) { var w = document.createElement("div"); w.id = "manual-faq-box"; w.style.marginTop = "22px"; w.innerHTML = '<div class="encyclopedia-search-bar"><span>❓</span><input type="search" id="faq-search-input" placeholder="Filtrar Preguntas Frecuentes (410 FAQ) por palabra clave..." /><span>12 destacadas de 410 FAQ</span></div><div id="faq-cards-grid" class="doc-grid"></div>'; man.appendChild(w); var inp = document.getElementById("faq-search-input"), gr = document.getElementById("faq-cards-grid"); var drawF = function(q){ var s=(q||"").trim().toLowerCase(), l=(window.MC_FAQ_SAMPLES||[]).filter(function(x){return !s||x.q.toLowerCase().indexOf(s)!==-1||x.a.toLowerCase().indexOf(s)!==-1;}); if(gr) gr.innerHTML=l.map(function(x){return '<article class="doc-card"><h3>'+x.q+'</h3><ul><li>'+x.a+'</li></ul></article>';}).join(""); }; drawF(""); if(inp) inp.addEventListener("input",function(){drawF(inp.value);}); }
   var foot = document.getElementById("footer-mount");
-  if (foot && !document.getElementById("apoyo")) { var sec = document.createElement("section"); sec.id = "apoyo"; sec.className = "section-block"; sec.innerHTML = '<div class="container"><div class="section-header"><span class="section-kicker">// SOFTWARE 100 % GRATUITO, SIN ANUNCIOS Y SIN TELEMETRÍA</span><h2>Impulsa Master Commander: Mecenazgo e Inclusión Digital</h2><p>Desarrollado de forma independiente por <strong>SNK Pro Developments</strong>. Tu apoyo mantiene la suite libre, accesible y en constante evolución.</p></div><div class="cards-grid"><article class="hud-card"><span class="hud-card-tag">TRANSPARENCIA TOTAL</span><h3>¿A qué se destina tu apoyo?</h3><ul><li><strong>Sostenibilidad del desarrollador:</strong> Dedicación continua de ingeniería y soporte técnico gratuito.</li><li><strong>Mantenimiento y mejoras:</strong> Nuevas funciones en los 33 módulos, guías y compatibilidad Windows 10/11.</li><li><strong>Firma digital Authenticode:</strong> Certificación oficial de binarios para evitar falsos positivos.</li></ul></article><article class="hud-card"><span class="hud-card-tag">IMPACTO SOCIAL Y EDUCACIÓN</span><h3>Accesibilidad y Alfabetización</h3><ul><li><strong>Autonomía sin barreras:</strong> Mantenimiento gratuito de herramientas accesibles para personas con discapacidad visual.</li><li><strong>Formación sin riesgos:</strong> Modo Simulación seguro y Guía de 24 Módulos abierta para estudiantes y docentes.</li></ul></article><article class="hud-card"><span class="hud-card-tag">CÓMO APOYAR HOY</span><h3>Únete como Mecenas o Colaborador</h3><ul><li><strong>1. Estrella en GitHub (Gratis):</strong> <a href="' + gh + '" target="_blank" style="color:#00FF41;font-weight:bold;">Dar ⭐ Star al repositorio oficial ↗</a></li><li><strong>2. Foro y Feedback:</strong> <a href="' + gh + '/discussions" target="_blank" style="color:#00FF41;font-weight:bold;">Participar en GitHub Discussions ↗</a></li><li><strong>3. Soporte Directo:</strong> <a href="#" onclick="event.preventDefault();window.openSnkSupportModal();" style="color:#00FF41;font-weight:bold;">Abrir Ventana de Soporte Técnico</a></li></ul></article></div></div>'; foot.parentNode.insertBefore(sec, foot); }
+  if (false && foot) { var sec = document.createElement("section"); sec.className = "section-block"; sec.innerHTML = '<div class="container"><div class="section-header"><span class="section-kicker">// SOFTWARE 100 % GRATUITO, SIN ANUNCIOS Y SIN TELEMETRÍA</span><h2>Impulsa Master Commander: Mecenazgo e Inclusión Digital</h2><p>Desarrollado de forma independiente por <strong>SNK Pro Developments</strong>. Tu apoyo mantiene la suite libre, accesible y en constante evolución.</p></div><div class="cards-grid"><article class="hud-card"><span class="hud-card-tag">TRANSPARENCIA TOTAL</span><h3>¿A qué se destina tu apoyo?</h3><ul><li><strong>Sostenibilidad del desarrollador:</strong> Dedicación continua de ingeniería y soporte técnico gratuito.</li><li><strong>Mantenimiento y mejoras:</strong> Nuevas funciones en los 33 módulos, guías y compatibilidad Windows 10/11.</li><li><strong>Firma digital Authenticode:</strong> Certificación oficial de binarios para evitar falsos positivos.</li></ul></article><article class="hud-card"><span class="hud-card-tag">IMPACTO SOCIAL Y EDUCACIÓN</span><h3>Accesibilidad y Alfabetización</h3><ul><li><strong>Autonomía sin barreras:</strong> Mantenimiento gratuito de herramientas accesibles para personas con discapacidad visual.</li><li><strong>Formación sin riesgos:</strong> Modo Simulación seguro y Guía de 24 Módulos abierta para estudiantes y docentes.</li></ul></article><article class="hud-card"><span class="hud-card-tag">CÓMO APOYAR HOY</span><h3>Únete como Mecenas o Colaborador</h3><ul><li><strong>1. Estrella en GitHub (Gratis):</strong> <a href="' + gh + '" target="_blank" style="color:#00FF41;font-weight:bold;">Dar ⭐ Star al repositorio oficial ↗</a></li><li><strong>2. Foro y Feedback:</strong> <a href="' + gh + '/discussions" target="_blank" style="color:#00FF41;font-weight:bold;">Participar en GitHub Discussions ↗</a></li><li><strong>3. Soporte Directo:</strong> <a href="#" onclick="event.preventDefault();window.openSnkSupportModal();" style="color:#00FF41;font-weight:bold;">Abrir Ventana de Soporte Técnico</a></li></ul></article></div></div>'; foot.parentNode.insertBefore(sec, foot); }
 });
 document.addEventListener("DOMContentLoaded", function () {
   var gh = ("https:" + String.fromCharCode(47,47) + "github.com" + String.fromCharCode(47) + "nicolasgustavoramos" + String.fromCharCode(47) + "MasterCommander");
@@ -1491,7 +1490,18 @@ document.addEventListener('pointerdown', function(e){ var b=document.getElementB
 
 
 document.addEventListener("DOMContentLoaded", function () {
-  var mountBackTopButtons = function () {
+  document.addEventListener("DOMContentLoaded", function () {
+  var foot = document.getElementById("footer-mount");
+  if (!foot || document.getElementById("apoyo")) return;
+  var s = String.fromCharCode(47);
+  var gh = "https:" + s + s + "github.com" + s + "nicolasgustavoramos" + s + "MasterCommander";
+  var sec = document.createElement("section");
+  sec.id = "apoyo";
+  sec.className = "section-block";
+  sec.innerHTML = '<div class="container"><div class="section-header"><span class="section-kicker">// SOFTWARE 100 % GRATUITO, SIN ANUNCIOS Y SIN TELEMETRÍA</span><h2>Impulsa Master Commander: Mecenazgo e Inclusión Digital</h2><p>Desarrollado de forma independiente por <strong>SNK Pro Developments</strong>. Tu apoyo mantiene la suite libre, accesible y en constante evolución.</p></div><div class="cards-grid"><article class="hud-card"><span class="hud-card-tag">TRANSPARENCIA TOTAL</span><h3>¿A qué se destina tu apoyo?</h3><ul><li><strong>Sostenibilidad del desarrollador:</strong> Dedicación continua de ingeniería y soporte técnico gratuito.</li><li><strong>Mantenimiento y mejoras:</strong> Nuevas funciones en los 33 módulos, guías y compatibilidad Windows 10/11.</li><li><strong>Firma digital Authenticode:</strong> Certificación oficial de binarios para evitar falsos positivos.</li></ul></article><article class="hud-card"><span class="hud-card-tag">IMPACTO SOCIAL Y EDUCACIÓN</span><h3>Accesibilidad y Alfabetización</h3><ul><li><strong>Autonomía sin barreras:</strong> Mantenimiento gratuito de herramientas accesibles para personas con discapacidad visual.</li><li><strong>Formación sin riesgos:</strong> Modo Simulación seguro y Guía de 24 Módulos abierta para estudiantes y docentes.</li></ul></article><article class="hud-card"><span class="hud-card-tag">CÓMO APOYAR HOY</span><h3>Únete como Mecenas o Colaborador</h3><ul><li><strong>1. Estrella en GitHub (Gratis):</strong> <a href="' + gh + '" target="_blank" rel="noopener" style="color:#00FF41;font-weight:bold;">Dar ⭐ Star al repositorio oficial ↗</a></li><li><strong>2. Foro y Feedback:</strong> Propón mejoras en <a href="' + gh + s + 'discussions" target="_blank" rel="noopener" style="color:#00FF41;font-weight:bold;">GitHub Discussions ↗</a> o mediante <a href="#" onclick="event.preventDefault();window.openSnkSupportModal();" style="color:#00FF41;font-weight:bold;">Soporte Técnico</a>.</li><li><strong>3. Aporte Directo / Patrocinio:</strong> <a href="' + gh + '" target="_blank" rel="noopener" style="color:#00FF41;font-weight:bold;">Apoyar el proyecto en GitHub ↗</a> • <a href="#" onclick="event.preventDefault();window.shareMasterCommander();" style="color:#00FF41;font-weight:bold;">Compartir ↗</a></li></ul></article></div></div>';
+  foot.parentNode.insertBefore(sec, foot);
+});
+var mountBackTopButtons = function () {
     var secs = Array.from(document.querySelectorAll("main > section, #simulador, #arsenal, #multimedia, #enciclopedia, #apoyo"));
     var seen = new Set();
     secs.forEach(function (sec, idx) {

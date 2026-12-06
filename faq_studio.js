@@ -263,11 +263,7 @@ buildStudio(panel, faqs);
 return true;
 }
 document.addEventListener("DOMContentLoaded", function () {
-setTimeout(function () {
-tryMount();
-
-revealPage();
-}, 60);
+requestAnimationFrame(function () { requestAnimationFrame(function () { tryMount(); revealPage(); }); });
 });
 setTimeout(revealPage, 650);
 var timer = setInterval(function () {
