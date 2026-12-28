@@ -1,0 +1,7 @@
+*.py
+*.pyc
+__pycache__/
+*.log
+*.failed.json
+*_backup.md
+sidecar/
