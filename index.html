@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="cypher">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Master Commander v1.0.0 — Suite de Diagnóstico, Seguridad y Forense | SNK Pro Developments</title>
+  <meta name="description" content="Master Commander v1.0.0 por SNK Pro Developments: Suite nativa .NET 9 WPF para Windows 10/11 x64 con 33 herramientas y voz neuronal offline Vesna." />
+  <meta name="theme-color" content="#00FF41" />
+  <link rel="icon" type="image/png" href="assets/img/logo_mc.png" />
+  <link rel="apple-touch-icon" href="assets/img/logo_mc.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&family=Orbitron:wght@700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=20261208" />
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js" defer></script>
+</head>
+<body>
+  <div id="mc-loader-overlay">CARGANDO MASTER COMMANDER...</div>
+  <canvas id="matrix-bg" aria-hidden="true"></canvas>
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <header class="hud-navbar">
+    <div class="container nav-inner">
+      <a href="#hero" class="brand-link">
+        <img src="assets/img/logo_mc.png" alt="Master Commander" class="brand-icon" />
+        <div class="brand-text">
+          <span class="brand-title">MASTER COMMANDER</span>
+          <span class="brand-sub">SNK PRO DEVELOPMENTS // v1.0.0</span>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#simulador" data-i18n="nav_sim">Simulador</a>
+        <a href="#arsenal" data-i18n="nav_tools">Herramientas</a>
+        <a href="#multimedia" data-i18n="nav_media">Galería</a>
+        <a href="#enciclopedia" data-i18n="nav_enc">Enciclopedia</a>
+        <a href="#descargas" class="nav-cta" data-i18n="nav_dl">⬇ Descargar</a>
+      </nav>
+      <div class="nav-controls-hud">
+        <div class="lang-dropdown-wrap">
+          <button type="button" id="web-lang-btn" class="hud-ctrl-btn"><img src="assets/flags/flag_es.png" alt="ES" class="flag-img" />ES ▾</button>
+          <div id="web-lang-menu" class="hud-dropdown-panel" hidden>
+            <button type="button" data-lang="ES" class="active"><img src="assets/flags/flag_es.png" alt="ES" class="flag-img" />ES — Español</button>
+            <button type="button" data-lang="CA"><img src="assets/flags/flag_ca.png" alt="CA" class="flag-img" />CA — Català</button>
+            <button type="button" data-lang="EN"><img src="assets/flags/flag_en.png" alt="EN" class="flag-img" />EN — English</button>
+            <button type="button" data-lang="PT"><img src="assets/flags/flag_pt.png" alt="PT" class="flag-img" />PT — Português</button>
+            <button type="button" data-lang="IT"><img src="assets/flags/flag_it.png" alt="IT" class="flag-img" />IT — Italiano</button>
+            <button type="button" data-lang="FR"><img src="assets/flags/flag_fr.png" alt="FR" class="flag-img" />FR — Français</button>
+            <button type="button" data-lang="ZH"><img src="assets/flags/flag_zh.png" alt="ZH" class="flag-img" />ZH — 中文</button>
+            <button type="button" data-lang="HI"><img src="assets/flags/flag_hi.png" alt="HI" class="flag-img" />HI — हिन्दी</button>
+            <button type="button" data-lang="AR"><img src="assets/flags/flag_ar.png" alt="AR" class="flag-img" />AR — العربية</button>
+            <button type="button" data-lang="RU"><img src="assets/flags/flag_ru.png" alt="RU" class="flag-img" />RU — Русский</button>
+          </div>
+        </div>
+
+        <div class="voice-dropdown-wrap">
+          <button type="button" id="web-voice-toggle" class="hud-ctrl-btn">🤖 VOZ OFF</button>
+          <button type="button" id="web-voice-settings-btn" class="hud-ctrl-btn hud-gear-btn" title="Velocidad y volumen">⚙</button>
+          <div id="web-voice-panel" class="hud-dropdown-panel voice-settings-box" hidden>
+            <div class="vp-title">🎙️ ASISTENTE DE VOZ VESNA</div>
+            <label class="vp-row"><span>⚡ Velocidad: <strong id="web-voice-rate-val">1.00x</strong></span><input type="range" id="web-voice-rate" min="0.50" max="2.00" step="0.05" value="1.00" /></label>
+            <label class="vp-row"><span>🔉 Volumen: <strong id="web-voice-vol-val">100%</strong></span><input type="range" id="web-voice-vol" min="0" max="100" step="5" value="100" /></label>
+            <button type="button" id="web-voice-test" class="vp-test-btn">🔊 PROBAR VOZ VESNA</button>
+          </div>
+        </div>
+
+        <div class="nav-telemetry">
+          <span class="pulse-dot"></span>
+          <span id="nav-release-badge">v1.0.0 LIVE</span>
+        </div>
+      </div>
+    </div>
+  </header>
+  
+  <main>
+    <section id="hero" class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hud-pill"><span>WINDOWS 10 / 11 x64</span><span>//</span><span>.NET 9.0 WPF NATIVE</span><span>//</span><span>OFFLINE AI VOICE</span></div>
+          <h1 class="hero-title">MASTER COMMANDER</h1>
+          <p class="hero-subtitle">La suite definitiva de diagnóstico profundo, limpieza, seguridad, forense, inclusión digital y telemetría HUD para Windows 10 y 11 x64.</p>
+
+<p class='hero-description'><strong>Pionera en Inclusión Social, Accesibilidad Universal y Alfabetización Digital:</strong> Diseñada para que <strong>personas con discapacidad visual</strong> y usuarios de cualquier nivel operen con total autonomía <strong>33 módulos nativos</strong> en <strong>10 idiomas en vivo</strong>, guiados por síntesis vocal neuronal 100 % offline (<strong>Vesna Sherpa-ONNX</strong>), Modo Simulación seguro y reportes PDF.<div id="hero-social-slot" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;"></div></p><div id='descargas' class='download-actions'><a href='https://github.com/MasterCommander_Setup_v1.0.0_x64.exe' class='btn-cyber btn-primary'><strong>⬇ Instalador (Setup.exe)</strong><small>Oficial x64 • UAC • Desinstalador</small></a><a href='https://github.com/MasterCommander_v1.0.0_Portable_x64.zip' class='btn-cyber btn-secondary'><strong>📦 Versión Portable (.zip)</strong><small>Autocontenido x64 • Sin instalar</small></a><a href='https://github.com/MasterCommander.exe' class='btn-cyber btn-secondary'><strong>⚡ Ejecutable (.exe)</strong><small>Binario principal x64</small></a><a href="assets/docs/Manual_MasterCommander_v1.0.0.pdf" download class="btn-cyber btn-secondary" title="Descargar el Manual Integral oficial completo en formato PDF"><span class="btn-icon">📖</span><span class="btn-meta"><strong>Manual Integral (.pdf)</strong><small>Guía completa oficial v1.0.0</small></span></a></div>
+
+<div class='release-telemetry-box'><div class='telemetry-row'><span><strong>Versión:</strong> <code id='gh-version'>v1.0.0</code></span><span><strong>Descargas:</strong> <code id='gh-downloads'>Sincronizando...</code></span><span><strong>Requisitos:</strong> Windows 10/11 x64</span></div><div class='sha-row'><span><strong>Integridad:</strong></span><a href='https://github.com/MasterCommander/releases/latest/download/SHA256SUMS.txt' target='_blank'>SHA256SUMS.txt</a><span>|</span><a href='https://github.com/MasterCommander/releases' target='_blank'>Ver Releases ↗</a> </div></div></div><div class='hero-visual'><div class='emblem-frame'><div class='hud-corner tl'></div><div class='hud-corner tr'></div><div class='hud-corner bl'></div><div class='hud-corner br'></div><img src='assets/img/logo_mc.png' alt='Master Commander' class='hero-logo-mc' /><div class='emblem-caption'><img src='assets/img/logo.png' alt='SNK' class='snk-mini-logo' /><span>INGENIERIA NATIVA X64 // CERO TELEMETRIA</span></div></div></div></div></section>
+
+    
+    <section id="simulador" class="section-block"><div class="container" id="simulador-mount"></div></section>
+    <section id="arsenal" class="section-block"><div class="container"><div class="section-header"><span class="section-kicker">// ARQUITECTURA MODULAR DE 7 SECCIONES</span><h2>Arsenal Completo de Herramientas Nativas</h2><p>Cada boton ejecuta motores nativos sin dependencias externas ni telemetria.</p></div><div id="features-grid" class="cards-grid"></div></div></section>
+    <section id="multimedia" class="section-block"><div class="container"><div class="section-header"><span class="section-kicker">// CAPTURAS DE PANTALLA Y VIDEO</span><h2>Galeria Visual y Demostracion Operativa</h2><p>Haz clic en cualquier captura para ampliarla en alta resolucion.</p></div><div id="video-mount"></div><div id="screenshots-grid" style="display:none" class="screenshots-grid"></div></div></section>
+    <section id="enciclopedia" class="section-block"><div class="container" id="enciclopedia-mount"></div></section>
+  </main>
+  <footer class="hud-footer" id="footer-mount"></footer>
+  <div id="voice-notice-overlay" class="voice-notice-overlay" hidden></div>
+  <div id="lightbox-modal" class="lightbox-backdrop" hidden><div class="lightbox-dialog"><div class="lightbox-topbar"><span id="lightbox-title">Vista Previa</span><button type="button" id="lightbox-close">✕ CERRAR</button></div><div class="lightbox-body" id="lightbox-media-slot"></div><p id="lightbox-desc" class="lightbox-caption"></p></div></div>
+  <script src="data_tesis_ui.js"></script><script src="data_codigo_auditoria.js"></script><script src="ui_builder.js?v=20261208"></script><script id="mc-base-es-script" src="languages/es.js"></script><script src="app.js?v=20261211"></script>
+  <script src="gallery_data.js?v=2"></script>
+  <script src="gallery_studio.js?v=2"></script>
+  <script src="faq_data.js?v=3"></script>
+  <script src="faq_studio.js?v=3"></script>
+
+</body></html>
